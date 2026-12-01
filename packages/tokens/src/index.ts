@@ -1,3 +1,4 @@
+import { accessSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import primitiveJson from "./tokens/primitive.json" with { type: "json" };
@@ -33,7 +34,20 @@ export {
   type ContrastPair,
 } from "./contrast.js";
 
-const tokensDir = join(dirname(fileURLToPath(import.meta.url)), "tokens");
+function resolveTokensDir(): string {
+  const here = dirname(fileURLToPath(import.meta.url));
+  for (const candidate of [join(here, "tokens"), join(here, "..", "src", "tokens")]) {
+    try {
+      accessSync(join(candidate, "primitive.json"));
+      return candidate;
+    } catch {
+      /* try next */
+    }
+  }
+  return join(here, "..", "src", "tokens");
+}
+
+const tokensDir = resolveTokensDir();
 
 /** Resolved primitive tier values from the default DTCG tree. */
 export function getResolvedPrimitives(): Record<string, string | number> {
@@ -45,14 +59,6 @@ export function getResolvedPrimitives(): Record<string, string | number> {
     if (token.tier === "primitive") out[token.path] = token.light;
   }
   return out;
-}
-
-function slateKey(segment: string): string {
-  return `slate${segment}`;
-}
-
-function chromaKey(hue: string, shade: string): string {
-  return `${hue}${shade}`;
 }
 
 /** Maps flat DTCG primitive paths to the legacy nested `primitiveTokens` shape. */
@@ -73,6 +79,7 @@ export function primitiveTokensFromResolved(
     slate950: flat["color.slate.950"] ?? "#0B1220",
     slate900: flat["color.slate.900"] ?? "#111827",
     slate700: flat["color.slate.700"] ?? "#334155",
+    slate600: flat["color.slate.600"] ?? "#475569",
     slate500: flat["color.slate.500"] ?? "#64748B",
     slate200: flat["color.slate.200"] ?? "#E2E8F0",
     slate100: flat["color.slate.100"] ?? "#F1F5F9",
@@ -110,36 +117,9 @@ export function primitiveTokensFromResolved(
   };
 }
 
-let _primitiveTokensCache: ReturnType<typeof primitiveTokensFromResolved> | undefined;
+/** Legacy nested primitive palette (values derived from default DTCG primitives). */
+export const primitiveTokens = primitiveTokensFromResolved(getResolvedPrimitives());
 
-function getPrimitiveTokens() {
-  if (!_primitiveTokensCache) {
-    _primitiveTokensCache = primitiveTokensFromResolved(getResolvedPrimitives());
-  }
-  return _primitiveTokensCache;
-}
-
-/** @deprecated slate helpers — use flat resolved paths in new code. */
-void slateKey;
-void chromaKey;
-
-/**
- * Legacy nested primitive palette (values derived from default DTCG primitives).
- */
-export const primitiveTokens = new Proxy({} as ReturnType<typeof primitiveTokensFromResolved>, {
-  get(_target, prop) {
-    return getPrimitiveTokens()[prop as keyof ReturnType<typeof primitiveTokensFromResolved>];
-  },
-  ownKeys() {
-    return Reflect.ownKeys(getPrimitiveTokens());
-  },
-  getOwnPropertyDescriptor(_target, prop) {
-    const value = getPrimitiveTokens()[prop as keyof ReturnType<typeof primitiveTokensFromResolved>];
-    if (value === undefined) return undefined;
-    return { configurable: true, enumerable: true, value };
-  },
-}) as ReturnType<typeof primitiveTokensFromResolved>;
-
-export type PrimitiveTokens = ReturnType<typeof primitiveTokensFromResolved>;
+export type PrimitiveTokens = typeof primitiveTokens;
 
 export const dtcgPrimitiveSource = primitiveJson;
