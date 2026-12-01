@@ -11,7 +11,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <AgencyProvider theme={ClientAlphaTheme} mode={mode}>
       <div className="demo-toolbar">
         <span>Client Alpha theme</span>
-        <Button variant="secondary" onClick={() => setMode(value => value === "light" ? "dark" : "light")}>
+        <Button
+          variant="secondary"
+          onClick={() =>
+            setMode((value) => (value === "light" ? "dark" : "light"))
+          }
+        >
           Switch to {mode === "light" ? "dark" : "light"} mode
         </Button>
       </div>

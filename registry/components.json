@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "components": [
+    {
+      "name": "Button",
+      "maturity": "stable",
+      "platforms": ["react", "react-native"],
+      "since": "0.1.0",
+      "description": "Primary action control"
+    },
+    {
+      "name": "Card",
+      "maturity": "stable",
+      "platforms": ["react", "react-native"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Input",
+      "maturity": "stable",
+      "platforms": ["react", "react-native"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Avatar",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Badge",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Tag",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "InlineMessage",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Stack",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "Inline",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.1.0"
+    },
+    {
+      "name": "ExperimentalBanner",
+      "maturity": "alpha",
+      "platforms": ["react"],
+      "since": "0.1.0",
+      "description": "Alpha-only banner exported from @dechasaejara/react/experimental"
+    }
+  ]
+}

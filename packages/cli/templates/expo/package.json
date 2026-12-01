@@ -1,0 +1,5 @@
+{
+  "name": "mehbub-expo-app",
+  "private": true,
+  "main": "expo-router/entry"
+}

@@ -8,7 +8,11 @@ import "@dechasaejara/react/styles.css";
 import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
 
 export default function Page() {
-  return <AgencyProvider theme={ClientAlphaTheme}><Button>Continue</Button></AgencyProvider>;
+  return (
+    <AgencyProvider theme={ClientAlphaTheme}>
+      <Button>Continue</Button>
+    </AgencyProvider>
+  );
 }
 ```
 
@@ -19,6 +23,10 @@ import { AgencyNativeProvider, Button } from "@dechasaejara/react-native";
 import { ClientAlphaNativeTheme } from "@dechasaejara/brand-client-alpha/native";
 
 export default function Screen() {
-  return <AgencyNativeProvider theme={ClientAlphaNativeTheme}><Button title="Continue" /></AgencyNativeProvider>;
+  return (
+    <AgencyNativeProvider theme={ClientAlphaNativeTheme}>
+      <Button title="Continue" />
+    </AgencyNativeProvider>
+  );
 }
 ```

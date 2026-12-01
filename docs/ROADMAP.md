@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Starter baseline
+
 - [x] Monorepo and workspace configuration
 - [x] Semantic theme contract
 - [x] Initial web Button, Card, Input
@@ -12,6 +13,7 @@
 - [x] CI and Changesets release workflow
 
 ## Next engineering milestones
+
 - [ ] Generate and commit pnpm-lock.yaml (required before enabling frozen-lockfile CI)
 - [ ] Run install/build/test in CI and resolve platform/toolchain issues
 - [x] Validate brand token JSON and generate CSS, TypeScript, and React Native token outputs

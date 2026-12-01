@@ -1,95 +1,183 @@
 import { describe, expect, it } from "vitest";
-import { renderToStaticMarkup } from "react-dom/server";
+import { render, screen } from "@testing-library/react";
+import { axe } from "vitest-axe";
 import React from "react";
-import { Avatar, Badge, Button, Card, Inline, InlineMessage, Input, Stack } from "./components";
+import { AgencyProvider } from "./provider";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Inline,
+  InlineMessage,
+  Input,
+  Stack,
+} from "./components";
+
+function withProvider(ui: React.ReactElement) {
+  return render(<AgencyProvider>{ui}</AgencyProvider>);
+}
 
 describe("Button accessibility and states", () => {
   it("renders a native button with a safe default type and variant class", () => {
-    const html = renderToStaticMarkup(<Button variant="secondary">Save</Button>);
-    expect(html).toContain('type="button"');
-    expect(html).toContain('class="agency-button agency-button--secondary agency-button--md"');
-    expect(html).toContain(">Save</button>");
+    withProvider(<Button variant="secondary">Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toHaveAttribute("type", "button");
+    expect(button.className).toContain("agency-button--secondary");
+    expect(button.className).toContain("agency-button--md");
   });
 
   it("keeps disabled and loading states unavailable and announces busy status", () => {
-    const disabled = renderToStaticMarkup(<Button disabled>Save</Button>);
-    expect(disabled).toContain("disabled=");
-    const loading = renderToStaticMarkup(<Button loading>Submit order</Button>);
-    expect(loading).toContain('aria-busy="true"');
-    expect(loading).toContain("disabled=");
-    expect(loading).toContain("Loading");
+    withProvider(<Button disabled>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+
+    const { container } = withProvider(<Button loading>Submit order</Button>);
+    const loadingButton = container.querySelector("button")!;
+    expect(loadingButton).toHaveAttribute("aria-busy", "true");
+    expect(loadingButton).toBeDisabled();
+    expect(loadingButton).toHaveTextContent("Submit order");
+    expect(
+      screen.getByText("Loading", { selector: ".agency-visually-hidden" }),
+    ).toBeInTheDocument();
   });
 
-  it("allows an explicit submit type and preserves its accessible name", () => {
-    const html = renderToStaticMarkup(<Button type="submit" aria-label="Save profile">Save</Button>);
-    expect(html).toContain('type="submit"');
-    expect(html).toContain('aria-label="Save profile"');
+  it("allows an explicit submit type and preserves its accessible name", async () => {
+    withProvider(
+      <Button type="submit" aria-label="Save profile">
+        Save
+      </Button>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Save profile" }),
+    ).toHaveAttribute("type", "submit");
+  });
+
+  it("has no axe violations inside AgencyProvider", async () => {
+    const { container } = withProvider(<Button>Continue</Button>);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
   });
 });
 
 describe("Input accessibility", () => {
   it("associates its visible label and hint with the input", () => {
-    const html = renderToStaticMarkup(<Input id="email" label="Email address" hint="Use your work email" />);
-    expect(html).toContain('<label class="agency-label" for="email">Email address</label>');
-    expect(html).toContain('id="email"');
-    expect(html).toContain('aria-describedby="email-hint"');
-    expect(html).toContain('id="email-hint"');
+    withProvider(
+      <Input id="email" label="Email address" hint="Use your work email" />,
+    );
+    const input = screen.getByLabelText("Email address");
+    expect(input).toHaveAttribute("id", "email");
+    expect(input).toHaveAttribute("aria-describedby", "email-hint");
+    expect(document.getElementById("email-hint")).toHaveTextContent(
+      "Use your work email",
+    );
   });
 
   it("announces errors, marks invalid input, and retains caller descriptions", () => {
-    const html = renderToStaticMarkup(<Input id="email" aria-describedby="privacy-note" label="Email address" hint="Will not be shared" error="Enter a valid email" />);
-    expect(html).toContain('aria-invalid="true"');
-    expect(html).toContain('aria-describedby="privacy-note email-error"');
-    expect(html).toContain('id="email-error" role="alert"');
-    expect(html).not.toContain('id="email-hint"');
+    withProvider(
+      <Input
+        id="email"
+        aria-describedby="privacy-note"
+        label="Email address"
+        hint="Will not be shared"
+        error="Enter a valid email"
+      />,
+    );
+    const input = screen.getByLabelText("Email address");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      "privacy-note email-error",
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid email");
+    expect(document.getElementById("email-hint")).toBeNull();
   });
 
   it("supports caller-provided accessible names when a visible label is not appropriate", () => {
-    const html = renderToStaticMarkup(<Input aria-label="Search components" placeholder="Search" />);
-    expect(html).toContain('aria-label="Search components"');
-    expect(html).toContain('placeholder="Search"');
+    withProvider(<Input aria-label="Search components" placeholder="Search" />);
+    expect(
+      screen.getByRole("textbox", { name: "Search components" }),
+    ).toHaveAttribute("placeholder", "Search");
+  });
+
+  it("has no axe violations inside AgencyProvider", async () => {
+    const { container } = withProvider(<Input label="Name" id="name" />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
   });
 });
 
 describe("Card", () => {
   it("renders its content in the card section", () => {
-    const html = renderToStaticMarkup(<Card aria-label="Account summary">Balance</Card>);
-    expect(html).toContain('<section class="agency-card" aria-label="Account summary">Balance</section>');
+    withProvider(<Card aria-label="Account summary">Balance</Card>);
+    expect(screen.getByLabelText("Account summary")).toHaveTextContent(
+      "Balance",
+    );
+    expect(screen.getByLabelText("Account summary").tagName).toBe("SECTION");
   });
 });
 
 describe("content, feedback, and layout components", () => {
-  it("gives avatars an accessible name and supports decorative use", () => {
-    const fallback = renderToStaticMarkup(<Avatar name="Amina Yusuf" />);
-    expect(fallback).toContain('role="img" aria-label="Amina Yusuf"');
-    expect(fallback).toContain(">AY</span>");
-    const decorative = renderToStaticMarkup(<Avatar name="Amina Yusuf" decorative />);
-    expect(decorative).toContain('aria-hidden="true"');
-    expect(decorative).not.toContain('aria-label="Amina Yusuf"');
+  it("gives avatars an accessible name", () => {
+    withProvider(<Avatar name="Amina Yusuf" />);
+    expect(screen.getByRole("img", { name: "Amina Yusuf" })).toHaveTextContent(
+      "AY",
+    );
+  });
+
+  it("supports decorative avatars without an accessible name", () => {
+    const { container } = withProvider(
+      <Avatar name="Amina Yusuf" decorative />,
+    );
+    expect(container.querySelector(".agency-avatar")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(container.querySelector('[aria-label="Amina Yusuf"]')).toBeNull();
   });
 
   it("renders a count badge and a named status dot", () => {
-    const count = renderToStaticMarkup(<Badge value={120} max={99} tone="danger" />);
-    expect(count).toContain(">99+</span>");
-    const dot = renderToStaticMarkup(<Badge dot label="3 unread notifications" tone="info" />);
-    expect(dot).toContain('aria-label="3 unread notifications"');
-    expect(dot).toContain("agency-badge-dot");
+    const { container: countContainer } = withProvider(
+      <Badge value={120} max={99} tone="danger" />,
+    );
+    expect(countContainer).toHaveTextContent("99+");
+
+    withProvider(<Badge dot label="3 unread notifications" tone="info" />);
+    expect(screen.getByLabelText("3 unread notifications")).toBeInTheDocument();
+    expect(document.querySelector(".agency-badge-dot")).toBeInTheDocument();
   });
 
   it("uses status semantics for messages and alert semantics for errors", () => {
-    const info = renderToStaticMarkup(<InlineMessage title="Saved">Changes are ready.</InlineMessage>);
-    expect(info).toContain('role="status" aria-live="polite"');
-    expect(info).toContain("Changes are ready.");
-    const error = renderToStaticMarkup(<InlineMessage tone="error">Publishing failed.</InlineMessage>);
-    expect(error).toContain('role="alert"');
+    withProvider(
+      <InlineMessage title="Saved">Changes are ready.</InlineMessage>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Changes are ready.");
+
+    withProvider(
+      <InlineMessage tone="error">Publishing failed.</InlineMessage>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Publishing failed.");
   });
 
   it("renders token-spaced layout primitives", () => {
-    const vertical = renderToStaticMarkup(<Stack gap={4}><span>A</span><span>B</span></Stack>);
-    expect(vertical).toContain("agency-stack");
-    expect(vertical).toContain("--agency-space-4");
-    const horizontal = renderToStaticMarkup(<Inline wrap={false}><span>A</span><span>B</span></Inline>);
-    expect(horizontal).toContain("agency-inline");
-    expect(horizontal).not.toContain("agency-inline--wrap");
+    const { container: vertical } = withProvider(
+      <Stack gap={4}>
+        <span>A</span>
+        <span>B</span>
+      </Stack>,
+    );
+    const stack = vertical.querySelector(".agency-stack");
+    expect(stack).toBeTruthy();
+    expect(
+      (stack as HTMLElement).style.getPropertyValue("--agency-layout-gap"),
+    ).toContain("--agency-space-4");
+
+    const { container: horizontal } = withProvider(
+      <Inline wrap={false}>
+        <span>A</span>
+        <span>B</span>
+      </Inline>,
+    );
+    const inline = horizontal.querySelector(".agency-inline");
+    expect(inline?.className).not.toContain("agency-inline--wrap");
   });
 });

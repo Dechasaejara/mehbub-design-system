@@ -8,37 +8,12 @@ concurrency:
   group: release-main
   cancel-in-progress: false
 jobs:
-  changesets:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v1
-        with:
-          version: pnpm version-packages
-          commit: "chore: release packages"
-          title: "chore: release packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  publish:
-    if: contains(github.event.head_commit.message, 'chore: release packages')
-    needs: changesets
+  release:
     runs-on: ubuntu-latest
     environment: package-release
     permissions:
       contents: write
+      pull-requests: write
       packages: write
     steps:
       - uses: actions/checkout@v4
@@ -51,10 +26,34 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-          scope: '@dechasaejara'
+          scope: "@dechasaejara"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm test && pnpm typecheck
-      - run: pnpm release
+      - run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
+      - name: Create release PR or publish packages
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          commit: "chore: release packages"
+          title: "chore: release packages"
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push tags
+        if: steps.changesets.outputs.published == 'true'
+        run: git push origin --tags || true
+      - name: Summarize
+        if: steps.changesets.outputs.published == 'true'
+        run: |
+          {
+            echo "## Package release"
+            echo
+            echo "Published \`@dechasaejara/*\` packages to GitHub Packages."
+            echo
+            echo "- Registry: \`https://npm.pkg.github.com\`"
+            echo "- Scope: \`@dechasaejara\`"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Published packages: \`${{ steps.changesets.outputs.publishedPackages }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
