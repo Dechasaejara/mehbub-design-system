@@ -24,7 +24,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.esm.json && mkdir -p dist/cjs && printf '%s\\n' '{\"type\":\"commonjs\"}' > dist/cjs/package.json && tsc -p tsconfig.cjs.json && cp -r src/tokens dist/esm/tokens && cp -r src/tokens dist/cjs/tokens",
+    "build": "tsc -p tsconfig.esm.json && node ../../scripts/write-cjs-package.mjs && tsc -p tsconfig.cjs.json && node ../../scripts/copy-tokens-json.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "node -e \"console.log('no tests')\""
