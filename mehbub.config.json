@@ -1,0 +1,8 @@
+{
+  "scope": "@dechasaejara",
+  "registry": "https://npm.pkg.github.com",
+  "repository": "Dechasaejara/mehbub-design-system",
+  "productName": "Mehbub Design System",
+  "cssNamespace": "agency",
+  "schemaVersion": "1.0.0"
+}

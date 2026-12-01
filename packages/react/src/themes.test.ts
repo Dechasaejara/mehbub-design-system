@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { defaultTheme, resolveTheme, themeToCssVariables, type AgencyTheme } from "@dechasaejara/themes";
+import {
+  defaultTheme,
+  resolveTheme,
+  themeToCssVariables,
+  type AgencyTheme,
+} from "@dechasaejara/themes";
 
 const brand: AgencyTheme = {
   ...defaultTheme,
@@ -7,7 +12,9 @@ const brand: AgencyTheme = {
   colors: { ...defaultTheme.colors, primary: "#123456" },
   modes: { dark: { background: "#101010", text: "#F0F0F0" } },
   spacing: { 2: "9px" },
-  shadows: { sm: { color: "#000000", offsetX: 0, offsetY: 2, blur: 4, opacity: 0.2 } }
+  shadows: {
+    sm: { color: "#000000", offsetX: 0, offsetY: 2, blur: 4, opacity: 0.2 },
+  },
 };
 
 describe("theme resolution", () => {
@@ -15,7 +22,9 @@ describe("theme resolution", () => {
     const dark = resolveTheme(brand, "dark");
     expect(dark.colors.background).toBe("#101010");
     expect(dark.colors.primary).toBe(defaultTheme.modes?.dark?.primary);
-    expect(resolveTheme(brand).colors.background).toBe(defaultTheme.colors.background);
+    expect(resolveTheme(brand).colors.background).toBe(
+      defaultTheme.colors.background,
+    );
     expect(brand.colors.background).toBe(defaultTheme.colors.background);
   });
 

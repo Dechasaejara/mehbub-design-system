@@ -1,54 +1,102 @@
 :root {
-  --brand-name: Client Alpha;
-  --brand-colors-primary: #183B61;
-  --brand-colors-on-primary: #FFFFFF;
-  --brand-colors-background: #FFFFFF;
-  --brand-colors-surface: #F3F6FA;
-  --brand-colors-text: #15283D;
-  --brand-colors-muted: #60748A;
-  --brand-colors-border: #D9E2EC;
-  --brand-colors-danger: #B42318;
-  --brand-colors-success: #16805D;
-  --brand-typography-font-family: Inter, system-ui, sans-serif;
-  --brand-typography-heading-family: Inter, system-ui, sans-serif;
-  --brand-radius-sm: 4px;
-  --brand-radius-md: 8px;
-  --brand-radius-lg: 12px;
-  --brand-radius-pill: 9999px;
-  --brand-modes-dark-primary: #9CC7F0;
-  --brand-modes-dark-on-primary: #10243A;
-  --brand-modes-dark-background: #0E1B2A;
-  --brand-modes-dark-surface: #182B40;
-  --brand-modes-dark-text: #F2F6FA;
-  --brand-modes-dark-muted: #B1C0CF;
-  --brand-modes-dark-border: #30465D;
-  --brand-modes-dark-danger: #FF9B91;
-  --brand-modes-dark-success: #73D1A9;
-  --brand-spacing-1: 4px;
-  --brand-spacing-2: 8px;
-  --brand-spacing-3: 12px;
-  --brand-spacing-4: 16px;
-  --brand-spacing-6: 24px;
-  --brand-spacing-8: 32px;
-  --brand-shadows-sm-color: #0F172A;
-  --brand-shadows-sm-offset-x: 0;
-  --brand-shadows-sm-offset-y: 1;
-  --brand-shadows-sm-blur: 2;
-  --brand-shadows-sm-spread: 0;
-  --brand-shadows-sm-opacity: 0.1;
-  --brand-shadows-md-color: #0F172A;
-  --brand-shadows-md-offset-x: 0;
-  --brand-shadows-md-offset-y: 4;
-  --brand-shadows-md-blur: 12;
-  --brand-shadows-md-spread: 0;
-  --brand-shadows-md-opacity: 0.16;
-  --brand-components-button-radius: 8px;
-  --brand-components-button-padding-x: 16px;
-  --brand-components-button-padding-y: 10px;
-  --brand-components-button-font-weight: 600;
-  --brand-components-card-radius: 12px;
-  --brand-components-card-padding: 16px;
-  --brand-components-input-radius: 8px;
-  --brand-components-input-padding-x: 12px;
-  --brand-components-input-padding-y: 10px;
+  --brand-button-bg: #183b61;
+  --brand-button-fg: #ffffff;
+  --brand-button-font-weight: 600;
+  --brand-button-padding-x: 16px;
+  --brand-button-padding-y: 10px;
+  --brand-button-radius: 8px;
+  --brand-card-bg: #f3f6fa;
+  --brand-card-padding: 16px;
+  --brand-card-radius: 12px;
+  --brand-color-action-on-primary: #ffffff;
+  --brand-color-action-primary: #183b61;
+  --brand-ref-color-amber-600: #d97706;
+  --brand-color-bg-background: #ffffff;
+  --brand-color-bg-surface: #f3f6fa;
+  --brand-ref-color-black: #111111;
+  --brand-ref-color-blue-600: #2563eb;
+  --brand-color-border-default: #d9e2ec;
+  --brand-color-danger: #b42318;
+  --brand-ref-color-green-600: #16a34a;
+  --brand-ref-color-red-600: #dc2626;
+  --brand-ref-color-slate-100: #f1f5f9;
+  --brand-ref-color-slate-200: #e2e8f0;
+  --brand-ref-color-slate-500: #64748b;
+  --brand-ref-color-slate-600: #475569;
+  --brand-ref-color-slate-700: #334155;
+  --brand-ref-color-slate-900: #111827;
+  --brand-ref-color-slate-950: #0b1220;
+  --brand-color-success: #16805d;
+  --brand-color-text-muted: #5a6675;
+  --brand-color-text-primary: #15283d;
+  --brand-ref-color-white: #ffffff;
+  --brand-input-border: #d9e2ec;
+  --brand-input-padding-x: 12px;
+  --brand-input-padding-y: 10px;
+  --brand-input-radius: 8px;
+  --brand-radius-control: 8px;
+  --brand-ref-radius-full: 9999px;
+  --brand-ref-radius-lg: 12px;
+  --brand-ref-radius-md: 8px;
+  --brand-ref-radius-none: 0px;
+  --brand-ref-radius-sm: 4px;
+  --brand-radius-surface: 12px;
+  --brand-ref-radius-xl: 16px;
+  --brand-ref-shadow-md: 0 4px 12px 0 rgba(15, 23, 42, 0.16);
+  --brand-ref-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.1);
+  --brand-ref-spacing-0: 0px;
+  --brand-ref-spacing-1: 4px;
+  --brand-ref-spacing-10: 40px;
+  --brand-ref-spacing-12: 48px;
+  --brand-ref-spacing-2: 8px;
+  --brand-ref-spacing-3: 12px;
+  --brand-ref-spacing-4: 16px;
+  --brand-ref-spacing-5: 20px;
+  --brand-ref-spacing-6: 24px;
+  --brand-ref-spacing-8: 32px;
+  --brand-spacing-control-x: 12px;
+  --brand-spacing-control-y: 8px;
+  --brand-spacing-inset-md: 16px;
+  --brand-ref-typography-fontFamily: Inter, system-ui, sans-serif;
+  --brand-ref-typography-fontSize-2xl: 32px;
+  --brand-ref-typography-fontSize-lg: 18px;
+  --brand-ref-typography-fontSize-md: 16px;
+  --brand-ref-typography-fontSize-sm: 14px;
+  --brand-ref-typography-fontSize-xl: 24px;
+  --brand-typography-weight-emphasis: 600;
+  /* @deprecated use --brand-color-action-primary */
+  --brand-color-primary: var(--brand-color-action-primary);
+  /* @deprecated use --brand-color-bg-surface */
+  --brand-color-surface: var(--brand-color-bg-surface);
+  /* @deprecated use --brand-color-text-primary */
+  --brand-color-text: var(--brand-color-text-primary);
+  /* @deprecated use --brand-color-action-on-primary */
+  --brand-color-on-primary: var(--brand-color-action-on-primary);
+  /* @deprecated use --brand-color-bg-background */
+  --brand-color-background: var(--brand-color-bg-background);
+  /* @deprecated use --brand-color-text-muted */
+  --brand-color-muted: var(--brand-color-text-muted);
+  /* @deprecated use --brand-color-border-default */
+  --brand-color-border: var(--brand-color-border-default);
+  /* @deprecated use --brand-color-danger */
+  --brand-color-danger: var(--brand-color-danger);
+  /* @deprecated use --brand-color-success */
+  --brand-color-success: var(--brand-color-success);
+}
+
+[data-agency-mode="dark"],
+.brand-dark {
+  --brand-button-bg: #9cc7f0;
+  --brand-button-fg: #10243a;
+  --brand-card-bg: #182b40;
+  --brand-color-action-on-primary: #10243a;
+  --brand-color-action-primary: #9cc7f0;
+  --brand-color-bg-background: #0e1b2a;
+  --brand-color-bg-surface: #182b40;
+  --brand-color-border-default: #30465d;
+  --brand-color-danger: #ff9b91;
+  --brand-color-success: #73d1a9;
+  --brand-color-text-muted: #b1c0cf;
+  --brand-color-text-primary: #f2f6fa;
+  --brand-input-border: #30465d;
 }

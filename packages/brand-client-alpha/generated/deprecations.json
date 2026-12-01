@@ -1,0 +1,58 @@
+{
+  "deprecations": [
+    {
+      "cssVar": "--brand-color-primary",
+      "tokenPath": "color.action.primary",
+      "replacedBy": "--brand-color-action-primary",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-surface",
+      "tokenPath": "color.bg.surface",
+      "replacedBy": "--brand-color-bg-surface",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-text",
+      "tokenPath": "color.text.primary",
+      "replacedBy": "--brand-color-text-primary",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-on-primary",
+      "tokenPath": "color.action.on-primary",
+      "replacedBy": "--brand-color-action-on-primary",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-background",
+      "tokenPath": "color.bg.background",
+      "replacedBy": "--brand-color-bg-background",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-muted",
+      "tokenPath": "color.text.muted",
+      "replacedBy": "--brand-color-text-muted",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-border",
+      "tokenPath": "color.border.default",
+      "replacedBy": "--brand-color-border-default",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-danger",
+      "tokenPath": "color.danger",
+      "replacedBy": "--brand-color-danger",
+      "kind": "css-alias"
+    },
+    {
+      "cssVar": "--brand-color-success",
+      "tokenPath": "color.success",
+      "replacedBy": "--brand-color-success",
+      "kind": "css-alias"
+    }
+  ]
+}
