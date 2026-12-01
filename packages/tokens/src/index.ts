@@ -1,30 +1,3 @@
-import { accessSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import primitiveJson from "./tokens/primitive.json" with { type: "json" };
-import { loadTokenTrees, resolveTokens } from "./resolve.js";
-
-export {
-  applyOverrides,
-  buildArtifacts,
-  collectTokenLeaves,
-  contrastCheck,
-  emitCss,
-  emitDeprecations,
-  emitDtcgJson,
-  emitManifest,
-  emitNativeTypeScript,
-  emitTypeScript,
-  loadTokenTrees,
-  resolveTokens,
-  type DtcgLeaf,
-  type EmitOptions,
-  type ResolveOptions,
-  type ResolveResult,
-  type ResolvedToken,
-  type TokenTier,
-} from "./resolve.js";
-
 export {
   contrastRatio,
   meetsContrastRequirement,
@@ -34,92 +7,54 @@ export {
   type ContrastPair,
 } from "./contrast.js";
 
-function resolveTokensDir(): string {
-  const here = dirname(fileURLToPath(import.meta.url));
-  for (const candidate of [join(here, "tokens"), join(here, "..", "src", "tokens")]) {
-    try {
-      accessSync(join(candidate, "primitive.json"));
-      return candidate;
-    } catch {
-      /* try next */
-    }
-  }
-  return join(here, "..", "src", "tokens");
-}
-
-const tokensDir = resolveTokensDir();
-
-/** Resolved primitive tier values from the default DTCG tree. */
-export function getResolvedPrimitives(): Record<string, string | number> {
-  const trees = loadTokenTrees(tokensDir);
-  const { tokens, errors } = resolveTokens(trees, { validateContrast: false });
-  if (errors.length) throw new Error(errors.join("\n"));
-  const out: Record<string, string | number> = {};
-  for (const token of tokens.values()) {
-    if (token.tier === "primitive") out[token.path] = token.light;
-  }
-  return out;
-}
-
-/** Maps flat DTCG primitive paths to the legacy nested `primitiveTokens` shape. */
-export function primitiveTokensFromResolved(
-  flat: Record<string, string | number>,
-): {
-  color: Record<string, string | number>;
-  spacing: Record<string, string | number>;
-  radius: Record<string, string | number>;
+/** Legacy nested primitive palette used by themes and components. */
+export const primitiveTokens = {
+  color: {
+    white: "#FFFFFF",
+    black: "#111111",
+    slate950: "#0B1220",
+    slate900: "#111827",
+    slate700: "#334155",
+    slate500: "#64748B",
+    slate200: "#E2E8F0",
+    slate100: "#F1F5F9",
+    blue600: "#2563EB",
+    green600: "#16A34A",
+    amber600: "#D97706",
+    red600: "#DC2626",
+  },
+  spacing: {
+    0: "0px",
+    1: "4px",
+    2: "8px",
+    3: "12px",
+    4: "16px",
+    5: "20px",
+    6: "24px",
+    8: "32px",
+    10: "40px",
+    12: "48px",
+  },
+  radius: {
+    none: "0px",
+    sm: "4px",
+    md: "8px",
+    lg: "12px",
+    xl: "16px",
+    full: "9999px",
+  },
   typography: {
-    fontFamily: string | number;
-    fontSize: Record<string, string | number>;
-  };
-} {
-  const color: Record<string, string | number> = {
-    white: flat["color.white"] ?? "#FFFFFF",
-    black: flat["color.black"] ?? "#111111",
-    slate950: flat["color.slate.950"] ?? "#0B1220",
-    slate900: flat["color.slate.900"] ?? "#111827",
-    slate700: flat["color.slate.700"] ?? "#334155",
-    slate600: flat["color.slate.600"] ?? "#475569",
-    slate500: flat["color.slate.500"] ?? "#64748B",
-    slate200: flat["color.slate.200"] ?? "#E2E8F0",
-    slate100: flat["color.slate.100"] ?? "#F1F5F9",
-    blue600: flat["color.blue.600"] ?? "#2563EB",
-    green600: flat["color.green.600"] ?? "#16A34A",
-    amber600: flat["color.amber.600"] ?? "#D97706",
-    red600: flat["color.red.600"] ?? "#DC2626",
-  };
-
-  const spacing: Record<string, string | number> = {};
-  for (const key of ["0", "1", "2", "3", "4", "5", "6", "8", "10", "12"]) {
-    spacing[key] = flat[`spacing.${key}`] ?? `${Number(key) * 4}px`;
-  }
-
-  const radius: Record<string, string | number> = {};
-  for (const key of ["none", "sm", "md", "lg", "xl", "full"]) {
-    radius[key] =
-      flat[`radius.${key}`] ??
-      ({ none: "0px", sm: "4px", md: "8px", lg: "12px", xl: "16px", full: "9999px" }[key] as string);
-  }
-
-  const fontSize: Record<string, string | number> = {};
-  for (const key of ["sm", "md", "lg", "xl", "2xl"]) {
-    fontSize[key] = flat[`typography.fontSize.${key}`] ?? "16px";
-  }
-
-  return {
-    color,
-    spacing,
-    radius,
-    typography: {
-      fontFamily: flat["typography.fontFamily"] ?? "Inter, ui-sans-serif, system-ui, sans-serif",
-      fontSize,
-    },
-  };
-}
-
-/** Legacy nested primitive palette (values derived from default DTCG primitives). */
-export const primitiveTokens = primitiveTokensFromResolved(getResolvedPrimitives());
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
+    fontSize: { sm: "14px", md: "16px", lg: "18px", xl: "24px", "2xl": "32px" },
+  },
+} as const;
 
 export type PrimitiveTokens = typeof primitiveTokens;
 
-export const dtcgPrimitiveSource = primitiveJson;
+// Node-oriented DTCG helpers are available from the resolve module for scripts.
+export type {
+  DtcgLeaf,
+  ResolveResult,
+  ResolvedToken,
+  TokenTier,
+} from "./resolve.js";

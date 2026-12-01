@@ -65,11 +65,11 @@ export const tokens = {
   "input.radius": "8px",
   "input.padding-x": "12px",
   "input.padding-y": "10px",
-  "input.border": "#D9E2EC"
+  "input.border": "#D9E2EC",
 } as const;
 export type TokenMap = typeof tokens;
 export const tokensByTier = {
-  "primitive": {
+  primitive: {
     "color.white": "#FFFFFF",
     "color.black": "#111111",
     "color.slate.100": "#F1F5F9",
@@ -106,9 +106,9 @@ export const tokensByTier = {
     "typography.fontSize.xl": "24px",
     "typography.fontSize.2xl": "32px",
     "shadow.sm": "0 1px 2px 0 rgba(15, 23, 42, 0.1)",
-    "shadow.md": "0 4px 12px 0 rgba(15, 23, 42, 0.16)"
+    "shadow.md": "0 4px 12px 0 rgba(15, 23, 42, 0.16)",
   },
-  "semantic": {
+  semantic: {
     "color.bg.background": "#FFFFFF",
     "color.bg.surface": "#F3F6FA",
     "color.text.primary": "#15283D",
@@ -123,9 +123,9 @@ export const tokensByTier = {
     "spacing.control-y": "8px",
     "spacing.control-x": "12px",
     "spacing.inset-md": "16px",
-    "typography.weight.emphasis": 600
+    "typography.weight.emphasis": 600,
   },
-  "component": {
+  component: {
     "button.bg": "#183B61",
     "button.fg": "#FFFFFF",
     "button.radius": "8px",
@@ -138,6 +138,6 @@ export const tokensByTier = {
     "input.radius": "8px",
     "input.padding-x": "12px",
     "input.padding-y": "10px",
-    "input.border": "#D9E2EC"
-  }
+    "input.border": "#D9E2EC",
+  },
 } as const;

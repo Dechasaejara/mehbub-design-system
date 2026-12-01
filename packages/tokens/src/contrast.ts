@@ -6,7 +6,9 @@ function channel(value: number): number {
 }
 
 /** Parses a six-digit hex color to RGB channels. */
-export function parseHexColor(input: string): { r: number; g: number; b: number } | null {
+export function parseHexColor(
+  input: string,
+): { r: number; g: number; b: number } | null {
   const match = HEX6.exec(input.trim());
   if (!match) return null;
   const hex = match[1];
@@ -21,11 +23,16 @@ export function parseHexColor(input: string): { r: number; g: number; b: number 
 export function relativeLuminance(hex: string): number | null {
   const rgb = parseHexColor(hex);
   if (!rgb) return null;
-  return 0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b);
+  return (
+    0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b)
+  );
 }
 
 /** Contrast ratio between two hex foreground/background colors (1–21). */
-export function contrastRatio(foreground: string, background: string): number | null {
+export function contrastRatio(
+  foreground: string,
+  background: string,
+): number | null {
   const l1 = relativeLuminance(foreground);
   const l2 = relativeLuminance(background);
   if (l1 === null || l2 === null) return null;
@@ -34,7 +41,11 @@ export function contrastRatio(foreground: string, background: string): number | 
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-export type ContrastPair = { foreground: string; background: string; label: string };
+export type ContrastPair = {
+  foreground: string;
+  background: string;
+  label: string;
+};
 
 const MIN_CONTRAST = 4.5;
 
@@ -51,7 +62,10 @@ export function meetsContrastRequirement(
 export function validateContrastPairs(
   pairs: ContrastPair[],
   minimum = MIN_CONTRAST,
-): { ok: boolean; failures: Array<{ pair: ContrastPair; ratio: number | null }> } {
+): {
+  ok: boolean;
+  failures: Array<{ pair: ContrastPair; ratio: number | null }>;
+} {
   const failures: Array<{ pair: ContrastPair; ratio: number | null }> = [];
   for (const pair of pairs) {
     const ratio = contrastRatio(pair.foreground, pair.background);

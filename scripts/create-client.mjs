@@ -10,17 +10,28 @@ const read = (name) => {
   return arg ? arg.split("=").slice(1).join("=") : undefined;
 };
 const force = args.includes("--force");
-const slug = (read("name") || args.find((a) => !a.startsWith("--")) || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (read("name") || args.find((a) => !a.startsWith("--")) || "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
 if (!slug) {
-  console.error(`Usage: node scripts/create-client.mjs --name=client-name [--force]`);
+  console.error(
+    `Usage: node scripts/create-client.mjs --name=client-name [--force]`,
+  );
   process.exit(1);
 }
 const target = path.join(root, "packages", `brand-${slug}`);
 if (fs.existsSync(target) && !force) {
-  console.error(`Refusing to overwrite existing directory: ${target}. Pass --force to replace.`);
+  console.error(
+    `Refusing to overwrite existing directory: ${target}. Pass --force to replace.`,
+  );
   process.exit(1);
 }
-const pascal = slug.replace(/^client-/, "").split("-").map((s) => s[0].toUpperCase() + s.slice(1)).join("");
+const pascal = slug
+  .replace(/^client-/, "")
+  .split("-")
+  .map((s) => s[0].toUpperCase() + s.slice(1))
+  .join("");
 const tokens = {
   $schema: "../../packages/tokens/tokens.schema.json",
   name: { $value: pascal, $type: "string" },
@@ -33,7 +44,11 @@ const tokens = {
   },
   color: {
     action: {
-      primary: { $value: "#245B8F", $type: "color", $description: "Brand primary action" },
+      primary: {
+        $value: "#245B8F",
+        $type: "color",
+        $description: "Brand primary action",
+      },
       "on-primary": { $value: "#FFFFFF", $type: "color" },
     },
     bg: {
@@ -61,7 +76,10 @@ const tokens = {
 
 fs.mkdirSync(path.join(target, "src"), { recursive: true });
 fs.mkdirSync(path.join(target, "assets"), { recursive: true });
-fs.writeFileSync(path.join(target, "brand.tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
+fs.writeFileSync(
+  path.join(target, "brand.tokens.json"),
+  JSON.stringify(tokens, null, 2) + "\n",
+);
 fs.writeFileSync(
   path.join(target, "package.json"),
   JSON.stringify(
@@ -90,7 +108,8 @@ fs.writeFileSync(
       },
       files: ["dist", "brand.tokens.json", "assets"],
       scripts: {
-        build: "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
+        build:
+          "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
         typecheck: "tsc -p tsconfig.esm.json --noEmit",
         lint: "tsc -p tsconfig.esm.json --noEmit",
         test: "node -e \"console.log('no tests')\"",
@@ -116,20 +135,58 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(target, "tsconfig.json"),
-  JSON.stringify({ extends: "../../tsconfig.base.json", compilerOptions: { rootDir: "src", lib: ["ES2022"] }, include: ["src"] }, null, 2) + "\n",
+  JSON.stringify(
+    {
+      extends: "../../tsconfig.base.json",
+      compilerOptions: { rootDir: "src", lib: ["ES2022"] },
+      include: ["src"],
+    },
+    null,
+    2,
+  ) + "\n",
 );
 fs.writeFileSync(
   path.join(target, "tsconfig.esm.json"),
-  JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { outDir: "dist/esm", module: "ESNext", moduleResolution: "Bundler" } }, null, 2) + "\n",
+  JSON.stringify(
+    {
+      extends: "./tsconfig.json",
+      compilerOptions: {
+        outDir: "dist/esm",
+        module: "ESNext",
+        moduleResolution: "Bundler",
+      },
+    },
+    null,
+    2,
+  ) + "\n",
 );
 fs.writeFileSync(
   path.join(target, "tsconfig.cjs.json"),
-  JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { outDir: "dist/cjs", module: "CommonJS", moduleResolution: "Node" } }, null, 2) + "\n",
+  JSON.stringify(
+    {
+      extends: "./tsconfig.json",
+      compilerOptions: {
+        outDir: "dist/cjs",
+        module: "CommonJS",
+        moduleResolution: "Node",
+      },
+    },
+    null,
+    2,
+  ) + "\n",
 );
 fs.writeFileSync(
   path.join(target, "src/index.ts"),
   `import type { AgencyTheme } from "${scope}/themes";\nimport { createTheme } from "${scope}/themes";\n\nexport const Client${pascal}Theme: AgencyTheme = createTheme({\n  name: "${pascal}",\n  colors: {\n    primary: "#245B8F",\n    onPrimary: "#FFFFFF",\n    background: "#FFFFFF",\n    surface: "#F5F7FA",\n    text: "#142235",\n    muted: "#64748B",\n    border: "#DCE3EA"\n  },\n  typography: { fontFamily: "Inter, system-ui, sans-serif" },\n  radius: { sm: "4px", md: "8px", lg: "12px", pill: "9999px" }\n});\n`,
 );
-fs.writeFileSync(path.join(target, "src/native.ts"), `export { Client${pascal}Theme as Client${pascal}NativeTheme } from "./index.js";\n`);
-fs.writeFileSync(path.join(target, "assets/README.md"), `# ${pascal} brand assets\n\nPlace approved logos and icons here. Export them via \`./assets/*\`.\n`);
-console.log(`Created ${path.relative(root, target)}. Run pnpm install && pnpm tokens:build && pnpm --filter ${packageName(`brand-${slug}`)} build.`);
+fs.writeFileSync(
+  path.join(target, "src/native.ts"),
+  `export { Client${pascal}Theme as Client${pascal}NativeTheme } from "./index.js";\n`,
+);
+fs.writeFileSync(
+  path.join(target, "assets/README.md"),
+  `# ${pascal} brand assets\n\nPlace approved logos and icons here. Export them via \`./assets/*\`.\n`,
+);
+console.log(
+  `Created ${path.relative(root, target)}. Run pnpm install && pnpm tokens:build && pnpm --filter ${packageName(`brand-${slug}`)} build.`,
+);

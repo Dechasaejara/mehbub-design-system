@@ -19,7 +19,9 @@
       "require": "./dist/cjs/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && printf '%s\\n' '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

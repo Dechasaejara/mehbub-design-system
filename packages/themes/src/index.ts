@@ -24,9 +24,21 @@ export type ThemeShadow = {
 export type ThemeColors = ColorTokens;
 
 export type ComponentTokens = {
-  button?: { radius?: string; paddingX?: string; paddingY?: string; fontWeight?: number | string; bg?: string; fg?: string };
+  button?: {
+    radius?: string;
+    paddingX?: string;
+    paddingY?: string;
+    fontWeight?: number | string;
+    bg?: string;
+    fg?: string;
+  };
   card?: { radius?: string; padding?: string; bg?: string };
-  input?: { radius?: string; paddingX?: string; paddingY?: string; border?: string };
+  input?: {
+    radius?: string;
+    paddingX?: string;
+    paddingY?: string;
+    border?: string;
+  };
 };
 
 export type BrandAssets = {
@@ -55,11 +67,16 @@ function isObject(value: unknown): value is Record<string, unknown> {
 function deepMerge<T>(base: T, override: Partial<T> | undefined): T {
   if (!override) return structuredClone(base);
   if (!isObject(base) || !isObject(override)) return (override as T) ?? base;
-  const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  const result: Record<string, unknown> = {
+    ...(base as Record<string, unknown>),
+  };
   for (const [key, value] of Object.entries(override)) {
     if (value === undefined) continue;
     const current = result[key];
-    result[key] = isObject(current) && isObject(value) ? deepMerge(current, value) : structuredClone(value);
+    result[key] =
+      isObject(current) && isObject(value)
+        ? deepMerge(current, value)
+        : structuredClone(value);
   }
   return result as T;
 }
@@ -100,23 +117,51 @@ export const defaultTheme: AgencyTheme = {
     pill: primitiveTokens.radius.full,
   },
   shadows: {
-    sm: { color: "#0F172A", offsetX: 0, offsetY: 1, blur: 2, spread: 0, opacity: 0.08 },
-    md: { color: "#0F172A", offsetX: 0, offsetY: 4, blur: 12, spread: 0, opacity: 0.12 },
+    sm: {
+      color: "#0F172A",
+      offsetX: 0,
+      offsetY: 1,
+      blur: 2,
+      spread: 0,
+      opacity: 0.08,
+    },
+    md: {
+      color: "#0F172A",
+      offsetX: 0,
+      offsetY: 4,
+      blur: 12,
+      spread: 0,
+      opacity: 0.12,
+    },
   },
   components: {
-    button: { radius: "var(--agency-radius-md)", paddingX: "16px", paddingY: "10px", fontWeight: 600 },
+    button: {
+      radius: "var(--agency-radius-md)",
+      paddingX: "16px",
+      paddingY: "10px",
+      fontWeight: 600,
+    },
     card: { radius: "var(--agency-radius-lg)", padding: "16px" },
-    input: { radius: "var(--agency-radius-md)", paddingX: "12px", paddingY: "10px" },
+    input: {
+      radius: "var(--agency-radius-md)",
+      paddingX: "12px",
+      paddingY: "10px",
+    },
   },
   assets: {},
 };
 
-export function createTheme(partial: Partial<AgencyTheme> & Pick<AgencyTheme, "name">): AgencyTheme {
+export function createTheme(
+  partial: Partial<AgencyTheme> & Pick<AgencyTheme, "name">,
+): AgencyTheme {
   return extendTheme(defaultTheme, partial);
 }
 
 /** Non-mutating deep merge of theme overrides onto a base theme. */
-export function extendTheme(base: AgencyTheme, overrides: Partial<AgencyTheme> = {}): AgencyTheme {
+export function extendTheme(
+  base: AgencyTheme,
+  overrides: Partial<AgencyTheme> = {},
+): AgencyTheme {
   const frozenBase = structuredClone(base);
   const next = deepMerge(frozenBase, overrides);
   if (process.env.NODE_ENV !== "production") {
@@ -125,13 +170,21 @@ export function extendTheme(base: AgencyTheme, overrides: Partial<AgencyTheme> =
   return next;
 }
 
-export function resolveTheme(theme: AgencyTheme, mode: ThemeMode = "light"): AgencyTheme {
+export function resolveTheme(
+  theme: AgencyTheme,
+  mode: ThemeMode = "light",
+): AgencyTheme {
   const modeColors = mode === "dark" ? (defaultTheme.modes?.dark ?? {}) : {};
   const brandMode = mode === "dark" ? theme.modes?.dark : undefined;
   return {
     ...defaultTheme,
     ...theme,
-    colors: { ...defaultTheme.colors, ...theme.colors, ...modeColors, ...brandMode },
+    colors: {
+      ...defaultTheme.colors,
+      ...theme.colors,
+      ...modeColors,
+      ...brandMode,
+    },
     modes: theme.modes,
     components: deepMerge(defaultTheme.components ?? {}, theme.components),
     assets: deepMerge(defaultTheme.assets ?? {}, theme.assets),
@@ -147,7 +200,10 @@ function shadowToCss(shadow: ThemeShadow): string {
   return `${shadow.offsetX}px ${shadow.offsetY}px ${shadow.blur}px ${shadow.spread ?? 0}px ${color}`;
 }
 
-export function themeToCssVariables(theme: AgencyTheme, mode: ThemeMode = "light"): Record<string, string> {
+export function themeToCssVariables(
+  theme: AgencyTheme,
+  mode: ThemeMode = "light",
+): Record<string, string> {
   const resolved = resolveTheme(theme, mode);
   const variables: Record<string, string> = {
     // Semantic (preferred)
@@ -169,7 +225,8 @@ export function themeToCssVariables(theme: AgencyTheme, mode: ThemeMode = "light
     "--agency-color-muted": resolved.colors.muted,
     "--agency-color-border": resolved.colors.border,
     "--agency-font-family": resolved.typography.fontFamily,
-    "--agency-font-heading-family": resolved.typography.headingFamily ?? resolved.typography.fontFamily,
+    "--agency-font-heading-family":
+      resolved.typography.headingFamily ?? resolved.typography.fontFamily,
     "--agency-radius-sm": resolved.radius.sm,
     "--agency-radius-md": resolved.radius.md,
     "--agency-radius-lg": resolved.radius.lg,
@@ -177,14 +234,18 @@ export function themeToCssVariables(theme: AgencyTheme, mode: ThemeMode = "light
   };
 
   for (const [key, value] of Object.entries(resolved.spacing ?? {})) {
-    variables[`--agency-space-${key}`] = typeof value === "number" ? `${value}px` : value;
+    variables[`--agency-space-${key}`] =
+      typeof value === "number" ? `${value}px` : value;
   }
   for (const [key, value] of Object.entries(resolved.shadows ?? {})) {
     variables[`--agency-shadow-${key}`] = shadowToCss(value);
   }
   for (const [name, value] of Object.entries(resolved.components ?? {})) {
     for (const [key, token] of Object.entries(value ?? {})) {
-      const cssKey = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+      const cssKey = key.replace(
+        /[A-Z]/g,
+        (letter) => `-${letter.toLowerCase()}`,
+      );
       variables[`--agency-${name}-${cssKey}`] = String(token);
     }
   }

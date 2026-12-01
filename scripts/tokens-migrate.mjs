@@ -50,7 +50,11 @@ export function legacyBrandToDtcgOverrides(legacy) {
       const path = LEGACY_COLOR_MAP[role];
       if (!path || typeof hex !== "string") continue;
       const darkHex = legacy.modes?.dark?.[role];
-      setNested(semantic, path, colorLeaf(hex, typeof darkHex === "string" ? darkHex : undefined));
+      setNested(
+        semantic,
+        path,
+        colorLeaf(hex, typeof darkHex === "string" ? darkHex : undefined),
+      );
     }
   }
 
@@ -98,25 +102,33 @@ export function legacyBrandToDtcgOverrides(legacy) {
 }
 
 export function isLegacyBrandTokens(data) {
-  return isRecord(data) && isRecord(data.colors) && data.format !== "dtcg-overrides";
+  return (
+    isRecord(data) && isRecord(data.colors) && data.format !== "dtcg-overrides"
+  );
 }
 
 function main() {
   const targets = process.argv.slice(2);
   const files =
     targets.length > 0
-      ? targets.map(file => path.resolve(root, file))
+      ? targets.map((file) => path.resolve(root, file))
       : fs
           .readdirSync(path.join(root, "packages"), { withFileTypes: true })
-          .filter(entry => entry.isDirectory() && entry.name.startsWith("brand-"))
-          .map(entry => path.join(root, "packages", entry.name, "brand.tokens.json"))
-          .filter(file => fs.existsSync(file));
+          .filter(
+            (entry) => entry.isDirectory() && entry.name.startsWith("brand-"),
+          )
+          .map((entry) =>
+            path.join(root, "packages", entry.name, "brand.tokens.json"),
+          )
+          .filter((file) => fs.existsSync(file));
 
   let migrated = 0;
   for (const file of files) {
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
     if (!isLegacyBrandTokens(data)) {
-      console.log(`Skip ${path.relative(root, file)} (already DTCG or unknown format).`);
+      console.log(
+        `Skip ${path.relative(root, file)} (already DTCG or unknown format).`,
+      );
       continue;
     }
     const output = legacyBrandToDtcgOverrides(data);

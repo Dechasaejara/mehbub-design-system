@@ -1,36 +1,36 @@
 :root {
-  --agency-button-bg: #2563EB;
-  --agency-button-fg: #FFFFFF;
+  --agency-button-bg: #2563eb;
+  --agency-button-fg: #ffffff;
   --agency-button-font-weight: 600;
   --agency-button-padding-x: 16px;
   --agency-button-padding-y: 8px;
   --agency-button-radius: 8px;
-  --agency-card-bg: #F1F5F9;
+  --agency-card-bg: #f1f5f9;
   --agency-card-padding: 16px;
   --agency-card-radius: 12px;
-  --agency-color-action-on-primary: #FFFFFF;
-  --agency-color-action-primary: #2563EB;
-  --agency-ref-color-amber-600: #D97706;
-  --agency-color-bg-background: #FFFFFF;
-  --agency-color-bg-surface: #F1F5F9;
+  --agency-color-action-on-primary: #ffffff;
+  --agency-color-action-primary: #2563eb;
+  --agency-ref-color-amber-600: #d97706;
+  --agency-color-bg-background: #ffffff;
+  --agency-color-bg-surface: #f1f5f9;
   --agency-ref-color-black: #111111;
-  --agency-ref-color-blue-600: #2563EB;
-  --agency-color-border-default: #E2E8F0;
-  --agency-color-danger: #DC2626;
-  --agency-ref-color-green-600: #16A34A;
-  --agency-ref-color-red-600: #DC2626;
-  --agency-ref-color-slate-100: #F1F5F9;
-  --agency-ref-color-slate-200: #E2E8F0;
-  --agency-ref-color-slate-500: #64748B;
+  --agency-ref-color-blue-600: #2563eb;
+  --agency-color-border-default: #e2e8f0;
+  --agency-color-danger: #dc2626;
+  --agency-ref-color-green-600: #16a34a;
+  --agency-ref-color-red-600: #dc2626;
+  --agency-ref-color-slate-100: #f1f5f9;
+  --agency-ref-color-slate-200: #e2e8f0;
+  --agency-ref-color-slate-500: #64748b;
   --agency-ref-color-slate-600: #475569;
   --agency-ref-color-slate-700: #334155;
   --agency-ref-color-slate-900: #111827;
-  --agency-ref-color-slate-950: #0B1220;
-  --agency-color-success: #16A34A;
+  --agency-ref-color-slate-950: #0b1220;
+  --agency-color-success: #16a34a;
   --agency-color-text-muted: #475569;
   --agency-color-text-primary: #111827;
-  --agency-ref-color-white: #FFFFFF;
-  --agency-input-border: #E2E8F0;
+  --agency-ref-color-white: #ffffff;
+  --agency-input-border: #e2e8f0;
   --agency-input-padding-x: 12px;
   --agency-input-padding-y: 8px;
   --agency-input-radius: 8px;
@@ -57,7 +57,8 @@
   --agency-spacing-control-x: 12px;
   --agency-spacing-control-y: 8px;
   --agency-spacing-inset-md: 16px;
-  --agency-ref-typography-fontFamily: Inter, ui-sans-serif, system-ui, sans-serif;
+  --agency-ref-typography-fontFamily:
+    Inter, ui-sans-serif, system-ui, sans-serif;
   --agency-ref-typography-fontSize-2xl: 32px;
   --agency-ref-typography-fontSize-lg: 18px;
   --agency-ref-typography-fontSize-md: 16px;
@@ -84,12 +85,13 @@
   --agency-color-success: var(--agency-color-success);
 }
 
-[data-agency-mode="dark"], .agency-dark {
+[data-agency-mode="dark"],
+.agency-dark {
   --agency-card-bg: #111827;
-  --agency-color-bg-background: #0B1220;
+  --agency-color-bg-background: #0b1220;
   --agency-color-bg-surface: #111827;
   --agency-color-border-default: #334155;
-  --agency-color-text-muted: #E2E8F0;
-  --agency-color-text-primary: #FFFFFF;
+  --agency-color-text-muted: #e2e8f0;
+  --agency-color-text-primary: #ffffff;
   --agency-input-border: #334155;
 }

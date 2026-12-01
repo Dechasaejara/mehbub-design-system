@@ -2,7 +2,13 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { cx } from "@dechasaejara/utils";
-import { defaultTheme, resolveTheme, themeToCssVariables, type AgencyTheme, type ThemeMode } from "@dechasaejara/themes";
+import {
+  defaultTheme,
+  resolveTheme,
+  themeToCssVariables,
+  type AgencyTheme,
+  type ThemeMode,
+} from "@dechasaejara/themes";
 
 const ThemeContext = createContext<AgencyTheme>(defaultTheme);
 
@@ -11,7 +17,7 @@ export function AgencyProvider({
   mode = "light",
   style,
   className,
-  children
+  children,
 }: {
   theme?: AgencyTheme;
   mode?: ThemeMode;
@@ -20,7 +26,10 @@ export function AgencyProvider({
   children: React.ReactNode;
 }) {
   const resolvedTheme = useMemo(() => resolveTheme(theme, mode), [theme, mode]);
-  const variables = useMemo(() => themeToCssVariables(theme, mode), [theme, mode]);
+  const variables = useMemo(
+    () => themeToCssVariables(theme, mode),
+    [theme, mode],
+  );
   return (
     <ThemeContext.Provider value={resolvedTheme}>
       <div

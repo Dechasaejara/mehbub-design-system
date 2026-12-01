@@ -51,12 +51,12 @@ The scaffold includes semantic tokens, TypeScript exports, and package metadata.
 
 ## Command reference
 
-| Command | Purpose |
-| --- | --- |
-| `agency init` | Install integration packages and create provider/style setup files |
-| `agency doctor` | Report common setup issues |
-| `agency components` | List supported React components |
-| `agency add <component>` | Write an import and usage example |
-| `agency create-client --name <slug>` | Create a client brand package scaffold |
+| Command                              | Purpose                                                            |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| `agency init`                        | Install integration packages and create provider/style setup files |
+| `agency doctor`                      | Report common setup issues                                         |
+| `agency components`                  | List supported React components                                    |
+| `agency add <component>`             | Write an import and usage example                                  |
+| `agency create-client --name <slug>` | Create a client brand package scaffold                             |
 
 All commands support `agency --help`; the published CLI version is available with `agency --version`.

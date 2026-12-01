@@ -2,19 +2,28 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const root = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../..",
+);
 const configPath = path.join(root, "mehbub.config.json");
 
 export function loadConfig() {
   if (!fs.existsSync(configPath)) {
-    throw new Error(`Missing ${configPath}. Create mehbub.config.json at the repository root.`);
+    throw new Error(
+      `Missing ${configPath}. Create mehbub.config.json at the repository root.`,
+    );
   }
   const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
   if (!config.scope || !String(config.scope).startsWith("@")) {
-    throw new Error('mehbub.config.json "scope" must be an npm scope like "@dechasaejara".');
+    throw new Error(
+      'mehbub.config.json "scope" must be an npm scope like "@dechasaejara".',
+    );
   }
-  if (!config.registry) throw new Error('mehbub.config.json "registry" is required.');
-  if (!config.repository) throw new Error('mehbub.config.json "repository" is required.');
+  if (!config.registry)
+    throw new Error('mehbub.config.json "registry" is required.');
+  if (!config.repository)
+    throw new Error('mehbub.config.json "repository" is required.');
   return {
     root,
     scope: config.scope,

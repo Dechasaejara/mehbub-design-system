@@ -3,8 +3,11 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["ES2022"],
+    "moduleResolution": "Bundler",
     "outDir": "dist/esm",
-    "rootDir": "src"
+    "rootDir": "src",
+    "skipLibCheck": true,
+    "noImplicitAny": false
   },
   "include": ["src"]
 }

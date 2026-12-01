@@ -1,6 +1,7 @@
 {
   "name": "agency-design-platform",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
     "agency:setup": "node scripts/init.mjs",
@@ -26,7 +27,6 @@
     "generate:docs": "node scripts/generate-docs.mjs",
     "tokens:validate": "node scripts/tokens.mjs validate",
     "tokens:build": "node scripts/tokens.mjs build",
-    "tokens:migrate": "node scripts/tokens-migrate.mjs",
     "tokens:migrate": "node scripts/tokens-migrate.mjs",
     "check:deps": "node scripts/check-workspace-deps.mjs",
     "check:stale": "node scripts/check-stale-refs.mjs",

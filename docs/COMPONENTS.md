@@ -4,7 +4,7 @@
 
 Use a native `Button` for an action and keep its accessible name concise and descriptive. The default `type` is `button` so a button inside a form does not submit accidentally. Set `type="submit"` when submitting that form. Native keyboard activation and disabled semantics are preserved.
 
-Choose `primary` for the main action, `secondary` for supporting actions, and `ghost` for low emphasis. Use `sm`, `md`, or `lg` when the surrounding layout calls for a different size. `loading` disables activation, sets `aria-busy`, and replaces the label with “Loading…”. Keep the surrounding context clear so the action remains understandable when its label changes.
+Choose `primary` for the main action, `secondary` for supporting actions, and `ghost` for low emphasis. Use `sm`, `md`, or `lg` when the surrounding layout calls for a different size. `loading` disables activation, sets `aria-busy`, keeps the visible label, and appends visually hidden “Loading” status text so the accessible name stays stable.
 
 ```tsx
 <Button variant="primary" onClick={saveDraft}>Save draft</Button>
@@ -65,3 +65,13 @@ Use `InlineMessage` for feedback next to the content it describes. Info, success
 ## Layout primitives
 
 `Stack` arranges content vertically; `Inline` arranges it horizontally and can wrap. Their numeric `gap` prop refers to the theme's spacing token key, so a `gap={4}` uses `--agency-space-4` and falls back to 16 pixels. Pass a CSS size string for a one-off gap.
+
+## Maturity
+
+| Level         | Entry                              | Promise                                    |
+| ------------- | ---------------------------------- | ------------------------------------------ |
+| alpha         | `@dechasaejara/react/experimental` | may change without notice                  |
+| beta / stable | `@dechasaejara/react`              | SemVer-covered                             |
+| deprecated    | main entry with `@deprecated`      | kept for ≥1 minor, then removed in a major |
+
+Track maturity in `registry/components.json`. Storybook stories show a maturity badge from that registry.

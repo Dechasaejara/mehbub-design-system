@@ -22,13 +22,36 @@ const allowlist = new Set([
 function isAllowed(file) {
   if (allowlist.has(file)) return true;
   if (file.startsWith("docs/AUDIT")) return true;
-  if (file.includes("node_modules/") || file.includes(".turbo/") || file.includes("dist/")) return true;
+  if (
+    file.includes("node_modules/") ||
+    file.includes(".turbo/") ||
+    file.includes("dist/")
+  )
+    return true;
   return false;
 }
 
 const result = spawnSync(
   "rg",
-  ["-n", "--hidden", "-g", "!.git", "-g", "!node_modules", "-g", "!.turbo", "-g", "!dist", "-g", "!.next", "-g", "!pnpm-lock.yaml", "-g", "!*.plan.md", String.raw`@agency/|@mehubub/|@mehbub/|mehubub\.dev|AGENCY-DESIGN-SYSTEM`],
+  [
+    "-n",
+    "--hidden",
+    "-g",
+    "!.git",
+    "-g",
+    "!node_modules",
+    "-g",
+    "!.turbo",
+    "-g",
+    "!dist",
+    "-g",
+    "!.next",
+    "-g",
+    "!pnpm-lock.yaml",
+    "-g",
+    "!*.plan.md",
+    String.raw`@agency/|@mehubub/|@mehbub/|mehubub\.dev|AGENCY-DESIGN-SYSTEM`,
+  ],
   { cwd: root, encoding: "utf8" },
 );
 
@@ -44,7 +67,9 @@ if (result.stdout) {
 }
 
 if (hits.length) {
-  console.error(`Found ${hits.length} stale reference(s). Expected scope ${scope}:`);
+  console.error(
+    `Found ${hits.length} stale reference(s). Expected scope ${scope}:`,
+  );
   for (const hit of hits.slice(0, 50)) console.error(`  ${hit}`);
   if (hits.length > 50) console.error(`  … and ${hits.length - 50} more`);
   process.exit(1);

@@ -17,7 +17,11 @@ export function WorkspaceRoute({
   return (
     <div className="dashboard-shell">
       <aside className="sidebar">
-        <Link className="brand-lockup" href="/" aria-label="Mehbub Design Platform home">
+        <Link
+          className="brand-lockup"
+          href="/"
+          aria-label="Mehbub Design Platform home"
+        >
           <span className="brand-mark">m</span>
           <span>
             mehbub<span className="lockup-light">/studio</span>
@@ -29,7 +33,8 @@ export function WorkspaceRoute({
             <span aria-hidden="true">◫</span> Overview
           </Link>
           <Link className="nav-item" href="/#brands">
-            <span aria-hidden="true">◈</span> Brand library <span className="nav-count">02</span>
+            <span aria-hidden="true">◈</span> Brand library{" "}
+            <span className="nav-count">02</span>
           </Link>
           <Link className="nav-item nav-item-active" href="/buttons">
             <span aria-hidden="true">▦</span> Components

@@ -6,7 +6,17 @@ export { AgencyProvider, useAgencyTheme } from "./provider.js";
 /**
  * @stable Core layout and interactive primitives.
  */
-export { Button, Card, Input, Avatar, Badge, Tag, InlineMessage, Stack, Inline } from "./components.js";
+export {
+  Button,
+  Card,
+  Input,
+  Avatar,
+  Badge,
+  Tag,
+  InlineMessage,
+  Stack,
+  Inline,
+} from "./components.js";
 export type {
   ButtonProps,
   InputProps,
@@ -15,7 +25,7 @@ export type {
   TagProps,
   InlineMessageProps,
   LayoutPrimitiveProps,
-  InlineProps
+  InlineProps,
 } from "./components.js";
 
 /**

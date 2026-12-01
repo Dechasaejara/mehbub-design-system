@@ -18,7 +18,12 @@ const layers = {
 function layerOf(pkgName) {
   const short = pkgName.replace(`${scope}/`, "");
   if (short.startsWith("brand-")) return 4;
-  if (short.startsWith("dashboard") || short.startsWith("docs") || short.startsWith("example-")) return 5;
+  if (
+    short.startsWith("dashboard") ||
+    short.startsWith("docs") ||
+    short.startsWith("example-")
+  )
+    return 5;
   if (short in layers) return layers[short];
   return 5;
 }
@@ -48,10 +53,18 @@ for (const { dir, pkg } of packages) {
   if (!pkg.name?.startsWith(`${scope}/`) && !pkg.private) {
     failures.push(`${dir}: package name ${pkg.name} must start with ${scope}/`);
   }
-  if (pkg.name && !pkg.name.startsWith(`${scope}/`) && pkg.name !== "agency-design-platform") {
-    if (pkg.private && (dir.startsWith("apps/") || dir.startsWith("examples/"))) {
+  if (
+    pkg.name &&
+    !pkg.name.startsWith(`${scope}/`) &&
+    pkg.name !== "agency-design-platform"
+  ) {
+    if (
+      pkg.private &&
+      (dir.startsWith("apps/") || dir.startsWith("examples/"))
+    ) {
       // private apps should still use scoped names in this monorepo
-      if (!pkg.name.startsWith(`${scope}/`)) failures.push(`${dir}: expected scoped private package name`);
+      if (!pkg.name.startsWith(`${scope}/`))
+        failures.push(`${dir}: expected scoped private package name`);
     }
   }
 
@@ -61,10 +74,16 @@ for (const { dir, pkg } of packages) {
     ...(pkg.peerDependencies ?? {}),
   };
   const workspaceDeps = Object.entries(deps)
-    .filter(([name, version]) => name.startsWith(`${scope}/`) || String(version).includes("workspace:"))
+    .filter(
+      ([name, version]) =>
+        name.startsWith(`${scope}/`) || String(version).includes("workspace:"),
+    )
     .map(([name]) => name);
 
-  graph.set(pkg.name, workspaceDeps.filter((name) => name.startsWith(`${scope}/`)));
+  graph.set(
+    pkg.name,
+    workspaceDeps.filter((name) => name.startsWith(`${scope}/`)),
+  );
 
   const fromLayer = layerOf(pkg.name ?? "");
   const short = shortName(pkg.name ?? "");
@@ -81,20 +100,39 @@ for (const { dir, pkg } of packages) {
       // peer react is fine; package dependency on @scope/react is not
       failures.push(`${pkg.name} must not depend on ${dep}`);
     }
-    if (short.startsWith("brand-") && (depShort === "react" || depShort === "react-native")) {
-      failures.push(`${pkg.name} brand package must not depend on UI package ${dep}`);
+    if (
+      short.startsWith("brand-") &&
+      (depShort === "react" || depShort === "react-native")
+    ) {
+      failures.push(
+        `${pkg.name} brand package must not depend on UI package ${dep}`,
+      );
     }
-    if (short === "cli" && ["react", "react-native", "dashboard", "docs"].includes(depShort)) {
+    if (
+      short === "cli" &&
+      ["react", "react-native", "dashboard", "docs"].includes(depShort)
+    ) {
       failures.push(`${pkg.name} must not depend on ${dep}`);
     }
     if (toLayer > fromLayer) {
-      failures.push(`${pkg.name} (layer ${fromLayer}) depends upward on ${dep} (layer ${toLayer})`);
+      failures.push(
+        `${pkg.name} (layer ${fromLayer}) depends upward on ${dep} (layer ${toLayer})`,
+      );
     }
-    if (dep.startsWith(`${scope}/`) && !String(deps[dep]).startsWith("workspace:") && dir.startsWith("packages/")) {
+    if (
+      dep.startsWith(`${scope}/`) &&
+      !String(deps[dep]).startsWith("workspace:") &&
+      dir.startsWith("packages/")
+    ) {
       // allow peer-style ranges only for non-workspace externals; internal should be workspace:*
-      if (Object.prototype.hasOwnProperty.call(pkg.dependencies ?? {}, dep) || Object.prototype.hasOwnProperty.call(pkg.devDependencies ?? {}, dep)) {
+      if (
+        Object.prototype.hasOwnProperty.call(pkg.dependencies ?? {}, dep) ||
+        Object.prototype.hasOwnProperty.call(pkg.devDependencies ?? {}, dep)
+      ) {
         if (!String(deps[dep]).includes("workspace:")) {
-          failures.push(`${pkg.name} should use workspace:* for internal dependency ${dep}`);
+          failures.push(
+            `${pkg.name} should use workspace:* for internal dependency ${dep}`,
+          );
         }
       }
     }
@@ -106,7 +144,9 @@ const visiting = new Set();
 const visited = new Set();
 function visit(node, stack = []) {
   if (visiting.has(node)) {
-    failures.push(`Dependency cycle detected: ${[...stack, node].join(" -> ")}`);
+    failures.push(
+      `Dependency cycle detected: ${[...stack, node].join(" -> ")}`,
+    );
     return;
   }
   if (visited.has(node)) return;
@@ -123,4 +163,6 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Workspace dependency boundaries OK for ${packages.length} packages (scope ${scope}).`);
+console.log(
+  `Workspace dependency boundaries OK for ${packages.length} packages (scope ${scope}).`,
+);

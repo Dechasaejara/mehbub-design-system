@@ -4,11 +4,14 @@
     "jsx": "react-jsx",
     "lib": ["ES2022"],
     "module": "CommonJS",
-    "moduleResolution": "Node",
+    "moduleResolution": "Node10",
     "outDir": "dist/cjs",
     "rootDir": "src",
     "declaration": false,
-    "declarationMap": false
+    "declarationMap": false,
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+    "maxNodeModuleJsDepth": 0
   },
   "include": ["src"]
 }

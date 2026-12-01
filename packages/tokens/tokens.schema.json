@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/Dechasaejara/mehbub-design-system/main/packages/tokens/tokens.schema.json",
   "title": "Mehbub DTCG tokens",
-  "oneOf": [{ "$ref": "#/$defs/dtcgTree" }, { "$ref": "#/$defs/brandOverrides" }, { "$ref": "#/$defs/legacyBrand" }],
+  "oneOf": [
+    { "$ref": "#/$defs/dtcgTree" },
+    { "$ref": "#/$defs/brandOverrides" },
+    { "$ref": "#/$defs/legacyBrand" }
+  ],
   "$defs": {
     "dtcgLeaf": {
       "type": "object",
@@ -18,7 +22,14 @@
         },
         "$type": {
           "type": "string",
-          "enum": ["color", "dimension", "fontFamily", "fontWeight", "shadow", "number"]
+          "enum": [
+            "color",
+            "dimension",
+            "fontFamily",
+            "fontWeight",
+            "shadow",
+            "number"
+          ]
         },
         "$description": { "type": "string" },
         "$deprecated": { "type": "boolean" },
@@ -28,9 +39,14 @@
     },
     "dtcgGroup": {
       "type": "object",
-      "properties": { "$extensions": { "type": "object", "additionalProperties": true } },
+      "properties": {
+        "$extensions": { "type": "object", "additionalProperties": true }
+      },
       "additionalProperties": {
-        "oneOf": [{ "$ref": "#/$defs/dtcgLeaf" }, { "$ref": "#/$defs/dtcgGroup" }]
+        "oneOf": [
+          { "$ref": "#/$defs/dtcgLeaf" },
+          { "$ref": "#/$defs/dtcgGroup" }
+        ]
       }
     },
     "dtcgTree": {
@@ -66,23 +82,46 @@
         "name": { "type": "string", "minLength": 1 },
         "colors": {
           "type": "object",
-          "required": ["primary", "onPrimary", "background", "surface", "text", "muted", "border"],
+          "required": [
+            "primary",
+            "onPrimary",
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "border"
+          ],
           "additionalProperties": { "$ref": "#/$defs/color" }
         },
         "modes": {
           "type": "object",
           "properties": {
-            "light": { "type": "object", "additionalProperties": { "$ref": "#/$defs/color" } },
-            "dark": { "type": "object", "additionalProperties": { "$ref": "#/$defs/color" } }
+            "light": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/color" }
+            },
+            "dark": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/color" }
+            }
           }
         },
         "typography": {
           "type": "object",
           "required": ["fontFamily"],
-          "properties": { "fontFamily": { "type": "string" }, "headingFamily": { "type": "string" } }
+          "properties": {
+            "fontFamily": { "type": "string" },
+            "headingFamily": { "type": "string" }
+          }
         },
-        "spacing": { "type": "object", "additionalProperties": { "type": ["string", "number"] } },
-        "radius": { "type": "object", "additionalProperties": { "type": "string" } },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number"] }
+        },
+        "radius": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
         "shadows": { "type": "object" },
         "components": { "type": "object" }
       },

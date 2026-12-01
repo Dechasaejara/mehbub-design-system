@@ -20,7 +20,9 @@
       "require": "./dist/cjs/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.esm.json && mkdir -p dist/cjs && printf '%s\\n' '{\"type\":\"commonjs\"}' > dist/cjs/package.json && tsc -p tsconfig.cjs.json && cp -r src/tokens dist/esm/tokens && cp -r src/tokens dist/cjs/tokens",
     "typecheck": "tsc -p tsconfig.json --noEmit",

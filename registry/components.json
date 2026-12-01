@@ -55,6 +55,13 @@
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
+    },
+    {
+      "name": "ExperimentalBanner",
+      "maturity": "alpha",
+      "platforms": ["react"],
+      "since": "0.1.0",
+      "description": "Alpha-only banner exported from @dechasaejara/react/experimental"
     }
   ]
 }

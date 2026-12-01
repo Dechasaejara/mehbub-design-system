@@ -1,19 +1,19 @@
 // Generated React Native token exports. Do not edit by hand.
 export const tokenName = "Client Alpha" as const;
 export const nativeColors = {
-  "color_bg_background": "#FFFFFF",
-  "color_bg_surface": "#F3F6FA",
-  "color_text_primary": "#15283D",
-  "color_text_muted": "#5A6675",
-  "color_border_default": "#D9E2EC",
-  "color_action_primary": "#183B61",
+  color_bg_background: "#FFFFFF",
+  color_bg_surface: "#F3F6FA",
+  color_text_primary: "#15283D",
+  color_text_muted: "#5A6675",
+  color_border_default: "#D9E2EC",
+  color_action_primary: "#183B61",
   "color_action_on-primary": "#FFFFFF",
-  "color_danger": "#B42318",
-  "color_success": "#16805D",
-  "button_bg": "#183B61",
-  "button_fg": "#FFFFFF",
-  "card_bg": "#F3F6FA",
-  "input_border": "#D9E2EC"
+  color_danger: "#B42318",
+  color_success: "#16805D",
+  button_bg: "#183B61",
+  button_fg: "#FFFFFF",
+  card_bg: "#F3F6FA",
+  input_border: "#D9E2EC",
 } as const;
 export const nativeSpacing = {
   "0": "0px",
@@ -25,13 +25,13 @@ export const nativeSpacing = {
   "6": "24px",
   "8": "32px",
   "10": "40px",
-  "12": "48px"
+  "12": "48px",
 } as const;
 export const nativeRadius = {
-  "none": "0px",
-  "sm": "4px",
-  "md": "8px",
-  "lg": "12px",
-  "xl": "16px",
-  "full": "9999px"
+  none: "0px",
+  sm: "4px",
+  md: "8px",
+  lg: "12px",
+  xl: "16px",
+  full: "9999px",
 } as const;

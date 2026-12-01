@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { contrastRatio, validateContrastPairs, type ContrastPair } from "./contrast.js";
+import {
+  contrastRatio,
+  validateContrastPairs,
+  type ContrastPair,
+} from "./contrast.js";
 
 export type TokenTier = "primitive" | "semantic" | "component";
 
@@ -40,10 +44,26 @@ const LEGACY_CSS_ALIASES: Record<string, string> = {
 };
 
 const CONTRAST_PAIRS: Array<{ fg: string; bg: string; label: string }> = [
-  { fg: "color.text.primary", bg: "color.bg.background", label: "text on background" },
-  { fg: "color.text.primary", bg: "color.bg.surface", label: "text on surface" },
-  { fg: "color.text.muted", bg: "color.bg.surface", label: "muted text on surface" },
-  { fg: "color.action.on-primary", bg: "color.action.primary", label: "on-primary on primary" },
+  {
+    fg: "color.text.primary",
+    bg: "color.bg.background",
+    label: "text on background",
+  },
+  {
+    fg: "color.text.primary",
+    bg: "color.bg.surface",
+    label: "text on surface",
+  },
+  {
+    fg: "color.text.muted",
+    bg: "color.bg.surface",
+    label: "muted text on surface",
+  },
+  {
+    fg: "color.action.on-primary",
+    bg: "color.action.primary",
+    label: "on-primary on primary",
+  },
 ];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -58,7 +78,11 @@ function pathJoin(segments: string[]): string {
   return segments.join(".");
 }
 
-function cssVarName(namespace: string, tier: TokenTier, tokenPath: string): string {
+function cssVarName(
+  namespace: string,
+  tier: TokenTier,
+  tokenPath: string,
+): string {
   const slug = tokenPath.replace(/\./g, "-");
   if (tier === "primitive") return `--${namespace}-ref-${slug}`;
   return `--${namespace}-${slug}`;
@@ -70,7 +94,10 @@ function aliasTarget(value: unknown): string | null {
   return match ? match[1] : null;
 }
 
-function deepMerge(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown> {
+function deepMerge(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+): Record<string, unknown> {
   const out: Record<string, unknown> = { ...target };
   for (const [key, value] of Object.entries(source)) {
     if (key.startsWith("$")) {
@@ -78,7 +105,8 @@ function deepMerge(target: Record<string, unknown>, source: Record<string, unkno
       continue;
     }
     const existing = out[key];
-    if (isRecord(existing) && isRecord(value)) out[key] = deepMerge(existing, value);
+    if (isRecord(existing) && isRecord(value))
+      out[key] = deepMerge(existing, value);
     else out[key] = value;
   }
   return out;
@@ -97,15 +125,22 @@ export function collectTokenLeaves(
     if (isRecord(child)) {
       if (isTokenLeaf(child)) out.set(pathJoin(next), { ...child, tier });
       else {
-        for (const [path, leaf] of collectTokenLeaves(child, tier, next)) out.set(path, leaf);
+        for (const [path, leaf] of collectTokenLeaves(child, tier, next))
+          out.set(path, leaf);
       }
     }
   }
   return out;
 }
 
-export function loadTokenTrees(tokensDir: string): Record<TokenTier, Record<string, unknown>> {
-  const read = (name: string) => JSON.parse(fs.readFileSync(path.join(tokensDir, name), "utf8")) as Record<string, unknown>;
+export function loadTokenTrees(
+  tokensDir: string,
+): Record<TokenTier, Record<string, unknown>> {
+  const read = (name: string) =>
+    JSON.parse(fs.readFileSync(path.join(tokensDir, name), "utf8")) as Record<
+      string,
+      unknown
+    >;
   return {
     primitive: read("primitive.json"),
     semantic: read("semantic.json"),
@@ -129,12 +164,17 @@ function tokenTiers(
 ): Map<string, DtcgLeaf & { tier: TokenTier }> {
   const merged = new Map<string, DtcgLeaf & { tier: TokenTier }>();
   for (const tier of ["primitive", "semantic", "component"] as const) {
-    for (const [p, leaf] of collectTokenLeaves(trees[tier], tier)) merged.set(p, leaf);
+    for (const [p, leaf] of collectTokenLeaves(trees[tier], tier))
+      merged.set(p, leaf);
   }
   return merged;
 }
 
-function validateAliasTier(fromTier: TokenTier, toPath: string, registry: Map<string, DtcgLeaf & { tier: TokenTier }>): string | null {
+function validateAliasTier(
+  fromTier: TokenTier,
+  toPath: string,
+  registry: Map<string, DtcgLeaf & { tier: TokenTier }>,
+): string | null {
   const target = registry.get(toPath);
   if (!target) return `Unknown alias target ${toPath}`;
   if (fromTier === "component" && target.tier !== "semantic") {
@@ -158,9 +198,15 @@ export function resolveTokens(
   const errors: string[] = [];
   const deprecations: Array<{ path: string; replacedBy?: string }> = [];
 
-  const resolveAt = (tokenPath: string, mode: "light" | "dark", stack: string[]): string | number => {
+  const resolveAt = (
+    tokenPath: string,
+    mode: "light" | "dark",
+    stack: string[],
+  ): string | number => {
     if (stack.includes(tokenPath)) {
-      throw new Error(`Alias cycle detected: ${[...stack, tokenPath].join(" -> ")}`);
+      throw new Error(
+        `Alias cycle detected: ${[...stack, tokenPath].join(" -> ")}`,
+      );
     }
     const leaf = registry.get(tokenPath);
     if (!leaf) throw new Error(`Unknown token ${tokenPath}`);
@@ -209,10 +255,13 @@ export function resolveTokens(
         dark,
         deprecated: Boolean(leaf.$deprecated),
         replacedBy,
-        description: typeof leaf.$description === "string" ? leaf.$description : undefined,
+        description:
+          typeof leaf.$description === "string" ? leaf.$description : undefined,
       });
     } catch (error) {
-      errors.push(`${tokenPath}: ${error instanceof Error ? error.message : String(error)}`);
+      errors.push(
+        `${tokenPath}: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 
@@ -223,10 +272,20 @@ export function resolveTokens(
         const fg = resolved.get(pair.fg);
         const bg = resolved.get(pair.bg);
         if (!fg || !bg) continue;
-        const fgColor = mode === "dark" && fg.dark !== undefined ? String(fg.dark) : String(fg.light);
-        const bgColor = mode === "dark" && bg.dark !== undefined ? String(bg.dark) : String(bg.light);
+        const fgColor =
+          mode === "dark" && fg.dark !== undefined
+            ? String(fg.dark)
+            : String(fg.light);
+        const bgColor =
+          mode === "dark" && bg.dark !== undefined
+            ? String(bg.dark)
+            : String(bg.light);
         if (!fgColor.startsWith("#") || !bgColor.startsWith("#")) continue;
-        pairs.push({ foreground: fgColor, background: bgColor, label: `${pair.label} (${mode})` });
+        pairs.push({
+          foreground: fgColor,
+          background: bgColor,
+          label: `${pair.label} (${mode})`,
+        });
       }
       const result = validateContrastPairs(pairs);
       for (const failure of result.failures) {
@@ -263,23 +322,33 @@ function formatCssValue(value: string | number): string {
 export function emitCss(result: ResolveResult, options: EmitOptions): string {
   const { namespace } = options;
   const lines: string[] = [":root {"];
-  const sorted = [...result.tokens.values()].sort((a, b) => a.path.localeCompare(b.path));
+  const sorted = [...result.tokens.values()].sort((a, b) =>
+    a.path.localeCompare(b.path),
+  );
   for (const token of sorted) {
-    lines.push(`  ${cssVarName(namespace, token.tier, token.path)}: ${formatCssValue(token.light)};`);
+    lines.push(
+      `  ${cssVarName(namespace, token.tier, token.path)}: ${formatCssValue(token.light)};`,
+    );
   }
   for (const [semanticPath, legacyName] of Object.entries(LEGACY_CSS_ALIASES)) {
     const token = result.tokens.get(semanticPath);
     if (!token) continue;
-    lines.push(`  /* @deprecated use ${cssVarName(namespace, "semantic", semanticPath)} */`);
-    lines.push(`  --${namespace}-${legacyName}: var(${cssVarName(namespace, "semantic", semanticPath)});`);
+    lines.push(
+      `  /* @deprecated use ${cssVarName(namespace, "semantic", semanticPath)} */`,
+    );
+    lines.push(
+      `  --${namespace}-${legacyName}: var(${cssVarName(namespace, "semantic", semanticPath)});`,
+    );
   }
   lines.push("}");
-  if (sorted.some(t => t.dark !== undefined)) {
+  if (sorted.some((t) => t.dark !== undefined)) {
     lines.push("");
     lines.push(`[data-agency-mode="dark"], .${namespace}-dark {`);
     for (const token of sorted) {
       if (token.dark === undefined) continue;
-      lines.push(`  ${cssVarName(namespace, token.tier, token.path)}: ${formatCssValue(token.dark)};`);
+      lines.push(
+        `  ${cssVarName(namespace, token.tier, token.path)}: ${formatCssValue(token.dark)};`,
+      );
     }
     lines.push("}");
   }
@@ -287,7 +356,10 @@ export function emitCss(result: ResolveResult, options: EmitOptions): string {
   return lines.join("\n");
 }
 
-export function emitTypeScript(result: ResolveResult, options: EmitOptions): string {
+export function emitTypeScript(
+  result: ResolveResult,
+  options: EmitOptions,
+): string {
   const entries = Object.fromEntries(
     [...result.tokens.entries()].map(([k, v]) => [k, v.light]),
   );
@@ -298,17 +370,26 @@ export function emitTypeScript(result: ResolveResult, options: EmitOptions): str
     `export const tokens = ${JSON.stringify(entries, null, 2)} as const;\n` +
     `export type TokenMap = typeof tokens;\n` +
     `export const tokensByTier = ${JSON.stringify(
-      Object.fromEntries(["primitive", "semantic", "component"].map(tier => [
-        tier,
-        Object.fromEntries([...result.tokens.values()].filter(tok => tok.tier === tier).map(tok => [tok.path, tok.light])),
-      ])),
+      Object.fromEntries(
+        ["primitive", "semantic", "component"].map((tier) => [
+          tier,
+          Object.fromEntries(
+            [...result.tokens.values()]
+              .filter((tok) => tok.tier === tier)
+              .map((tok) => [tok.path, tok.light]),
+          ),
+        ]),
+      ),
       null,
       2,
     )} as const;\n`
   );
 }
 
-export function emitNativeTypeScript(result: ResolveResult, options: EmitOptions): string {
+export function emitNativeTypeScript(
+  result: ResolveResult,
+  options: EmitOptions,
+): string {
   const colors: Record<string, string> = {};
   const spacing: Record<string, string> = {};
   const radius: Record<string, string> = {};
@@ -319,17 +400,34 @@ export function emitNativeTypeScript(result: ResolveResult, options: EmitOptions
   }
   for (const token of result.tokens.values()) {
     if (token.tier !== "primitive") continue;
-    if (token.path.startsWith("spacing.")) spacing[token.path.split(".").slice(1).join("_")] = String(token.light);
-    if (token.path.startsWith("radius.")) radius[token.path.split(".").slice(1).join("_")] = String(token.light);
+    if (token.path.startsWith("spacing."))
+      spacing[token.path.split(".").slice(1).join("_")] = String(token.light);
+    if (token.path.startsWith("radius."))
+      radius[token.path.split(".").slice(1).join("_")] = String(token.light);
   }
   return `// Generated React Native token exports. Do not edit by hand.\nexport const tokenName = ${JSON.stringify(options.name ?? "default")} as const;\nexport const nativeColors = ${JSON.stringify(colors, null, 2)} as const;\nexport const nativeSpacing = ${JSON.stringify(spacing, null, 2)} as const;\nexport const nativeRadius = ${JSON.stringify(radius, null, 2)} as const;\n`;
 }
 
-export function emitDtcgJson(trees: Record<TokenTier, Record<string, unknown>>): string {
-  return JSON.stringify({ primitive: trees.primitive, semantic: trees.semantic, component: trees.component }, null, 2) + "\n";
+export function emitDtcgJson(
+  trees: Record<TokenTier, Record<string, unknown>>,
+): string {
+  return (
+    JSON.stringify(
+      {
+        primitive: trees.primitive,
+        semantic: trees.semantic,
+        component: trees.component,
+      },
+      null,
+      2,
+    ) + "\n"
+  );
 }
 
-export function emitManifest(result: ResolveResult, options: EmitOptions & { schemaVersion: string }): string {
+export function emitManifest(
+  result: ResolveResult,
+  options: EmitOptions & { schemaVersion: string },
+): string {
   const counts = { primitive: 0, semantic: 0, component: 0 };
   for (const token of result.tokens.values()) counts[token.tier] += 1;
   return (
@@ -349,14 +447,25 @@ export function emitManifest(result: ResolveResult, options: EmitOptions & { sch
   );
 }
 
-export function emitDeprecations(result: ResolveResult, namespace: string): string {
-  const cssDeprecations = Object.entries(LEGACY_CSS_ALIASES).map(([semanticPath, legacyName]) => ({
-    cssVar: `--${namespace}-${legacyName}`,
-    tokenPath: semanticPath,
-    replacedBy: cssVarName(namespace, "semantic", semanticPath),
-    kind: "css-alias",
-  }));
-  return JSON.stringify({ deprecations: [...result.deprecations, ...cssDeprecations] }, null, 2) + "\n";
+export function emitDeprecations(
+  result: ResolveResult,
+  namespace: string,
+): string {
+  const cssDeprecations = Object.entries(LEGACY_CSS_ALIASES).map(
+    ([semanticPath, legacyName]) => ({
+      cssVar: `--${namespace}-${legacyName}`,
+      tokenPath: semanticPath,
+      replacedBy: cssVarName(namespace, "semantic", semanticPath),
+      kind: "css-alias",
+    }),
+  );
+  return (
+    JSON.stringify(
+      { deprecations: [...result.deprecations, ...cssDeprecations] },
+      null,
+      2,
+    ) + "\n"
+  );
 }
 
 export function buildArtifacts(
@@ -367,15 +476,33 @@ export function buildArtifacts(
   const result = resolveTokens(trees);
   if (result.errors.length) return result;
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(path.join(outputDir, "tokens.css"), emitCss(result, options));
-  fs.writeFileSync(path.join(outputDir, "tokens.ts"), emitTypeScript(result, options));
-  fs.writeFileSync(path.join(outputDir, "tokens.native.ts"), emitNativeTypeScript(result, options));
+  fs.writeFileSync(
+    path.join(outputDir, "tokens.css"),
+    emitCss(result, options),
+  );
+  fs.writeFileSync(
+    path.join(outputDir, "tokens.ts"),
+    emitTypeScript(result, options),
+  );
+  fs.writeFileSync(
+    path.join(outputDir, "tokens.native.ts"),
+    emitNativeTypeScript(result, options),
+  );
   fs.writeFileSync(path.join(outputDir, "tokens.json"), emitDtcgJson(trees));
-  fs.writeFileSync(path.join(outputDir, "tokens.manifest.json"), emitManifest(result, options));
-  fs.writeFileSync(path.join(outputDir, "deprecations.json"), emitDeprecations(result, options.namespace));
+  fs.writeFileSync(
+    path.join(outputDir, "tokens.manifest.json"),
+    emitManifest(result, options),
+  );
+  fs.writeFileSync(
+    path.join(outputDir, "deprecations.json"),
+    emitDeprecations(result, options.namespace),
+  );
   return result;
 }
 
-export function contrastCheck(foreground: string, background: string): number | null {
+export function contrastCheck(
+  foreground: string,
+  background: string,
+): number | null {
   return contrastRatio(foreground, background);
 }

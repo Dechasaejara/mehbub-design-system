@@ -21,7 +21,7 @@ const lines = [
 
 for (const component of registry.components ?? []) {
   lines.push(
-    `| \`${component.name}\` | ${component.maturity} | ${(component.platforms ?? []).join(", ")} | ${component.since ?? "—"} | ${component.replacedBy ? `Replaced by ${component.replacedBy}` : component.description ?? ""} |`,
+    `| \`${component.name}\` | ${component.maturity} | ${(component.platforms ?? []).join(", ")} | ${component.since ?? "—"} | ${component.replacedBy ? `Replaced by ${component.replacedBy}` : (component.description ?? "")} |`,
   );
 }
 
