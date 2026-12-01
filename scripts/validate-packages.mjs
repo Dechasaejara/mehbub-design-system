@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { loadConfig } from "./lib/config.mjs";
+import { spawnPnpm } from "./lib/spawn.mjs";
 
 const { root } = loadConfig();
+const packsDir = path.join(root, "artifacts", "packs");
+fs.mkdirSync(packsDir, { recursive: true });
 let failures = 0;
 
-function run(cmd, args, opts = {}) {
-  const result = spawnSync(cmd, args, { cwd: root, encoding: "utf8", ...opts });
-  return result;
+function runPnpm(args, opts = {}) {
+  return spawnPnpm(args, { cwd: root, ...opts });
 }
 
 for (const dirEnt of fs
@@ -44,11 +45,9 @@ for (const dirEnt of fs
     }
   }
 
-  const pack = run(
-    "pnpm",
-    ["pack", "--pack-destination", path.join(root, "artifacts", "packs")],
-    { cwd: pkgRoot },
-  );
+  const pack = runPnpm(["pack", "--pack-destination", packsDir], {
+    cwd: pkgRoot,
+  });
   if (pack.status !== 0) {
     console.error(
       `pnpm pack failed for ${pkg.name}:\n${pack.stderr || pack.stdout}`,
@@ -57,7 +56,7 @@ for (const dirEnt of fs
     continue;
   }
 
-  const publint = run("pnpm", ["exec", "publint", pkgRoot]);
+  const publint = runPnpm(["exec", "publint", pkgRoot]);
   if (publint.status !== 0) {
     console.error(
       `publint failed for ${pkg.name}:\n${publint.stdout || publint.stderr}`,
@@ -68,7 +67,7 @@ for (const dirEnt of fs
   const attwArgs = pkg.bin
     ? ["exec", "attw", "--pack", pkgRoot, "--profile", "esm-only"]
     : ["exec", "attw", "--pack", pkgRoot];
-  const attw = run("pnpm", attwArgs);
+  const attw = runPnpm(attwArgs);
   if (attw.status !== 0) {
     // attw can be strict; treat as warning during 0.x dual-publish bootstrap unless CLEAR failure
     console.warn(
