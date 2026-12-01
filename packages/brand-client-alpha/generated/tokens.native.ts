@@ -1,84 +1,37 @@
-// Generated from ../brand.tokens.json. Do not edit by hand.
-export const brandTokens = {
-  "name": "Client Alpha",
-  "colors": {
-    "primary": "#183B61",
-    "onPrimary": "#FFFFFF",
-    "background": "#FFFFFF",
-    "surface": "#F3F6FA",
-    "text": "#15283D",
-    "muted": "#60748A",
-    "border": "#D9E2EC",
-    "danger": "#B42318",
-    "success": "#16805D"
-  },
-  "typography": {
-    "fontFamily": "Inter, system-ui, sans-serif",
-    "headingFamily": "Inter, system-ui, sans-serif"
-  },
-  "radius": {
-    "sm": "4px",
-    "md": "8px",
-    "lg": "12px",
-    "pill": "9999px"
-  },
-  "modes": {
-    "dark": {
-      "primary": "#9CC7F0",
-      "onPrimary": "#10243A",
-      "background": "#0E1B2A",
-      "surface": "#182B40",
-      "text": "#F2F6FA",
-      "muted": "#B1C0CF",
-      "border": "#30465D",
-      "danger": "#FF9B91",
-      "success": "#73D1A9"
-    }
-  },
-  "spacing": {
-    "1": "4px",
-    "2": "8px",
-    "3": "12px",
-    "4": "16px",
-    "6": "24px",
-    "8": "32px"
-  },
-  "shadows": {
-    "sm": {
-      "color": "#0F172A",
-      "offsetX": 0,
-      "offsetY": 1,
-      "blur": 2,
-      "spread": 0,
-      "opacity": 0.1
-    },
-    "md": {
-      "color": "#0F172A",
-      "offsetX": 0,
-      "offsetY": 4,
-      "blur": 12,
-      "spread": 0,
-      "opacity": 0.16
-    }
-  },
-  "components": {
-    "button": {
-      "radius": "8px",
-      "paddingX": "16px",
-      "paddingY": "10px",
-      "fontWeight": 600
-    },
-    "card": {
-      "radius": "12px",
-      "padding": "16px"
-    },
-    "input": {
-      "radius": "8px",
-      "paddingX": "12px",
-      "paddingY": "10px"
-    }
-  }
+// Generated React Native token exports. Do not edit by hand.
+export const tokenName = "Client Alpha" as const;
+export const nativeColors = {
+  "color_bg_background": "#FFFFFF",
+  "color_bg_surface": "#F3F6FA",
+  "color_text_primary": "#15283D",
+  "color_text_muted": "#5A6675",
+  "color_border_default": "#D9E2EC",
+  "color_action_primary": "#183B61",
+  "color_action_on-primary": "#FFFFFF",
+  "color_danger": "#B42318",
+  "color_success": "#16805D",
+  "button_bg": "#183B61",
+  "button_fg": "#FFFFFF",
+  "card_bg": "#F3F6FA",
+  "input_border": "#D9E2EC"
 } as const;
-export const nativeColors = brandTokens.colors;
-export const nativeSpacing = brandTokens.spacing ?? {};
-export const nativeRadius = brandTokens.radius;
+export const nativeSpacing = {
+  "0": "0px",
+  "1": "4px",
+  "2": "8px",
+  "3": "12px",
+  "4": "16px",
+  "5": "20px",
+  "6": "24px",
+  "8": "32px",
+  "10": "40px",
+  "12": "48px"
+} as const;
+export const nativeRadius = {
+  "none": "0px",
+  "sm": "4px",
+  "md": "8px",
+  "lg": "12px",
+  "xl": "16px",
+  "full": "9999px"
+} as const;

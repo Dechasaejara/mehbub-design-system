@@ -1,37 +1,48 @@
 ﻿#!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { loadConfig } from "./lib/config.mjs";
 
-const root = process.cwd();
+const { root, scope, productName } = loadConfig();
 const checks = [];
 const check = (label, ok, detail = "") => checks.push({ label, ok, detail });
-const exists = p => fs.existsSync(path.join(root, p));
 
-let pkg = {};
-try { pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")); }
-catch { check("package.json", false, "Run from a project root containing package.json."); }
+check("mehbub.config.json", fs.existsSync(path.join(root, "mehbub.config.json")));
+check("pnpm-lock.yaml", fs.existsSync(path.join(root, "pnpm-lock.yaml")));
+check(".npmrc scoped registry", fs.existsSync(path.join(root, ".npmrc")) && fs.readFileSync(path.join(root, ".npmrc"), "utf8").includes(`${scope}:registry=`));
 
-check("package.json", exists("package.json"));
-check("Agency integration guide", exists("AGENCY-DESIGN-SYSTEM.md"), "Run agency:init to generate it.");
-check("Theme provider", exists("src/theme/AgencyProvider.tsx") || exists("src/theme/AgencyProvider.tsx.agency-example"), "Expected src/theme/AgencyProvider.tsx.");
-check("Registry config", exists(".npmrc"), "Private GitHub Packages usually needs .npmrc.");
-check("Registry token", Boolean(process.env.NODE_AUTH_TOKEN), "If packages are private, set NODE_AUTH_TOKEN in your environment.");
-const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
-const agencyDeps = Object.keys(deps).filter(k => k.startsWith("@dechasaejara/"));
-check("Agency packages installed", agencyDeps.length > 0, "No @dechasaejara/* dependencies found in package.json.");
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+check("required root scripts", ["build", "test", "lint", "typecheck", "doctor", "check:deps", "check:stale", "validate:packages"].every((name) => pkg.scripts?.[name]));
 
-const web = Boolean(deps["@dechasaejara/react"]);
-const native = Boolean(deps["@dechasaejara/react-native"]);
-if (web) {
-  const css = ["src/index.css", "src/app/globals.css", "src/agency-design-system.css", "app/globals.css"].some(p => exists(p) && fs.readFileSync(path.join(root, p), "utf8").includes("@dechasaejara/react/styles.css"));
-  check("Web CSS import", css, "Import @dechasaejara/react/styles.css in your global stylesheet.");
+function run(script) {
+  const result = spawnSync("node", [path.join(root, "scripts", script)], { cwd: root, encoding: "utf8" });
+  return { ok: result.status === 0, detail: (result.stdout || result.stderr || "").trim().split("\n").slice(-1)[0] ?? "" };
 }
-if (native) check("Native package detected", true, "@dechasaejara/react-native is installed.");
+
+for (const script of ["check-workspace-deps.mjs", "check-stale-refs.mjs"]) {
+  const result = run(script);
+  check(script, result.ok, result.detail);
+}
+
+const publishable = fs.readdirSync(path.join(root, "packages"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => path.join(root, "packages", entry.name, "package.json"))
+  .filter((file) => fs.existsSync(file))
+  .map((file) => JSON.parse(fs.readFileSync(file, "utf8")))
+  .filter((item) => !item.private);
+
+for (const item of publishable) {
+  check(`${item.name} exports`, Boolean(item.exports), "missing exports map");
+  check(`${item.name} files`, Array.isArray(item.files) && item.files.length > 0, "missing files allowlist");
+  check(`${item.name} build script`, Boolean(item.scripts?.build));
+  check(`${item.name} scope`, String(item.name).startsWith(`${scope}/`));
+}
 
 let failed = 0;
-console.log("\nAgency Design System â€” diagnostics\n");
+console.log(`\n${productName} — monorepo diagnostics\n`);
 for (const item of checks) {
-  console.log(`${item.ok ? "PASS" : "WARN"}  ${item.label}${item.detail ? ` â€” ${item.detail}` : ""}`);
+  console.log(`${item.ok ? "PASS" : "FAIL"}  ${item.label}${item.detail ? ` — ${item.detail}` : ""}`);
   if (!item.ok) failed++;
 }
 console.log(`\n${checks.length - failed}/${checks.length} checks passed.`);

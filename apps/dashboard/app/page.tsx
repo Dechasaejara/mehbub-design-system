@@ -25,19 +25,19 @@ export default function DashboardPage() {
     <AgencyProvider theme={activeBrand.theme} mode={mode}>
       <div className="dashboard-shell">
         <aside className="sidebar">
-          <a className="brand-lockup" href="#overview" aria-label="Mehubub Design Platform home">
-            <span className="brand-mark">m</span><span>mehubub<span className="lockup-light">/studio</span></span>
+          <a className="brand-lockup" href="/#overview" aria-label="Mehbub Design Platform home">
+            <span className="brand-mark">m</span><span>mehbub<span className="lockup-light">/studio</span></span>
           </a>
           <p className="nav-caption">WORKSPACE</p>
           <nav aria-label="Main navigation" className="main-nav">
-            <a className="nav-item nav-item-active" href="#overview"><span aria-hidden="true">◫</span> Overview</a>
+            <a className="nav-item nav-item-active" href="/#overview"><span aria-hidden="true">◫</span> Overview</a>
             <a className="nav-item" href="#brands"><span aria-hidden="true">◈</span> Brand library <span className="nav-count">02</span></a>
             <a className="nav-item" href="/buttons"><span aria-hidden="true">▦</span> Components</a>
             <a className="nav-item" href="/playground"><span aria-hidden="true">◇</span> Playground</a>
             <a className="nav-item" href="#tokens"><span aria-hidden="true">◉</span> Design tokens</a>
           </nav>
           <div className="sidebar-bottom">
-            <div className="workspace-card"><span className="workspace-avatar">M</span><span><strong>Mehubub Studio</strong><small>Agency workspace</small></span><span aria-hidden="true">⌄</span></div>
+            <div className="workspace-card"><span className="workspace-avatar">M</span><span><strong>Mehbub Studio</strong><small>Agency workspace</small></span><span aria-hidden="true">⌄</span></div>
             <span className="sidebar-footnote">Design platform <span>v0.1.0</span></span>
           </div>
         </aside>
@@ -120,7 +120,7 @@ export default function DashboardPage() {
                 <tbody>{filteredBrands.map((brand) => <tr key={brand.id}><td><span className="table-brand"><span className="table-dot" style={{ background: brand.theme.colors.primary }} />{brand.name}</span></td><td>{brand.industry}</td><td><span className={`pill ${brand.status === "Live" ? "pill-live" : "pill-review"}`}>{brand.status}</span></td><td>{brand.version}</td><td><button className="row-action" type="button" onClick={() => { setActiveId(brand.id); document.getElementById("components")?.scrollIntoView({ behavior: "smooth" }); }}>Preview <span aria-hidden="true">→</span></button></td></tr>)}</tbody>
               </table></div>
             </section>
-            <footer className="page-footer"><span>Mehubub Design Platform <span aria-hidden="true">·</span> Internal preview with sample data</span><a href="#overview">Back to top ↑</a></footer>
+            <footer className="page-footer"><span>Mehbub Design Platform <span aria-hidden="true">·</span> Design system playground (sample data)</span><a href="/#overview">Back to top ↑</a></footer>
           </div>
         </main>
       </div>

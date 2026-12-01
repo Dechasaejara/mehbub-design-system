@@ -25,15 +25,17 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v1
+      - name: Create or update release pull request
+        uses: changesets/action@v1
         with:
           version: pnpm version-packages
           commit: "chore: release packages"
           title: "chore: release packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   publish:
-    if: contains(github.event.head_commit.message, 'chore: release packages')
+    if: ${{ startsWith(github.event.head_commit.message, 'chore: release packages') }}
     needs: changesets
     runs-on: ubuntu-latest
     environment: package-release
@@ -51,10 +53,28 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-          scope: '@dechasaejara'
+          scope: "@dechasaejara"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm test && pnpm typecheck
-      - run: pnpm release
+      - run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
+      - name: Publish packages to GitHub Packages
+        run: pnpm release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push tags
+        run: |
+          git push origin --tags || true
+      - name: Summarize
+        run: |
+          {
+            echo "## Package release"
+            echo
+            echo "Published \`@dechasaejara/*\` packages to GitHub Packages."
+            echo
+            echo "- Registry: \`https://npm.pkg.github.com\`"
+            echo "- Scope: \`@dechasaejara\`"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo
+            echo "Prefer squash-merging the \`chore: release packages\` PR so the publish job matches the commit message."
+          } >> "$GITHUB_STEP_SUMMARY"

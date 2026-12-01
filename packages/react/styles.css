@@ -57,4 +57,24 @@
 .agency-stack { display: flex; flex-direction: column; gap: var(--agency-layout-gap, var(--agency-space-3, 12px)); }
 .agency-inline { display: flex; flex-direction: row; align-items: center; gap: var(--agency-layout-gap, var(--agency-space-2, 8px)); }
 .agency-inline--wrap { flex-wrap: wrap; }
+.agency-visually-hidden,
+.agency-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.agency-button--loading { position: relative; }
+.agency-experimental-banner {
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--agency-color-border, #cbd5e1);
+  border-radius: var(--agency-radius-md, 8px);
+  font-size: 0.875rem;
+  color: var(--agency-color-muted, #64748b);
+}
 @media (prefers-reduced-motion: reduce) { .agency-button { transition: none; } }

@@ -1,0 +1,13 @@
+{
+  "name": "dechasaejara",
+  "schemaVersion": "1.0.0",
+  "cssNamespace": "agency",
+  "generatedAt": "2026-12-01T09:06:22.545Z",
+  "tiers": {
+    "primitive": 37,
+    "semantic": 15,
+    "component": 13
+  },
+  "total": 65,
+  "contrastMinimum": 4.5
+}

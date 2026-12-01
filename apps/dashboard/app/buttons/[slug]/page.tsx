@@ -10,6 +10,8 @@ const details = {
   ghost: { name: "Ghost button", variant: "ghost" as const, description: "Use for low-emphasis actions in compact areas, toolbars, and text-adjacent controls." }
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() { return Object.keys(details).map((slug) => ({ slug })); }
 
 export default async function ButtonDetailPage({ params }: { params: Promise<{ slug: string }> }) {

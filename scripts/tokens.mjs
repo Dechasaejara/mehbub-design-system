@@ -138,7 +138,7 @@ async function run() {
       for (const error of result.errors) console.error(`  - ${error}`);
       process.exit(1);
     }
-  if (brand.legacy) {
+    if (brand.legacy) {
       console.log(`  (legacy brand.tokens.json merged via DTCG overrides)`);
     }
     console.log(`Generated brand artifacts in ${path.relative(root, output)}.`);
