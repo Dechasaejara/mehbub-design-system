@@ -94,14 +94,15 @@ describe("Card", () => {
 });
 
 describe("content, feedback, and layout components", () => {
-  it("gives avatars an accessible name and supports decorative use", () => {
+  it("gives avatars an accessible name", () => {
     withProvider(<Avatar name="Amina Yusuf" />);
     expect(screen.getByRole("img", { name: "Amina Yusuf" })).toHaveTextContent("AY");
+  });
 
+  it("supports decorative avatars without an accessible name", () => {
     const { container } = withProvider(<Avatar name="Amina Yusuf" decorative />);
-    const avatar = container.querySelector(".agency-avatar");
-    expect(avatar).toHaveAttribute("aria-hidden", "true");
-    expect(screen.queryByRole("img", { name: "Amina Yusuf" })).toBeNull();
+    expect(container.querySelector(".agency-avatar")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector('[aria-label="Amina Yusuf"]')).toBeNull();
   });
 
   it("renders a count badge and a named status dot", () => {
