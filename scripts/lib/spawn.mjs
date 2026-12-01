@@ -1,17 +1,14 @@
 import { spawnSync } from "node:child_process";
 
-/** Resolve pnpm for Node spawn on Windows (pnpm is a .cmd shim). */
-export function pnpmExecutable() {
-  return process.platform === "win32" ? "pnpm.cmd" : "pnpm";
-}
-
 /**
  * @param {string[]} args
  * @param {import("node:child_process").SpawnSyncOptionsWithStringEncoding} [options]
  */
 export function spawnPnpm(args, options = {}) {
-  return spawnSync(pnpmExecutable(), args, {
-    encoding: "utf8",
+  const win32 = process.platform === "win32";
+  return spawnSync("pnpm", args, {
+    encoding: win32 && options.stdio === "inherit" ? undefined : "utf8",
+    shell: win32,
     ...options,
   });
 }
