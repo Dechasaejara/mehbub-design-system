@@ -1,0 +1,97 @@
+{
+  "$extensions": {
+    "com.dechasaejara": {
+      "schemaVersion": "1.0.0",
+      "maturity": "stable",
+      "since": "0.1.0",
+      "tier": "semantic"
+    }
+  },
+  "color": {
+    "bg": {
+      "background": {
+        "$value": "{color.white}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.slate.950}" }
+        }
+      },
+      "surface": {
+        "$value": "{color.slate.100}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.slate.900}" }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.slate.900}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.white}" }
+        }
+      },
+      "muted": {
+        "$value": "{color.slate.600}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.slate.200}" }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.slate.200}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.slate.700}" }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.blue.600}" }
+        }
+      },
+      "on-primary": {
+        "$value": "{color.white}",
+        "$type": "color",
+        "$extensions": {
+          "com.dechasaejara.mode.dark": { "$value": "{color.white}" }
+        }
+      }
+    },
+    "danger": {
+      "$value": "{color.red.600}",
+      "$type": "color",
+      "$extensions": {
+        "com.dechasaejara.mode.dark": { "$value": "{color.red.600}" }
+      }
+    },
+    "success": {
+      "$value": "{color.green.600}",
+      "$type": "color",
+      "$extensions": {
+        "com.dechasaejara.mode.dark": { "$value": "{color.green.600}" }
+      }
+    }
+  },
+  "radius": {
+    "control": { "$value": "{radius.md}", "$type": "dimension" },
+    "surface": { "$value": "{radius.lg}", "$type": "dimension" }
+  },
+  "spacing": {
+    "control-y": { "$value": "{spacing.2}", "$type": "dimension" },
+    "control-x": { "$value": "{spacing.3}", "$type": "dimension" },
+    "inset-md": { "$value": "{spacing.4}", "$type": "dimension" }
+  },
+  "typography": {
+    "weight": {
+      "emphasis": { "$value": 600, "$type": "fontWeight" }
+    }
+  }
+}

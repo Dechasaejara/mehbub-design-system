@@ -1,56 +1,91 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mehubub.dev/schemas/brand-tokens.schema.json",
-  "title": "Mehubub brand tokens",
-  "type": "object",
-  "required": ["name", "colors", "typography", "radius"],
-  "properties": {
-    "name": { "type": "string", "minLength": 1 },
-    "colors": { "$ref": "#/$defs/colors" },
-    "modes": {
-      "type": "object",
-      "properties": { "light": { "$ref": "#/$defs/modeColors" }, "dark": { "$ref": "#/$defs/modeColors" } },
-      "additionalProperties": false
-    },
-    "typography": {
-      "type": "object",
-      "required": ["fontFamily"],
-      "properties": { "fontFamily": { "type": "string", "minLength": 1 }, "headingFamily": { "type": "string", "minLength": 1 } },
-      "additionalProperties": true
-    },
-    "spacing": { "type": "object", "additionalProperties": { "$ref": "#/$defs/length" } },
-    "radius": {
-      "type": "object",
-      "required": ["sm", "md", "lg", "pill"],
-      "properties": { "sm": { "$ref": "#/$defs/length" }, "md": { "$ref": "#/$defs/length" }, "lg": { "$ref": "#/$defs/length" }, "pill": { "$ref": "#/$defs/length" } },
-      "additionalProperties": { "$ref": "#/$defs/length" }
-    },
-    "shadows": {
-      "type": "object",
-      "additionalProperties": { "$ref": "#/$defs/shadow" }
-    },
-    "components": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": ["string", "number"] } } }
-  },
-  "additionalProperties": false,
+  "$id": "https://raw.githubusercontent.com/Dechasaejara/mehbub-design-system/main/packages/tokens/tokens.schema.json",
+  "title": "Mehbub DTCG tokens",
+  "oneOf": [{ "$ref": "#/$defs/dtcgTree" }, { "$ref": "#/$defs/brandOverrides" }, { "$ref": "#/$defs/legacyBrand" }],
   "$defs": {
-    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-    "colors": {
+    "dtcgLeaf": {
       "type": "object",
-      "required": ["primary", "onPrimary", "background", "surface", "text", "muted", "border"],
+      "required": ["$value", "$type"],
       "properties": {
-        "primary": { "$ref": "#/$defs/color" }, "onPrimary": { "$ref": "#/$defs/color" },
-        "background": { "$ref": "#/$defs/color" }, "surface": { "$ref": "#/$defs/color" },
-        "text": { "$ref": "#/$defs/color" }, "muted": { "$ref": "#/$defs/color" },
-        "border": { "$ref": "#/$defs/color" }, "danger": { "$ref": "#/$defs/color" }, "success": { "$ref": "#/$defs/color" }
+        "$value": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "number" },
+            { "type": "object" },
+            { "type": "array" }
+          ]
+        },
+        "$type": {
+          "type": "string",
+          "enum": ["color", "dimension", "fontFamily", "fontWeight", "shadow", "number"]
+        },
+        "$description": { "type": "string" },
+        "$deprecated": { "type": "boolean" },
+        "$extensions": { "type": "object", "additionalProperties": true }
       },
       "additionalProperties": false
     },
-    "modeColors": { "type": "object", "properties": { "primary": { "$ref": "#/$defs/color" }, "onPrimary": { "$ref": "#/$defs/color" }, "background": { "$ref": "#/$defs/color" }, "surface": { "$ref": "#/$defs/color" }, "text": { "$ref": "#/$defs/color" }, "muted": { "$ref": "#/$defs/color" }, "border": { "$ref": "#/$defs/color" }, "danger": { "$ref": "#/$defs/color" }, "success": { "$ref": "#/$defs/color" } }, "additionalProperties": false },
-    "length": { "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "string", "minLength": 1 }] },
-    "shadow": {
+    "dtcgGroup": {
       "type": "object",
-      "required": ["color", "offsetX", "offsetY", "blur", "opacity"],
-      "properties": { "color": { "$ref": "#/$defs/color" }, "offsetX": { "type": "number" }, "offsetY": { "type": "number" }, "blur": { "type": "number", "minimum": 0 }, "spread": { "type": "number" }, "opacity": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "properties": { "$extensions": { "type": "object", "additionalProperties": true } },
+      "additionalProperties": {
+        "oneOf": [{ "$ref": "#/$defs/dtcgLeaf" }, { "$ref": "#/$defs/dtcgGroup" }]
+      }
+    },
+    "dtcgTree": {
+      "type": "object",
+      "properties": { "$extensions": { "type": "object" } },
+      "additionalProperties": { "$ref": "#/$defs/dtcgGroup" }
+    },
+    "brandOverrides": {
+      "type": "object",
+      "required": ["format", "name", "overrides"],
+      "properties": {
+        "format": { "const": "dtcg-overrides" },
+        "schemaVersion": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "migratedFrom": { "type": "string" },
+        "overrides": {
+          "type": "object",
+          "properties": {
+            "primitive": { "$ref": "#/$defs/dtcgTree" },
+            "semantic": { "$ref": "#/$defs/dtcgTree" },
+            "component": { "$ref": "#/$defs/dtcgTree" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "legacyBrand": {
+      "type": "object",
+      "required": ["name", "colors", "typography", "radius"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "colors": {
+          "type": "object",
+          "required": ["primary", "onPrimary", "background", "surface", "text", "muted", "border"],
+          "additionalProperties": { "$ref": "#/$defs/color" }
+        },
+        "modes": {
+          "type": "object",
+          "properties": {
+            "light": { "type": "object", "additionalProperties": { "$ref": "#/$defs/color" } },
+            "dark": { "type": "object", "additionalProperties": { "$ref": "#/$defs/color" } }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "required": ["fontFamily"],
+          "properties": { "fontFamily": { "type": "string" }, "headingFamily": { "type": "string" } }
+        },
+        "spacing": { "type": "object", "additionalProperties": { "type": ["string", "number"] } },
+        "radius": { "type": "object", "additionalProperties": { "type": "string" } },
+        "shadows": { "type": "object" },
+        "components": { "type": "object" }
+      },
       "additionalProperties": false
     }
   }
