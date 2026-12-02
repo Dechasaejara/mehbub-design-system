@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T08:49:02.975Z",
-  "reactVersion": "0.2.0",
+  "generatedAt": "2026-12-02T08:56:48.688Z",
+  "reactVersion": "0.3.0",
   "componentCount": 16,
   "packageCount": 10,
   "components": [
@@ -17,7 +17,7 @@
       "description": "Primary, secondary, and tertiary action control",
       "slug": "button",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Actions",
       "categoryIcon": "line"
     },
@@ -33,7 +33,7 @@
       "description": "Scannable container for related content and actions",
       "slug": "card",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Containers",
       "categoryIcon": "record"
     },
@@ -49,7 +49,7 @@
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -64,7 +64,7 @@
       "description": "Multiple independent options",
       "slug": "checkbox",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -79,7 +79,7 @@
       "description": "Single choice from mutually exclusive options",
       "slug": "radio-group",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -94,7 +94,7 @@
       "description": "Immediate on/off toggle",
       "slug": "switch",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -109,7 +109,7 @@
       "description": "Choice or action list on click",
       "slug": "dropdown-menu",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Actions",
       "categoryIcon": "line"
     },
@@ -124,7 +124,7 @@
       "description": "Modal focus for confirmation or critical tasks",
       "slug": "dialog",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Overlays",
       "categoryIcon": "shield"
     },
@@ -139,7 +139,7 @@
       "description": "Task completion or loading status",
       "slug": "progress-indicator",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -154,7 +154,7 @@
       "description": "Brief helper text on hover or focus",
       "slug": "tooltip",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Overlays",
       "categoryIcon": "shield"
     },
@@ -168,7 +168,7 @@
       "since": "0.1.0",
       "slug": "avatar",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -182,7 +182,7 @@
       "since": "0.1.0",
       "slug": "badge",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -196,7 +196,7 @@
       "since": "0.1.0",
       "slug": "tag",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -210,7 +210,7 @@
       "since": "0.1.0",
       "slug": "inline-message",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -224,7 +224,7 @@
       "since": "0.1.0",
       "slug": "stack",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -238,7 +238,7 @@
       "since": "0.1.0",
       "slug": "inline",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0",
+      "packageVersion": "0.3.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     }
@@ -263,7 +263,7 @@
           "description": "Primary, secondary, and tertiary action control",
           "slug": "button",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Actions",
           "categoryIcon": "line"
         },
@@ -278,7 +278,7 @@
           "description": "Choice or action list on click",
           "slug": "dropdown-menu",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Actions",
           "categoryIcon": "line"
         }
@@ -303,7 +303,7 @@
           "description": "Captures text, numbers, passwords, search queries, or dates",
           "slug": "input",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -318,7 +318,7 @@
           "description": "Multiple independent options",
           "slug": "checkbox",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -333,7 +333,7 @@
           "description": "Single choice from mutually exclusive options",
           "slug": "radio-group",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -348,7 +348,7 @@
           "description": "Immediate on/off toggle",
           "slug": "switch",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         }
@@ -372,7 +372,7 @@
           "description": "Modal focus for confirmation or critical tasks",
           "slug": "dialog",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Overlays",
           "categoryIcon": "shield"
         },
@@ -387,7 +387,7 @@
           "description": "Brief helper text on hover or focus",
           "slug": "tooltip",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Overlays",
           "categoryIcon": "shield"
         }
@@ -412,7 +412,7 @@
           "description": "Scannable container for related content and actions",
           "slug": "card",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Containers",
           "categoryIcon": "record"
         }
@@ -436,7 +436,7 @@
           "description": "Task completion or loading status",
           "slug": "progress-indicator",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         },
@@ -450,7 +450,7 @@
           "since": "0.1.0",
           "slug": "inline-message",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         }
@@ -473,7 +473,7 @@
           "since": "0.1.0",
           "slug": "avatar",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         },
@@ -487,7 +487,7 @@
           "since": "0.1.0",
           "slug": "badge",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         },
@@ -501,7 +501,7 @@
           "since": "0.1.0",
           "slug": "tag",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         }
@@ -524,7 +524,7 @@
           "since": "0.1.0",
           "slug": "stack",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -538,7 +538,7 @@
           "since": "0.1.0",
           "slug": "inline",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.2.0",
+          "packageVersion": "0.3.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         }
@@ -558,12 +558,12 @@
     },
     {
       "name": "@dechasaejara/brand-egms",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "directory": "packages/brand-egms"
     },
     {
       "name": "@dechasaejara/cli",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "directory": "packages/cli"
     },
     {
@@ -573,7 +573,7 @@
     },
     {
       "name": "@dechasaejara/react",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "directory": "packages/react"
     },
     {

@@ -1,5 +1,12 @@
 # @dechasaejara/react
 
+## 0.3.0
+
+### Minor Changes
+
+- f49f65d: Add Checkbox, RadioGroup, Switch, DropdownMenu, Dialog, ProgressIndicator, Tooltip, and Card section helpers. Button adds a `tertiary` variant.
+- 870f536: Add EGMS-style `Sidebar`, `SidebarNavMenu`, and shell navigation utilities for studio layouts.
+
 ## 0.2.0
 
 ### Minor Changes

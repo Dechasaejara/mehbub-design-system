@@ -1,5 +1,11 @@
 # @dechasaejara/cli
 
+## 0.2.1
+
+### Patch Changes
+
+- 7b06c03: Improve `agency init` consumer bootstrap: registry/env setup, upgrade installs, safe Next.js layout fallback, optional CLI devDependency, and post-init doctor summary.
+
 ## 0.2.0
 
 ### Minor Changes
