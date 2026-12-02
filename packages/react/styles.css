@@ -1,3 +1,5 @@
+@import "./shell.css";
+
 .agency-root {
   min-height: 100%;
   font-family: var(--agency-font-family, Inter, system-ui, sans-serif);

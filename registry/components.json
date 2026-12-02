@@ -3,6 +3,7 @@
   "components": [
     {
       "name": "Button",
+      "category": "actions",
       "maturity": "stable",
       "platforms": ["react", "react-native"],
       "since": "0.1.0",
@@ -10,6 +11,7 @@
     },
     {
       "name": "Card",
+      "category": "containers",
       "maturity": "stable",
       "platforms": ["react", "react-native"],
       "since": "0.1.0",
@@ -17,6 +19,7 @@
     },
     {
       "name": "Input",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": ["react", "react-native"],
       "since": "0.1.0",
@@ -24,6 +27,7 @@
     },
     {
       "name": "Checkbox",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -31,6 +35,7 @@
     },
     {
       "name": "RadioGroup",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -38,6 +43,7 @@
     },
     {
       "name": "Switch",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -45,6 +51,7 @@
     },
     {
       "name": "DropdownMenu",
+      "category": "actions",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -52,6 +59,7 @@
     },
     {
       "name": "Dialog",
+      "category": "overlays",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -59,6 +67,7 @@
     },
     {
       "name": "ProgressIndicator",
+      "category": "feedback",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -66,6 +75,7 @@
     },
     {
       "name": "Tooltip",
+      "category": "overlays",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.3.0",
@@ -73,42 +83,49 @@
     },
     {
       "name": "Avatar",
+      "category": "identity",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "Badge",
+      "category": "identity",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "Tag",
+      "category": "identity",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "InlineMessage",
+      "category": "feedback",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "Stack",
+      "category": "layout",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "Inline",
+      "category": "layout",
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.1.0"
     },
     {
       "name": "ExperimentalBanner",
+      "category": "feedback",
       "maturity": "alpha",
       "platforms": ["react"],
       "since": "0.1.0",

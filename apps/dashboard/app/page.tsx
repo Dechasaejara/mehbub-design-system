@@ -17,6 +17,7 @@ import {
 import type { ThemeMode } from "@dechasaejara/themes";
 import { getDashboardCatalog } from "../lib/catalog";
 import { workspaceBrands } from "../lib/brands";
+import { DashboardShell } from "./_components/DashboardShell";
 
 const brands = workspaceBrands;
 
@@ -40,54 +41,7 @@ export default function DashboardPage() {
 
   return (
     <AgencyProvider theme={activeBrand.theme} mode={mode}>
-      <div className="dashboard-shell">
-        <aside className="sidebar">
-          <Link
-            className="brand-lockup"
-            href="/#overview"
-            aria-label="Mehbub Design Platform home"
-          >
-            <span className="brand-mark">m</span>
-            <span>
-              mehbub<span className="lockup-light">/studio</span>
-            </span>
-          </Link>
-          <p className="nav-caption">WORKSPACE</p>
-          <nav aria-label="Main navigation" className="main-nav">
-            <Link className="nav-item nav-item-active" href="/#overview">
-              <span aria-hidden="true">◫</span> Overview
-            </Link>
-            <a className="nav-item" href="#brands">
-              <span aria-hidden="true">◈</span> Brand library{" "}
-              <span className="nav-count">{String(brands.length).padStart(2, "0")}</span>
-            </a>
-            <Link className="nav-item" href="/components">
-              <span aria-hidden="true">▦</span> Components{" "}
-              <span className="nav-count">{catalog.componentCount}</span>
-            </Link>
-            <Link className="nav-item" href="/playground">
-              <span aria-hidden="true">◇</span> Playground
-            </Link>
-            <a className="nav-item" href="#tokens">
-              <span aria-hidden="true">◉</span> Design tokens
-            </a>
-          </nav>
-          <div className="sidebar-bottom">
-            <div className="workspace-card">
-              <span className="workspace-avatar">M</span>
-              <span>
-                <strong>Mehbub Studio</strong>
-                <small>Agency workspace</small>
-              </span>
-              <span aria-hidden="true">⌄</span>
-            </div>
-            <span className="sidebar-footnote">
-              @dechasaejara/react <span>v{catalog.reactVersion}</span>
-            </span>
-          </div>
-        </aside>
-
-        <main id="overview" className="dashboard-main">
+      <DashboardShell platformVersion={catalog.reactVersion}>
           <header className="topbar">
             <div className="breadcrumb">
               <span>Workspace</span>
@@ -107,7 +61,7 @@ export default function DashboardPage() {
             </div>
           </header>
 
-          <div className="content-wrap">
+          <div className="content-wrap" id="overview">
             <section className="page-heading">
               <div>
                 <p className="eyebrow">MONDAY, NOVEMBER 23</p>
@@ -531,8 +485,7 @@ export default function DashboardPage() {
               <Link href="/#overview">Back to top ↑</Link>
             </footer>
           </div>
-        </main>
-      </div>
+      </DashboardShell>
     </AgencyProvider>
   );
 }

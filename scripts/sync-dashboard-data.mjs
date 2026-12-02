@@ -21,6 +21,14 @@ const registry = fs.existsSync(registryPath)
   ? readJson(registryPath)
   : { components: [] };
 
+const categoryPath = path.join(root, "registry/design-element-categories.json");
+const categoryRegistry = fs.existsSync(categoryPath)
+  ? readJson(categoryPath)
+  : { categories: [] };
+const categoryById = Object.fromEntries(
+  (categoryRegistry.categories ?? []).map((entry) => [entry.id, entry]),
+);
+
 const packagesDir = path.join(root, "packages");
 const packages = fs
   .readdirSync(packagesDir, { withFileTypes: true })
@@ -45,12 +53,26 @@ const reactPkg = packages.find((pkg) => pkg.name === "@dechasaejara/react");
 const components = (registry.components ?? [])
   .filter((component) => (component.platforms ?? []).includes("react"))
   .filter((component) => component.maturity !== "alpha")
-  .map((component) => ({
-    ...component,
-    slug: slugify(component.name),
-    package: "@dechasaejara/react",
-    packageVersion: reactPkg?.version ?? "0.0.0",
-  }));
+  .map((component) => {
+    const category = component.category ?? "layout";
+    const categoryMeta = categoryById[category];
+    return {
+      ...component,
+      slug: slugify(component.name),
+      package: "@dechasaejara/react",
+      packageVersion: reactPkg?.version ?? "0.0.0",
+      category,
+      categoryLabel: categoryMeta?.label ?? category,
+      categoryIcon: categoryMeta?.icon ?? "record",
+    };
+  });
+
+const designElementCategories = (categoryRegistry.categories ?? [])
+  .map((entry) => ({
+    ...entry,
+    components: components.filter((component) => component.category === entry.id),
+  }))
+  .filter((entry) => entry.components.length > 0);
 
 const payload = {
   schemaVersion: "1.0.0",
@@ -59,6 +81,7 @@ const payload = {
   componentCount: components.length,
   packageCount: packages.length,
   components,
+  designElementCategories,
   packages,
 };
 

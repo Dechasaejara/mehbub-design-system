@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "categories": [
+    {
+      "id": "actions",
+      "label": "Actions",
+      "icon": "line",
+      "order": 1,
+      "description": "Triggers actions or reveals choice menus"
+    },
+    {
+      "id": "form-controls",
+      "label": "Form controls",
+      "icon": "edit",
+      "order": 2,
+      "description": "Captures and edits user input"
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays",
+      "icon": "shield",
+      "order": 3,
+      "description": "Focus, confirmation, and contextual help"
+    },
+    {
+      "id": "containers",
+      "label": "Containers",
+      "icon": "record",
+      "order": 4,
+      "description": "Groups related content and actions"
+    },
+    {
+      "id": "feedback",
+      "label": "Status & feedback",
+      "icon": "alert",
+      "order": 5,
+      "description": "Progress, messaging, and system state"
+    },
+    {
+      "id": "identity",
+      "label": "Identity & labels",
+      "icon": "users",
+      "order": 6,
+      "description": "People, counts, and categorization"
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "icon": "inventory",
+      "order": 7,
+      "description": "Spacing and alignment primitives"
+    }
+  ]
+}

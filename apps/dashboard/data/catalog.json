@@ -1,12 +1,13 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T08:29:42.598Z",
+  "generatedAt": "2026-12-02T08:49:02.975Z",
   "reactVersion": "0.2.0",
   "componentCount": 16,
   "packageCount": 10,
   "components": [
     {
       "name": "Button",
+      "category": "actions",
       "maturity": "stable",
       "platforms": [
         "react",
@@ -16,10 +17,13 @@
       "description": "Primary, secondary, and tertiary action control",
       "slug": "button",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Actions",
+      "categoryIcon": "line"
     },
     {
       "name": "Card",
+      "category": "containers",
       "maturity": "stable",
       "platforms": [
         "react",
@@ -29,10 +33,13 @@
       "description": "Scannable container for related content and actions",
       "slug": "card",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Containers",
+      "categoryIcon": "record"
     },
     {
       "name": "Input",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": [
         "react",
@@ -42,10 +49,13 @@
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
     },
     {
       "name": "Checkbox",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -54,10 +64,13 @@
       "description": "Multiple independent options",
       "slug": "checkbox",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
     },
     {
       "name": "RadioGroup",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -66,10 +79,13 @@
       "description": "Single choice from mutually exclusive options",
       "slug": "radio-group",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
     },
     {
       "name": "Switch",
+      "category": "form-controls",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -78,10 +94,13 @@
       "description": "Immediate on/off toggle",
       "slug": "switch",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
     },
     {
       "name": "DropdownMenu",
+      "category": "actions",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -90,10 +109,13 @@
       "description": "Choice or action list on click",
       "slug": "dropdown-menu",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Actions",
+      "categoryIcon": "line"
     },
     {
       "name": "Dialog",
+      "category": "overlays",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -102,10 +124,13 @@
       "description": "Modal focus for confirmation or critical tasks",
       "slug": "dialog",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Overlays",
+      "categoryIcon": "shield"
     },
     {
       "name": "ProgressIndicator",
+      "category": "feedback",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -114,10 +139,13 @@
       "description": "Task completion or loading status",
       "slug": "progress-indicator",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
     },
     {
       "name": "Tooltip",
+      "category": "overlays",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -126,10 +154,13 @@
       "description": "Brief helper text on hover or focus",
       "slug": "tooltip",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Overlays",
+      "categoryIcon": "shield"
     },
     {
       "name": "Avatar",
+      "category": "identity",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -137,10 +168,13 @@
       "since": "0.1.0",
       "slug": "avatar",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Identity & labels",
+      "categoryIcon": "users"
     },
     {
       "name": "Badge",
+      "category": "identity",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -148,10 +182,13 @@
       "since": "0.1.0",
       "slug": "badge",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Identity & labels",
+      "categoryIcon": "users"
     },
     {
       "name": "Tag",
+      "category": "identity",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -159,10 +196,13 @@
       "since": "0.1.0",
       "slug": "tag",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Identity & labels",
+      "categoryIcon": "users"
     },
     {
       "name": "InlineMessage",
+      "category": "feedback",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -170,10 +210,13 @@
       "since": "0.1.0",
       "slug": "inline-message",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
     },
     {
       "name": "Stack",
+      "category": "layout",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -181,10 +224,13 @@
       "since": "0.1.0",
       "slug": "stack",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
     },
     {
       "name": "Inline",
+      "category": "layout",
       "maturity": "stable",
       "platforms": [
         "react"
@@ -192,7 +238,311 @@
       "since": "0.1.0",
       "slug": "inline",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.2.0"
+      "packageVersion": "0.2.0",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
+    }
+  ],
+  "designElementCategories": [
+    {
+      "id": "actions",
+      "label": "Actions",
+      "icon": "line",
+      "order": 1,
+      "description": "Triggers actions or reveals choice menus",
+      "components": [
+        {
+          "name": "Button",
+          "category": "actions",
+          "maturity": "stable",
+          "platforms": [
+            "react",
+            "react-native"
+          ],
+          "since": "0.1.0",
+          "description": "Primary, secondary, and tertiary action control",
+          "slug": "button",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Actions",
+          "categoryIcon": "line"
+        },
+        {
+          "name": "DropdownMenu",
+          "category": "actions",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Choice or action list on click",
+          "slug": "dropdown-menu",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Actions",
+          "categoryIcon": "line"
+        }
+      ]
+    },
+    {
+      "id": "form-controls",
+      "label": "Form controls",
+      "icon": "edit",
+      "order": 2,
+      "description": "Captures and edits user input",
+      "components": [
+        {
+          "name": "Input",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react",
+            "react-native"
+          ],
+          "since": "0.1.0",
+          "description": "Captures text, numbers, passwords, search queries, or dates",
+          "slug": "input",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "Checkbox",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Multiple independent options",
+          "slug": "checkbox",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "RadioGroup",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Single choice from mutually exclusive options",
+          "slug": "radio-group",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "Switch",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Immediate on/off toggle",
+          "slug": "switch",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        }
+      ]
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays",
+      "icon": "shield",
+      "order": 3,
+      "description": "Focus, confirmation, and contextual help",
+      "components": [
+        {
+          "name": "Dialog",
+          "category": "overlays",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Modal focus for confirmation or critical tasks",
+          "slug": "dialog",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Overlays",
+          "categoryIcon": "shield"
+        },
+        {
+          "name": "Tooltip",
+          "category": "overlays",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Brief helper text on hover or focus",
+          "slug": "tooltip",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Overlays",
+          "categoryIcon": "shield"
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "label": "Containers",
+      "icon": "record",
+      "order": 4,
+      "description": "Groups related content and actions",
+      "components": [
+        {
+          "name": "Card",
+          "category": "containers",
+          "maturity": "stable",
+          "platforms": [
+            "react",
+            "react-native"
+          ],
+          "since": "0.1.0",
+          "description": "Scannable container for related content and actions",
+          "slug": "card",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Containers",
+          "categoryIcon": "record"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": "Status & feedback",
+      "icon": "alert",
+      "order": 5,
+      "description": "Progress, messaging, and system state",
+      "components": [
+        {
+          "name": "ProgressIndicator",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.3.0",
+          "description": "Task completion or loading status",
+          "slug": "progress-indicator",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "InlineMessage",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "inline-message",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "Identity & labels",
+      "icon": "users",
+      "order": 6,
+      "description": "People, counts, and categorization",
+      "components": [
+        {
+          "name": "Avatar",
+          "category": "identity",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "avatar",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Identity & labels",
+          "categoryIcon": "users"
+        },
+        {
+          "name": "Badge",
+          "category": "identity",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "badge",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Identity & labels",
+          "categoryIcon": "users"
+        },
+        {
+          "name": "Tag",
+          "category": "identity",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "tag",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Identity & labels",
+          "categoryIcon": "users"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "icon": "inventory",
+      "order": 7,
+      "description": "Spacing and alignment primitives",
+      "components": [
+        {
+          "name": "Stack",
+          "category": "layout",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "stack",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
+        },
+        {
+          "name": "Inline",
+          "category": "layout",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.1.0",
+          "slug": "inline",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.2.0",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
+        }
+      ]
     }
   ],
   "packages": [

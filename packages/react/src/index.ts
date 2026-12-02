@@ -72,3 +72,26 @@ export type {
  */
 export { VisuallyHidden } from "./visually-hidden.js";
 export type { VisuallyHiddenProps } from "./visually-hidden.js";
+
+/**
+ * @stable EGMS-style studio sidebar shell (ported from egms-admin).
+ */
+export {
+  Sidebar,
+  type SidebarBrand,
+  type ShellLinkComponent,
+  type ShellLinkProps,
+} from "./shell/Sidebar.js";
+export { SidebarNavMenu, SidebarNavMenu as StudioNavMenu } from "./shell/SidebarNavMenu.js";
+export { ShellToggleButton } from "./shell/ShellToggleButton.js";
+export { NavIcon } from "./shell/NavIcon.js";
+export type { ShellNavNode } from "./shell/nav.js";
+export {
+  ancestorIds,
+  collectOpenIds,
+  currentNavHref,
+  flattenNav,
+  isCurrentNavItem,
+  isNavActive,
+  nodeContainsPath,
+} from "./shell/nav.js";
