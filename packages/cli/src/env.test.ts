@@ -19,7 +19,10 @@ describe("loadInstallEnvironment", () => {
     const root = join(tmpdir(), `agency-env-${Date.now()}`);
     dirs.push(root);
     await mkdir(root);
-    await writeFile(join(root, ".env"), "NODE_AUTH_TOKEN=test-token-from-file\n");
+    await writeFile(
+      join(root, ".env"),
+      "NODE_AUTH_TOKEN=test-token-from-file\n",
+    );
     const env = await loadInstallEnvironment(root);
     expect(env.NODE_AUTH_TOKEN).toBe("test-token-from-file");
   });

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  isSafeLayoutForPatch,
-  updateNextLayout,
-} from "./layout.js";
+import { isSafeLayoutForPatch, updateNextLayout } from "./layout.js";
 
 const standardLayout = `import type { ReactNode } from "react";
 import "./globals.css";

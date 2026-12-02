@@ -1,9 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import {
-  collectDoctorIssues,
-  INIT_OPERATOR_HINT,
-} from "./doctor-checks.js";
+import { collectDoctorIssues, INIT_OPERATOR_HINT } from "./doctor-checks.js";
 import { ensureEnvExample, loadInstallEnvironment } from "./env.js";
 import {
   buildInstallArgs,

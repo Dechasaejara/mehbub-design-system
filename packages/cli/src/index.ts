@@ -7,8 +7,9 @@ import { collectDoctorIssues } from "./doctor-checks.js";
 import { initSmart } from "./init-smart.js";
 import { exists, slugify, title } from "./utils.js";
 
-const { scope, registry, packageMetadata, packageRoot } =
-  await loadCliConfig(import.meta.url);
+const { scope, registry, packageMetadata, packageRoot } = await loadCliConfig(
+  import.meta.url,
+);
 
 const componentCatalog = [
   "Button",

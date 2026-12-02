@@ -103,7 +103,9 @@ export function buildInstallArgs(
 ): string[][] {
   const invocations: string[][] = [];
   if (runtime.length) {
-    invocations.push(pm === "npm" ? ["install", ...runtime] : ["add", ...runtime]);
+    invocations.push(
+      pm === "npm" ? ["install", ...runtime] : ["add", ...runtime],
+    );
   }
   if (dev.length) {
     if (pm === "npm") {

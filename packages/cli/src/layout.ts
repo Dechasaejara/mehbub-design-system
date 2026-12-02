@@ -22,7 +22,8 @@ export function updateNextLayout(source: string) {
     return {
       source,
       changed: false,
-      reason: "Layout is not a standard root layout; use layout.mehbub.example.tsx",
+      reason:
+        "Layout is not a standard root layout; use layout.mehbub.example.tsx",
     };
   }
   let next = source;

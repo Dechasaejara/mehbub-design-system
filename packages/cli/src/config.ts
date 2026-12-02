@@ -9,9 +9,7 @@ export type CliConfig = {
   packageRoot: string;
 };
 
-export async function loadCliConfig(
-  importMetaUrl: string,
-): Promise<CliConfig> {
+export async function loadCliConfig(importMetaUrl: string): Promise<CliConfig> {
   const here = dirname(fileURLToPath(importMetaUrl));
   const packageRoot = resolve(here, "..");
   const packageMetadata = JSON.parse(

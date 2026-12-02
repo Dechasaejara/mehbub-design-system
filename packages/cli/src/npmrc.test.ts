@@ -20,7 +20,12 @@ describe("ensureNpmrc", () => {
       join(root, ".npmrc"),
       "@dechasaejara:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}\n",
     );
-    await ensureNpmrc(root, "@dechasaejara", "https://npm.pkg.github.com", false);
+    await ensureNpmrc(
+      root,
+      "@dechasaejara",
+      "https://npm.pkg.github.com",
+      false,
+    );
     const content = await readFile(join(root, ".npmrc"), "utf8");
     expect(content).toContain("${NODE_AUTH_TOKEN}");
     expect(content).not.toContain("${GITHUB_TOKEN}");

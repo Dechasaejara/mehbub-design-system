@@ -23,7 +23,10 @@ function registryVersion(name) {
   if (result.status !== 0) {
     if (/E404|404 Not Found|not found/i.test(text)) return null;
     if (/401|403|Forbidden|ENEEDAUTH/i.test(text)) return "auth failed";
-    const line = text.split("\n").find((l) => l.trim())?.slice(0, 80);
+    const line = text
+      .split("\n")
+      .find((l) => l.trim())
+      ?.slice(0, 80);
     return line ? `error: ${line}` : `error (${result.status})`;
   }
   return text.split("\n").pop()?.trim() || null;
@@ -44,10 +47,7 @@ for (const entry of fs.readdirSync(path.join(root, "packages"), {
   const remote = registryVersion(pkg.name);
   let status;
   if (remote == null) status = "not on registry";
-  else if (
-    remote === "auth failed" ||
-    remote.startsWith("error")
-  )
+  else if (remote === "auth failed" || remote.startsWith("error"))
     status = remote;
   else if (remote === local) status = "in sync";
   else status = `local ${local} ≠ registry ${remote}`;
