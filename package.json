@@ -19,6 +19,7 @@
     "release": "changeset publish",
     "release:ci": "pnpm build && pnpm test && pnpm release",
     "validate:packages": "node scripts/validate-packages.mjs",
+    "packages:status": "node scripts/package-status.mjs",
     "build:report": "node scripts/build-report.mjs",
     "generate:component": "node scripts/generate-component.mjs",
     "create-component": "node scripts/generate-component.mjs",

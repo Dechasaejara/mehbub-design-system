@@ -2,58 +2,89 @@ name: Release packages
 on:
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 concurrency:
   group: release-main
   cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
     environment: package-release
+    # Skip the follow-up commit this job creates after version + publish (avoids a second run).
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore: release packages') }}
     permissions:
       contents: write
-      pull-requests: write
       packages: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: "@dechasaejara"
           cache: pnpm
+
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
-      - name: Create release PR or publish packages
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: "chore: release packages"
-          title: "chore: release packages"
+
+      - name: Validate
+        run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
+
+      - name: Apply Changesets (bump versions on main)
+        id: version
+        shell: bash
+        run: |
+          shopt -s nullglob
+          changesets=(.changeset/*.md)
+          if [ ${#changesets[@]} -eq 0 ]; then
+            echo "versioned=false" >> "$GITHUB_OUTPUT"
+            echo "No pending Changesets."
+            exit 0
+          fi
+          pnpm version-packages
+          echo "versioned=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild after version bump
+        if: steps.version.outputs.versioned == 'true'
+        run: pnpm build
+
+      - name: Publish to GitHub Packages
+        id: publish
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: pnpm release
+
+      - name: Commit version and changelog updates
+        if: steps.version.outputs.versioned == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: release packages"
+          git push origin HEAD:main
+
       - name: Push tags
-        if: steps.changesets.outputs.published == 'true'
         run: git push origin --tags || true
+
       - name: Summarize
-        if: steps.changesets.outputs.published == 'true'
+        if: always()
         run: |
           {
             echo "## Package release"
             echo
-            echo "Published \`@dechasaejara/*\` packages to GitHub Packages."
-            echo
             echo "- Registry: \`https://npm.pkg.github.com\`"
             echo "- Scope: \`@dechasaejara\`"
             echo "- Commit: \`${{ github.sha }}\`"
-            echo "- Published packages: \`${{ steps.changesets.outputs.publishedPackages }}\`"
+            echo "- Version bump from Changesets: \`${{ steps.version.outputs.versioned }}\`"
           } >> "$GITHUB_STEP_SUMMARY"
