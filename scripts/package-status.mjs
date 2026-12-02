@@ -11,8 +11,6 @@ const envFromFile = loadEnvFile(root);
 
 function registryVersion(name) {
   const result = spawnPnpm([
-    "exec",
-    "npm",
     "view",
     name,
     "version",

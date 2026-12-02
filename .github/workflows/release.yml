@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: write
       packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +61,9 @@ jobs:
       - name: Publish to GitHub Packages
         id: publish
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
+          # Use GITHUB_TOKEN so changeset can read + publish @dechasaejara/* in this repo.
+          # A repo PAT without read:packages breaks `changeset publish` (403 on npm info).
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: pnpm release
 
       - name: Commit version and changelog updates
