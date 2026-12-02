@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AgencyProvider, Card, Tag } from "@dechasaejara/react";
+import { AgencyProvider } from "@dechasaejara/react";
 import { EgmsTheme } from "@dechasaejara/brand-egms";
-import { ComponentPreview } from "../../_components/ComponentPreview";
+import { ComponentDocsView } from "../../_components/ComponentDocsView";
 import { WorkspaceRoute } from "../../_components/WorkspaceRoute";
 import { getComponentBySlug, getDashboardCatalog } from "../../../lib/catalog";
 
@@ -28,62 +27,20 @@ export default async function ComponentDetailPage({
     <AgencyProvider theme={EgmsTheme}>
       <WorkspaceRoute
         title={component.name}
-        eyebrow="COMPONENT LIBRARY"
-        description={
-          component.description ??
-          `${component.name} from the Mehbub React design system.`
-        }
-        actions={
-          <Link className="route-back-link" href="/components">
-            ← All components
-          </Link>
-        }
         platformVersion={catalog.reactVersion}
+        variant="docs"
       >
-        <div className="detail-layout">
-          <div className="detail-main-column">
-            <Card className="detail-preview-card">
-              <div className="detail-section-heading">
-                <div>
-                  <Tag tone="green">{component.maturity}</Tag>
-                  <h2>Preview</h2>
-                  <p>Rendered with the active brand theme.</p>
-                </div>
-                <Link className="text-link" href="/playground">
-                  Open playground →
-                </Link>
-              </div>
-              <div className="detail-preview-stage">
-                <ComponentPreview name={component.name} />
-              </div>
-            </Card>
-          </div>
-          <aside className="detail-side-column">
-            <Card className="detail-meta">
-              <h2>Component details</h2>
-              <dl>
-                <div>
-                  <dt>Package</dt>
-                  <dd>{component.package}</dd>
-                </div>
-                <div>
-                  <dt>Version</dt>
-                  <dd>{component.packageVersion}</dd>
-                </div>
-                <div>
-                  <dt>Since</dt>
-                  <dd>{component.since}</dd>
-                </div>
-                <div>
-                  <dt>Import</dt>
-                  <dd>
-                    <code>{`import { ${component.name} } from "${component.package}";`}</code>
-                  </dd>
-                </div>
-              </dl>
-            </Card>
-          </aside>
-        </div>
+        <ComponentDocsView
+          name={component.name}
+          description={
+            component.description ??
+            `${component.name} from the Mehbub React design system.`
+          }
+          maturity={component.maturity}
+          packageName={component.package}
+          packageVersion={component.packageVersion}
+          since={component.since}
+        />
       </WorkspaceRoute>
     </AgencyProvider>
   );

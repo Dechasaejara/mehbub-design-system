@@ -1,74 +1,54 @@
 import Link from "next/link";
-import { AgencyProvider, Card, Tag } from "@dechasaejara/react";
+import { AgencyProvider } from "@dechasaejara/react";
 import { EgmsTheme } from "@dechasaejara/brand-egms";
-import { ComponentPreview } from "../_components/ComponentPreview";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 import { getDashboardCatalog } from "../../lib/catalog";
 
 export default function ComponentsPage() {
   const catalog = getDashboardCatalog();
+  const categories = catalog.designElementCategories ?? [];
 
   return (
     <AgencyProvider theme={EgmsTheme}>
       <WorkspaceRoute
         title="Components"
-        eyebrow="COMPONENT LIBRARY"
-        description="Auto-synced from registry/components.json and package versions on every dashboard build."
-        actions={
-          <Link className="route-primary-link" href="/playground">
-            Open playground <span aria-hidden="true">↗</span>
-          </Link>
-        }
         platformVersion={catalog.reactVersion}
+        variant="docs"
       >
-        <div className="catalog-toolbar">
-          <div>
-            <strong>{catalog.componentCount} components</strong>
-            <span>
-              {" "}
-              · @dechasaejara/react v{catalog.reactVersion}
-            </span>
-          </div>
-          <span className="catalog-help">
-            Updated {new Date(catalog.generatedAt).toLocaleString()}
-          </span>
-        </div>
-        <div className="button-catalog">
-          {catalog.components.map((component) => (
-            <Card className="catalog-card" key={component.slug}>
-              <div className="catalog-card-heading">
-                <div>
-                  <Tag
-                    tone={
-                      component.maturity === "stable"
-                        ? "green"
-                        : component.maturity === "beta"
-                          ? "blue"
-                          : "neutral"
-                    }
-                  >
-                    {component.maturity}
-                  </Tag>
-                  <h2>{component.name}</h2>
-                  <p>
-                    {component.description ??
-                      `Stable ${component.name} primitive for React apps.`}
-                  </p>
-                </div>
-                <span className="catalog-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </div>
-              <ComponentPreview name={component.name} />
-              <div className="catalog-card-footer">
-                <span>
-                  {component.package} · since {component.since}
-                </span>
-                <Link href={`/components/${component.slug}`}>
-                  View details <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </Card>
+        <div className="docs-index">
+          <header className="docs-index-header">
+            <h1>Components</h1>
+            <p>
+              Design elements from @dechasaejara/react, grouped by category.
+              Open a component for live examples and usage code.
+            </p>
+            <p className="catalog-help" style={{ marginTop: 12 }}>
+              {catalog.componentCount} components · v{catalog.reactVersion} ·
+              updated {new Date(catalog.generatedAt).toLocaleString()}
+            </p>
+          </header>
+
+          {categories.map((category) => (
+            <section
+              key={category.id}
+              className="docs-index-category"
+              aria-labelledby={`category-${category.id}`}
+            >
+              <h2 id={`category-${category.id}`}>{category.label}</h2>
+              <ul className="docs-index-list">
+                {category.components.map((component) => (
+                  <li className="docs-index-item" key={component.slug}>
+                    <Link href={`/components/${component.slug}`}>
+                      <span className="docs-index-name">{component.name}</span>
+                      <span className="docs-index-desc">
+                        {component.description ??
+                          `Stable ${component.name} primitive for React apps.`}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </WorkspaceRoute>

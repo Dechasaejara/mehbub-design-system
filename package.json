@@ -19,6 +19,7 @@
     "release": "changeset publish",
     "release:ci": "pnpm build && pnpm test && pnpm release",
     "ship": "node scripts/ship.mjs",
+    "publish:packages": "node scripts/publish-packages.mjs",
     "dashboard:sync": "node scripts/sync-dashboard-data.mjs",
     "validate:packages": "node scripts/validate-packages.mjs",
     "packages:status": "node scripts/package-status.mjs",
