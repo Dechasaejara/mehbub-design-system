@@ -58,12 +58,25 @@ jobs:
         if: steps.version.outputs.versioned == 'true'
         run: pnpm build
 
+      - name: Verify GitHub Packages token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "Missing repository secret NODE_AUTH_TOKEN."
+            echo "Add a classic PAT with read:packages, write:packages, and repo (same token as local .env)."
+            exit 1
+          fi
+          npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com >/dev/null \
+            || {
+              echo "NODE_AUTH_TOKEN cannot read @dechasaejara/* (need read:packages)."
+              exit 1
+            }
+
       - name: Publish to GitHub Packages
         id: publish
         env:
-          # Use GITHUB_TOKEN so changeset can read + publish @dechasaejara/* in this repo.
-          # A repo PAT without read:packages breaks `changeset publish` (403 on npm info).
-          NODE_AUTH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
         run: pnpm release
 
       - name: Commit version and changelog updates

@@ -24,7 +24,7 @@ There is **no separate “chore: release packages” PR** to merge.
 
 | Item | Purpose |
 |------|---------|
-| **Secret `NODE_AUTH_TOKEN`** (local only) | PAT with `read:packages` + `write:packages` + `repo` in repo root `.env` for `pnpm packages:status` and local publish. **CI publish uses `GITHUB_TOKEN`** — do not point the Actions secret at a PAT missing `read:packages` or releases will fail with 403. |
+| **Secret `NODE_AUTH_TOKEN`** | Same classic PAT in **GitHub → Settings → Secrets → Actions** and local **`.env`**. Scopes: `read:packages`, `write:packages`, `repo`. Without `read:packages`, `changeset publish` fails with **403 read_package** and new packages (e.g. `brand-egms`) never ship. |
 | **Pages → GitHub Actions** | One-time repo setting so `docs.yml` can deploy the dashboard after each release. |
 
 ## Client apps
