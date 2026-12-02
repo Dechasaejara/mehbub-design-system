@@ -10,7 +10,7 @@
     "test": "node -e \"console.log(\\\"no tests\\\")\""
   },
   "dependencies": {
-    "@dechasaejara/brand-client-alpha": "workspace:*",
+    "@dechasaejara/brand-egms": "workspace:*",
     "@dechasaejara/react": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -16,8 +16,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@dechasaejara/react": "workspace:*",
-    "@dechasaejara/brand-client-alpha": "workspace:*",
-    "@dechasaejara/brand-client-beta": "workspace:*",
+    "@dechasaejara/brand-egms": "workspace:*",
     "@dechasaejara/themes": "workspace:*"
   },
   "devDependencies": {

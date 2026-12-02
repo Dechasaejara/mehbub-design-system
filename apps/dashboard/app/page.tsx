@@ -14,36 +14,11 @@ import {
   Stack,
   Tag,
 } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
-import { ClientBetaTheme } from "@dechasaejara/brand-client-beta";
-import type { AgencyTheme, ThemeMode } from "@dechasaejara/themes";
+import type { ThemeMode } from "@dechasaejara/themes";
 import { getDashboardCatalog } from "../lib/catalog";
+import { workspaceBrands } from "../lib/brands";
 
-const brands: {
-  id: string;
-  name: string;
-  industry: string;
-  status: string;
-  version: string;
-  theme: AgencyTheme;
-}[] = [
-  {
-    id: "alpha",
-    name: "Northstar Health",
-    industry: "Healthcare",
-    status: "Live",
-    version: "1.4.2",
-    theme: ClientAlphaTheme,
-  },
-  {
-    id: "beta",
-    name: "Fieldnote Coffee",
-    industry: "Hospitality",
-    status: "In review",
-    version: "0.8.0",
-    theme: ClientBetaTheme,
-  },
-];
+const brands = workspaceBrands;
 
 export default function DashboardPage() {
   const catalog = getDashboardCatalog();
@@ -84,7 +59,7 @@ export default function DashboardPage() {
             </Link>
             <a className="nav-item" href="#brands">
               <span aria-hidden="true">◈</span> Brand library{" "}
-              <span className="nav-count">02</span>
+              <span className="nav-count">{String(brands.length).padStart(2, "0")}</span>
             </a>
             <Link className="nav-item" href="/components">
               <span aria-hidden="true">▦</span> Components{" "}
@@ -177,10 +152,10 @@ export default function DashboardPage() {
             <section className="metric-grid" aria-label="Workspace summary">
               <Card className="metric-card">
                 <span className="metric-label">Client brands</span>
-                <strong className="metric-value">02</strong>
-                <span className="metric-foot">
-                  <span className="metric-positive">↑ 1</span> this quarter
-                </span>
+                <strong className="metric-value">
+                  {String(brands.length).padStart(2, "0")}
+                </strong>
+                <span className="metric-foot">EGMS production brand</span>
                 <span className="metric-icon">◈</span>
               </Card>
               <Card className="metric-card">
@@ -193,8 +168,8 @@ export default function DashboardPage() {
               </Card>
               <Card className="metric-card">
                 <span className="metric-label">Pending review</span>
-                <strong className="metric-value">03</strong>
-                <span className="metric-foot">Ready for your attention</span>
+                <strong className="metric-value">00</strong>
+                <span className="metric-foot">No open brand reviews</span>
                 <span className="metric-icon metric-icon-warm">◷</span>
               </Card>
               <Card className="metric-card">
@@ -551,7 +526,7 @@ export default function DashboardPage() {
             <footer className="page-footer">
               <span>
                 Mehbub Design Platform <span aria-hidden="true">·</span> Design
-                system playground (sample data)
+                EGMS design system studio
               </span>
               <Link href="/#overview">Back to top ↑</Link>
             </footer>

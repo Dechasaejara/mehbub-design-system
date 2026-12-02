@@ -1,0 +1,47 @@
+{
+  "name": "@dechasaejara/brand-egms",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dechasaejara/mehbub-design-system.git",
+    "directory": "packages/brand-egms"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./native": {
+      "types": "./dist/esm/native.d.ts",
+      "import": "./dist/esm/native.js",
+      "require": "./dist/cjs/native.js"
+    },
+    "./tokens.json": "./brand.tokens.json"
+  },
+  "files": [
+    "dist",
+    "brand.tokens.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node -e \"console.log('no tests')\""
+  },
+  "dependencies": {
+    "@dechasaejara/themes": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

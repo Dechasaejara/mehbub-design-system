@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { AgencyProvider, Button } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
+import { EgmsTheme } from "@dechasaejara/brand-egms";
 
 const meta: Meta<typeof Button> = {
   title: "Foundation/Button",
@@ -19,7 +19,7 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 const withBrand = (button: ReactNode) => (
-  <AgencyProvider theme={ClientAlphaTheme} style={{ padding: 24 }}>
+  <AgencyProvider theme={EgmsTheme} style={{ padding: 24 }}>
     {button}
   </AgencyProvider>
 );
@@ -62,7 +62,7 @@ export const Disabled: Story = {
 export const DarkMode: Story = {
   render: (args) => (
     <AgencyProvider
-      theme={ClientAlphaTheme}
+      theme={EgmsTheme}
       mode="dark"
       style={{ padding: 24 }}
     >

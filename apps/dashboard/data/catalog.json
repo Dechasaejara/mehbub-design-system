@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T08:17:42.738Z",
+  "generatedAt": "2026-12-02T08:24:58.017Z",
   "reactVersion": "0.2.0",
   "componentCount": 16,
-  "packageCount": 9,
+  "packageCount": 10,
   "components": [
     {
       "name": "Button",
@@ -205,6 +205,11 @@
       "name": "@dechasaejara/brand-client-beta",
       "version": "0.2.0",
       "directory": "packages/brand-client-beta"
+    },
+    {
+      "name": "@dechasaejara/brand-egms",
+      "version": "0.1.0",
+      "directory": "packages/brand-egms"
     },
     {
       "name": "@dechasaejara/cli",

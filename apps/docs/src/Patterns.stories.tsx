@@ -9,7 +9,7 @@ import {
   Stack,
   Tag,
 } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
+import { EgmsTheme } from "@dechasaejara/brand-egms";
 
 const meta: Meta = {
   title: "Components/Patterns",
@@ -18,7 +18,7 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 const frame = (children: ReactNode) => (
-  <AgencyProvider theme={ClientAlphaTheme}>
+  <AgencyProvider theme={EgmsTheme}>
     <div style={{ display: "grid", gap: 24, padding: 24, maxWidth: 560 }}>
       {children}
     </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AgencyProvider, Card, Tag } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
+import { EgmsTheme } from "@dechasaejara/brand-egms";
 import { ComponentPreview } from "../../_components/ComponentPreview";
 import { WorkspaceRoute } from "../../_components/WorkspaceRoute";
 import { getComponentBySlug, getDashboardCatalog } from "../../../lib/catalog";
@@ -25,7 +25,7 @@ export default async function ComponentDetailPage({
   if (!component) notFound();
 
   return (
-    <AgencyProvider theme={ClientAlphaTheme}>
+    <AgencyProvider theme={EgmsTheme}>
       <WorkspaceRoute
         title={component.name}
         eyebrow="COMPONENT LIBRARY"

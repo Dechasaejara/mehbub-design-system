@@ -39,7 +39,7 @@ export function WorkspaceRoute({
           </Link>
           <Link className="nav-item" href="/#brands">
             <span aria-hidden="true">◈</span> Brand library{" "}
-            <span className="nav-count">02</span>
+            <span className="nav-count">01</span>
           </Link>
           <Link className="nav-item nav-item-active" href="/components">
             <span aria-hidden="true">▦</span> Components{" "}

@@ -50,12 +50,9 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@dechasaejara/brand-client-alpha':
+      '@dechasaejara/brand-egms':
         specifier: workspace:*
-        version: link:../../packages/brand-client-alpha
-      '@dechasaejara/brand-client-beta':
-        specifier: workspace:*
-        version: link:../../packages/brand-client-beta
+        version: link:../../packages/brand-egms
       '@dechasaejara/react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -81,9 +78,9 @@ importers:
 
   apps/docs:
     dependencies:
-      '@dechasaejara/brand-client-alpha':
+      '@dechasaejara/brand-egms':
         specifier: workspace:*
-        version: link:../../packages/brand-client-alpha
+        version: link:../../packages/brand-egms
       '@dechasaejara/react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -149,6 +146,16 @@ importers:
         version: 5.9.3
 
   packages/brand-client-beta:
+    dependencies:
+      '@dechasaejara/themes':
+        specifier: workspace:*
+        version: link:../themes
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/brand-egms:
     dependencies:
       '@dechasaejara/themes':
         specifier: workspace:*

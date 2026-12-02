@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AgencyProvider, Card, Tag } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
+import { EgmsTheme } from "@dechasaejara/brand-egms";
 import { ComponentPreview } from "../_components/ComponentPreview";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 import { getDashboardCatalog } from "../../lib/catalog";
@@ -9,7 +9,7 @@ export default function ComponentsPage() {
   const catalog = getDashboardCatalog();
 
   return (
-    <AgencyProvider theme={ClientAlphaTheme}>
+    <AgencyProvider theme={EgmsTheme}>
       <WorkspaceRoute
         title="Components"
         eyebrow="COMPONENT LIBRARY"

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { AgencyProvider, Input } from "@dechasaejara/react";
-import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
+import { EgmsTheme } from "@dechasaejara/brand-egms";
 
 const meta: Meta<typeof Input> = {
   title: "Forms/Input",
@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof Input>;
 const frame = (input: ReactNode) => (
   <AgencyProvider
-    theme={ClientAlphaTheme}
+    theme={EgmsTheme}
     style={{ padding: 24, maxWidth: 420 }}
   >
     {input}
