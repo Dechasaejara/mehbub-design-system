@@ -92,8 +92,8 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@storybook/addon-a11y':
-        specifier: ^8.4.7
-        version: 8.6.19(storybook@8.6.19(prettier@3.10.1))
+        specifier: ^10.6.9
+        version: 10.6.9(storybook@8.6.19(prettier@3.10.1))
       '@storybook/react':
         specifier: ^8.4.7
         version: 8.6.19(@storybook/test@8.6.19(storybook@8.6.19(prettier@3.10.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@8.6.19(prettier@3.10.1))(typescript@5.9.3)
@@ -362,6 +362,10 @@ packages:
 
   '@babel/runtime@7.29.14':
     resolution: {integrity: sha512-Y5tqevQaUAZhhj82BpYMNC1ssvLQTVAfwKdm8iy8qwmhvC2/CpcAu8OC+QEtjM7pMk7knx83u1Qj8gzkicyelw==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/runtime@7.29.16':
+    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.7':
@@ -1319,15 +1323,10 @@ packages:
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
     engines: {node: '>=10'}
 
-  '@storybook/addon-a11y@8.6.19':
-    resolution: {integrity: sha512-7FsHVGxvtln8ZuK3tAMzK7ZhbDgq9Z9rPcY5BCskNjlI+SHGe3Lk3xiPtd+52JoAlit1dTjH4e3peE9NU8yeqg==}
+  '@storybook/addon-a11y@10.6.9':
+    resolution: {integrity: sha512-z+nQJ0yCIRovchelyzE5I1ReujJ0FdTcA3eMyzB7zM+zZbUc3OO6NqDMdyYNhybocNbhVH5+wa2Jd470HeOnvQ==}
     peerDependencies:
-      storybook: ^8.6.19
-
-  '@storybook/addon-highlight@8.6.19':
-    resolution: {integrity: sha512-azs8MBcRX8vxgV8jE6/q5CGiWkaNmLldSTrb1WrH8pqQVcPnbNlnLuLZQf6DwewaE42uT/Tnf+dOzgxWdQHtCg==}
-    peerDependencies:
-      storybook: ^8.6.19
+      storybook: ^10.6.9
 
   '@storybook/builder-vite@8.6.19':
     resolution: {integrity: sha512-fI89jIGcnNBNbwT4mqcE/jupMgfd1vTZxBrgxfC5F+wEecCJcRU2W1M3r8gS9//8VKW9fqQEJVrKDy6CyLWRVA==}
@@ -4067,6 +4066,8 @@ snapshots:
 
   '@babel/runtime@7.29.14': {}
 
+  '@babel/runtime@7.29.16': {}
+
   '@babel/template@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.7
@@ -4879,17 +4880,10 @@ snapshots:
 
   '@sindresorhus/is@4.6.0': {}
 
-  '@storybook/addon-a11y@8.6.19(storybook@8.6.19(prettier@3.10.1))':
+  '@storybook/addon-a11y@10.6.9(storybook@8.6.19(prettier@3.10.1))':
     dependencies:
-      '@storybook/addon-highlight': 8.6.19(storybook@8.6.19(prettier@3.10.1))
       '@storybook/global': 5.0.0
-      '@storybook/test': 8.6.19(storybook@8.6.19(prettier@3.10.1))
       axe-core: 4.14.1
-      storybook: 8.6.19(prettier@3.10.1)
-
-  '@storybook/addon-highlight@8.6.19(storybook@8.6.19(prettier@3.10.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
       storybook: 8.6.19(prettier@3.10.1)
 
   '@storybook/builder-vite@8.6.19(storybook@8.6.19(prettier@3.10.1))(vite@6.4.6(@types/node@22.20.5)(terser@5.51.3))':
@@ -4937,6 +4931,7 @@ snapshots:
       '@storybook/global': 5.0.0
       '@vitest/utils': 2.1.9
       storybook: 8.6.19(prettier@3.10.1)
+    optional: true
 
   '@storybook/manager-api@8.6.19(storybook@8.6.19(prettier@3.10.1))':
     dependencies:
@@ -4999,6 +4994,7 @@ snapshots:
       '@vitest/expect': 2.0.5
       '@vitest/spy': 2.0.5
       storybook: 8.6.19(prettier@3.10.1)
+    optional: true
 
   '@storybook/theming@8.6.19(storybook@8.6.19(prettier@3.10.1))':
     dependencies:
@@ -5011,18 +5007,19 @@ snapshots:
   '@testing-library/dom@10.4.0':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.16
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       chalk: 4.1.2
       dom-accessibility-api: 0.5.16
       lz-string: 1.5.0
       pretty-format: 27.5.1
+    optional: true
 
   '@testing-library/dom@10.4.2':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.16
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -5049,6 +5046,7 @@ snapshots:
       dom-accessibility-api: 0.6.3
       lodash: 4.18.1
       redent: 3.0.0
+    optional: true
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -5063,6 +5061,7 @@ snapshots:
   '@testing-library/user-event@14.5.2(@testing-library/dom@10.4.0)':
     dependencies:
       '@testing-library/dom': 10.4.0
+    optional: true
 
   '@testing-library/user-event@14.6.13(@testing-library/dom@10.4.2)':
     dependencies:
@@ -5248,6 +5247,7 @@ snapshots:
       '@vitest/utils': 2.0.5
       chai: 5.3.3
       tinyrainbow: 1.2.0
+    optional: true
 
   '@vitest/expect@2.1.9':
     dependencies:
@@ -5267,6 +5267,7 @@ snapshots:
   '@vitest/pretty-format@2.0.5':
     dependencies:
       tinyrainbow: 1.2.0
+    optional: true
 
   '@vitest/pretty-format@2.1.9':
     dependencies:
@@ -5286,6 +5287,7 @@ snapshots:
   '@vitest/spy@2.0.5':
     dependencies:
       tinyspy: 3.0.2
+    optional: true
 
   '@vitest/spy@2.1.9':
     dependencies:
@@ -5297,6 +5299,7 @@ snapshots:
       estree-walker: 3.0.3
       loupe: 3.2.1
       tinyrainbow: 1.2.0
+    optional: true
 
   '@vitest/utils@2.1.9':
     dependencies:
@@ -5508,6 +5511,7 @@ snapshots:
     dependencies:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
+    optional: true
 
   chalk@4.1.2:
     dependencies:
@@ -6537,7 +6541,8 @@ snapshots:
 
   lodash.throttle@4.1.1: {}
 
-  lodash@4.18.1: {}
+  lodash@4.18.1:
+    optional: true
 
   loose-envify@1.4.0:
     dependencies:
