@@ -2,9 +2,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadConfig } from "./lib/config.mjs";
+import { loadEnvFile } from "./lib/load-env.mjs";
 import { spawnPnpm } from "./lib/spawn.mjs";
 
 const { root, scope, registry } = loadConfig();
+const hadTokenInShell = Boolean(process.env.NODE_AUTH_TOKEN);
+const envFromFile = loadEnvFile(root);
 
 function registryVersion(name) {
   const result = spawnPnpm([
@@ -19,7 +22,9 @@ function registryVersion(name) {
   const text = (result.stdout || result.stderr || "").trim();
   if (result.status !== 0) {
     if (/E404|404 Not Found|not found/i.test(text)) return null;
-    return `error (${result.status})`;
+    if (/401|403|Forbidden|ENEEDAUTH/i.test(text)) return "auth failed";
+    const line = text.split("\n").find((l) => l.trim())?.slice(0, 80);
+    return line ? `error: ${line}` : `error (${result.status})`;
   }
   return text.split("\n").pop()?.trim() || null;
 }
@@ -39,7 +44,11 @@ for (const entry of fs.readdirSync(path.join(root, "packages"), {
   const remote = registryVersion(pkg.name);
   let status;
   if (remote == null) status = "not on registry";
-  else if (remote.startsWith("error")) status = remote;
+  else if (
+    remote === "auth failed" ||
+    remote.startsWith("error")
+  )
+    status = remote;
   else if (remote === local) status = "in sync";
   else status = `local ${local} ≠ registry ${remote}`;
 
@@ -49,11 +58,19 @@ for (const entry of fs.readdirSync(path.join(root, "packages"), {
 rows.sort((a, b) => a.name.localeCompare(b.name));
 
 console.log(`\n@dechasaejara packages — local vs ${registry}`);
-console.log(
-  "NODE_AUTH_TOKEN:",
-  process.env.NODE_AUTH_TOKEN ? "set" : "missing (registry may 403)\n",
-);
-if (!process.env.NODE_AUTH_TOKEN) console.log();
+const tokenSource = process.env.NODE_AUTH_TOKEN
+  ? hadTokenInShell
+    ? "set (shell)"
+    : "set (from .env)"
+  : fs.existsSync(path.join(root, ".env"))
+    ? "missing in .env — check NODE_AUTH_TOKEN= line"
+    : "missing — add .env with NODE_AUTH_TOKEN";
+console.log("NODE_AUTH_TOKEN:", tokenSource);
+if (!process.env.NODE_AUTH_TOKEN) {
+  console.log(
+    "Tip: put NODE_AUTH_TOKEN=... in .env at repo root (gitignored), then re-run pnpm packages:status",
+  );
+}
 
 const pad = (n, w) => String(n).padEnd(w);
 const wName = Math.max(36, ...rows.map((r) => r.name.length));

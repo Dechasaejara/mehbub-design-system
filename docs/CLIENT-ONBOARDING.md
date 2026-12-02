@@ -7,7 +7,17 @@
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Set `NODE_AUTH_TOKEN` to a GitHub token with `read:packages`.
+Set `NODE_AUTH_TOKEN` in `.env` (copy from `.env.example`) to a GitHub token with `read:packages`. Use `NODE_AUTH_TOKEN` in `.npmrc`, not `GITHUB_TOKEN`. For terminal `npm`/`pnpm` commands, export the token in your shell; `agency init` reads `.env` for installs.
+
+## Integrate an existing app
+
+```bash
+pnpm add -D @dechasaejara/cli@0.2.0
+pnpm exec agency init --framework next --brand client-alpha --version 0.2.0
+pnpm exec agency doctor
+```
+
+`init` upgrades stale semver ranges, adds themes, installs the CLI, and falls back to `layout.mehbub.example.tsx` when the root layout is not safe to patch automatically.
 
 ## Create an app
 

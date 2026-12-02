@@ -11,17 +11,18 @@ pnpm exec agency --help
 
 ### Integrate a project
 
-Run from the root of a React, Next.js, Expo, or React Native app. `init` detects the framework, brand dependency, and package manager. It installs missing packages, configures GitHub Packages in `.npmrc`, creates the provider, imports global CSS in the right place, and wires `AppProviders` into a standard Next.js App Router root layout. It preserves provider files and reports when a nonstandard layout needs manual attention.
+Run from the root of a React, Next.js, Expo, or React Native app. `init` detects the framework, brand dependency, and package manager. It configures GitHub Packages (`.npmrc` + `.env.example`), installs or upgrades `@dechasaejara/react`, brand, and `themes`, adds `@dechasaejara/cli` as a devDependency (unless `--no-cli`), creates the provider, imports global CSS, and wires `AppProviders` into a standard Next.js App Router root layout when safe. Non-standard layouts get `layout.mehbub.example.tsx` instead of overwriting `layout.tsx`.
 
 ```sh
 agency init --brand client-alpha --dry-run
-agency init --framework next --brand client-alpha --version 0.1.1
-agency init --framework expo --brand client-alpha
+agency init --framework next --brand client-alpha --version 0.2.0
+agency init --framework next --brand client-alpha --version 0.2.0 --force-install
+agency init --framework expo --brand client-alpha --no-cli
 ```
 
-For private GitHub Packages, provide `NODE_AUTH_TOKEN` in the shell/CI environment. The CLI can also read that variable from the app's `.env.local` or `.env` for the install subprocess without printing it. Never commit the token.
+For private GitHub Packages, put `NODE_AUTH_TOKEN` in `.env` or `.env.local` (see `.env.example`). The CLI reads `NODE_AUTH_TOKEN` or legacy `GITHUB_TOKEN` for installs. Export the token in your shell when running `npm`/`pnpm` directly — those tools do not load `.env` for `.npmrc` substitution. Never commit the token.
 
-Use `--version <semver>` to upgrade already-installed packages. Use `--skip-install` when packages are managed separately, or `--dry-run` to preview package and file changes.
+Use `--version <semver>` to upgrade declared packages. Use `--force-install` to reinstall even when versions match. Use `--skip-install` when packages are managed separately, or `--dry-run` to preview changes. After init, a doctor summary runs automatically (non-dry-run).
 
 ### Diagnose integration
 
