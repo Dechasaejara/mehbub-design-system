@@ -4,7 +4,7 @@ These scripts help agency developers initialize client apps, scaffold brands, va
 
 ## Deploy a design-system release
 
-From a feature branch, run `pnpm run deploy:design-system`. The script stages only Changesets, packages, dashboard/docs app source, docs, README, and scripts; excludes `.turbo` logs and unrelated files; pushes the branch; creates and merges the code PR after checks; merges the Changesets release PR; and waits for package publishing to finish. It requires GitHub CLI (`winget install --id GitHub.cli --exact`, then `gh auth login`) and asks for `DEPLOY` before pushing. If GitHub pauses the publish job for the `package-release` environment, approve it in Actions when prompted. The script will not bypass that environment approval.
+From a feature branch, run `pnpm run deploy:design-system`. The script stages only Changesets, packages, dashboard/docs app source, docs, README, and scripts; excludes `.turbo` logs and unrelated files; pushes the branch; creates and merges the code PR after checks; merges the Changesets release PR; and waits for package publishing to finish. It requires GitHub CLI (`winget install --id GitHub.cli --exact`, then `gh auth login`) and asks for `DEPLOY` before pushing. After merge, `release.yml` publishes packages on `main` and `docs.yml` redeploys the dashboard to GitHub Pages.
 
 ## Requirements
 

@@ -6,14 +6,26 @@ Installs with a frozen lockfile, then runs format check, lint, typecheck, tests,
 
 ## Releases (`release.yml`)
 
-1. On every `main` push, the `release` job runs in the `package-release` environment (required reviewers).
-2. After build/test, `changesets/action` either opens/updates the `chore: release packages` PR (when changesets remain) or publishes `@dechasaejara/*` to GitHub Packages with `GITHUB_TOKEN` (when versions were already bumped).
-3. On publish, tags are pushed and a job summary lists published packages.
+On every `main` push:
 
-## Documentation (`docs.yml`)
+1. Runs build, test, typecheck, and lint.
+2. Applies pending Changesets (`pnpm version-packages`) when `.changeset/*.md` files exist.
+3. Publishes `@dechasaejara/*` to GitHub Packages with `NODE_AUTH_TOKEN` (or `GITHUB_TOKEN`).
+4. Commits `chore: release packages` when versions changed and pushes tags.
 
-Builds Storybook and deploys to GitHub Pages. Enable Pages with **GitHub Actions** as the source.
+Requires the `NODE_AUTH_TOKEN` repository secret with `write:packages` (and `read:packages`) for publish.
 
-## Playground (`playground.yml`)
+## Sites (`docs.yml`)
 
-Builds the dashboard static export and uploads a `playground-static` artifact. Set repository variable `PLAYGROUND_DEPLOY=true` to also deploy via the `playground` environment. Note that a repository can only have one active GitHub Pages deployment; prefer docs Pages unless you intentionally switch the playground on.
+Builds the dashboard studio and Storybook, merges them into one static site, and deploys to **GitHub Pages** on every relevant `main` push (no repo variables or extra environments).
+
+| Path | Content |
+| --- | --- |
+| `/` | Dashboard (`apps/dashboard` export) |
+| `/storybook/` | Component documentation (Storybook) |
+
+Also runs after a successful **Release packages** workflow so package bumps redeploy the studio with updated catalog versions.
+
+Enable Pages once: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Trigger manually with **Actions → Deploy sites → Run workflow** if needed.

@@ -25,7 +25,7 @@ There is **no separate “chore: release packages” PR** to merge.
 | Item | Purpose |
 |------|---------|
 | **Secret `NODE_AUTH_TOKEN`** | PAT with `read:packages` + `write:packages` + `repo`. Required for reliable publish (default `GITHUB_TOKEN` often lacks package read access). |
-| **Environment `package-release`** | Optional approval gate before publish; remove required reviewers for fully automatic releases. |
+| **Pages → GitHub Actions** | One-time repo setting so `docs.yml` can deploy the dashboard after each release. |
 
 ## Client apps
 

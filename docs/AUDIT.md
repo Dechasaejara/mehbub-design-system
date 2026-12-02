@@ -13,8 +13,8 @@ Audit refreshed during the Mehbub platform automation work.
 
 ## Remaining manual actions
 
-1. Create the GitHub Environment `package-release` with required reviewers.
+1. Set repository secret `NODE_AUTH_TOKEN` for package publish (see `docs/PUBLISHING.md`).
 2. Enable GitHub Pages (Source: GitHub Actions).
-3. Optionally create Environment `playground` and set `PLAYGROUND_DEPLOY`.
+3. Enable GitHub Pages with **GitHub Actions** as the source (see `docs/CI-CD.md`).
 4. Configure branch protection on `main`.
 5. Confirm package write access for Actions on first publish.

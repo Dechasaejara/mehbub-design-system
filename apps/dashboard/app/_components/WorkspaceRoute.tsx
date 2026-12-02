@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { getDashboardCatalog } from "../../lib/catalog";
 
 export function WorkspaceRoute({
   title,
@@ -7,13 +8,17 @@ export function WorkspaceRoute({
   description,
   actions,
   children,
+  platformVersion,
 }: {
   title: string;
   eyebrow: string;
   description: string;
   actions?: ReactNode;
   children: ReactNode;
+  platformVersion?: string;
 }) {
+  const catalog = getDashboardCatalog();
+  const version = platformVersion ?? catalog.reactVersion;
   return (
     <div className="dashboard-shell">
       <aside className="sidebar">
@@ -36,8 +41,9 @@ export function WorkspaceRoute({
             <span aria-hidden="true">◈</span> Brand library{" "}
             <span className="nav-count">02</span>
           </Link>
-          <Link className="nav-item nav-item-active" href="/buttons">
-            <span aria-hidden="true">▦</span> Components
+          <Link className="nav-item nav-item-active" href="/components">
+            <span aria-hidden="true">▦</span> Components{" "}
+            <span className="nav-count">{catalog.componentCount}</span>
           </Link>
           <Link className="nav-item" href="/playground">
             <span aria-hidden="true">◇</span> Playground
@@ -56,7 +62,7 @@ export function WorkspaceRoute({
             <span aria-hidden="true">⌄</span>
           </div>
           <span className="sidebar-footnote">
-            Design platform <span>v0.1.0</span>
+            @dechasaejara/react <span>v{version}</span>
           </span>
         </div>
       </aside>

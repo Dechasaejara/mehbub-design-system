@@ -8,8 +8,10 @@ const config: StorybookConfig = {
   async viteFinal(viteConfig) {
     const rollupOptions = viteConfig.build?.rollupOptions ?? {};
     const previousOnWarn = rollupOptions.onwarn;
+    const base = process.env.STORYBOOK_BASE_PATH ?? viteConfig.base;
     return {
       ...viteConfig,
+      base,
       build: {
         ...viteConfig.build,
         rollupOptions: {

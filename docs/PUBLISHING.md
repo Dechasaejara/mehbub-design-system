@@ -3,10 +3,8 @@
 ## Flow
 
 1. Land feature PRs with Changesets describing the SemVer impact.
-2. On `main`, `release.yml` runs `changesets/action`:
-   - If unpublished changesets remain, it opens or updates the `chore: release packages` PR.
-   - If the version PR was merged (versions bumped, changesets consumed), it runs `pnpm release` and publishes to GitHub Packages.
-3. The job uses the `package-release` environment (required reviewers).
+2. On `main`, `release.yml` applies pending Changesets, publishes `@dechasaejara/*` to GitHub Packages, and commits version bumps when needed.
+3. `docs.yml` then redeploys the dashboard and Storybook to GitHub Pages (also on package/registry/dashboard changes without waiting for release).
 4. Tags are pushed and a job summary lists published packages.
 
 ## Local dry-run

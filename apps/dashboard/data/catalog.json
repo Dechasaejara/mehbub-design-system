@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-02T08:05:42.496Z",
+  "reactVersion": "0.2.0",
+  "componentCount": 16,
+  "packageCount": 9,
+  "components": [
+    {
+      "name": "Button",
+      "maturity": "stable",
+      "platforms": [
+        "react",
+        "react-native"
+      ],
+      "since": "0.1.0",
+      "description": "Primary, secondary, and tertiary action control",
+      "slug": "button",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Card",
+      "maturity": "stable",
+      "platforms": [
+        "react",
+        "react-native"
+      ],
+      "since": "0.1.0",
+      "description": "Scannable container for related content and actions",
+      "slug": "card",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Input",
+      "maturity": "stable",
+      "platforms": [
+        "react",
+        "react-native"
+      ],
+      "since": "0.1.0",
+      "description": "Captures text, numbers, passwords, search queries, or dates",
+      "slug": "input",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Checkbox",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Multiple independent options",
+      "slug": "checkbox",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "RadioGroup",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Single choice from mutually exclusive options",
+      "slug": "radio-group",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Switch",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Immediate on/off toggle",
+      "slug": "switch",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "DropdownMenu",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Choice or action list on click",
+      "slug": "dropdown-menu",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Dialog",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Modal focus for confirmation or critical tasks",
+      "slug": "dialog",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "ProgressIndicator",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Task completion or loading status",
+      "slug": "progress-indicator",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Tooltip",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.3.0",
+      "description": "Brief helper text on hover or focus",
+      "slug": "tooltip",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Avatar",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "avatar",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Badge",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "badge",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Tag",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "tag",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "InlineMessage",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "inline-message",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Stack",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "stack",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    },
+    {
+      "name": "Inline",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.1.0",
+      "slug": "inline",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.2.0"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@dechasaejara/brand-client-alpha",
+      "version": "0.2.0",
+      "directory": "packages/brand-client-alpha"
+    },
+    {
+      "name": "@dechasaejara/brand-client-beta",
+      "version": "0.2.0",
+      "directory": "packages/brand-client-beta"
+    },
+    {
+      "name": "@dechasaejara/cli",
+      "version": "0.2.0",
+      "directory": "packages/cli"
+    },
+    {
+      "name": "@dechasaejara/icons",
+      "version": "0.2.0",
+      "directory": "packages/icons"
+    },
+    {
+      "name": "@dechasaejara/react",
+      "version": "0.2.0",
+      "directory": "packages/react"
+    },
+    {
+      "name": "@dechasaejara/react-native",
+      "version": "0.2.0",
+      "directory": "packages/react-native"
+    },
+    {
+      "name": "@dechasaejara/themes",
+      "version": "0.2.0",
+      "directory": "packages/themes"
+    },
+    {
+      "name": "@dechasaejara/tokens",
+      "version": "0.2.0",
+      "directory": "packages/tokens"
+    },
+    {
+      "name": "@dechasaejara/utils",
+      "version": "0.2.0",
+      "directory": "packages/utils"
+    }
+  ]
+}

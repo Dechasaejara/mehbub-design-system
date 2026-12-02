@@ -16,6 +16,7 @@ import {
 import { ClientAlphaTheme } from "@dechasaejara/brand-client-alpha";
 import { ClientBetaTheme } from "@dechasaejara/brand-client-beta";
 import type { AgencyTheme, ThemeMode } from "@dechasaejara/themes";
+import { getDashboardCatalog } from "../lib/catalog";
 
 const brands: {
   id: string;
@@ -44,6 +45,7 @@ const brands: {
 ];
 
 export default function DashboardPage() {
+  const catalog = getDashboardCatalog();
   const [activeId, setActiveId] = useState(brands[0].id);
   const [mode, setMode] = useState<ThemeMode>("light");
   const [query, setQuery] = useState("");
@@ -83,8 +85,9 @@ export default function DashboardPage() {
               <span aria-hidden="true">◈</span> Brand library{" "}
               <span className="nav-count">02</span>
             </a>
-            <a className="nav-item" href="/buttons">
-              <span aria-hidden="true">▦</span> Components
+            <a className="nav-item" href="/components">
+              <span aria-hidden="true">▦</span> Components{" "}
+              <span className="nav-count">{catalog.componentCount}</span>
             </a>
             <a className="nav-item" href="/playground">
               <span aria-hidden="true">◇</span> Playground
@@ -103,7 +106,7 @@ export default function DashboardPage() {
               <span aria-hidden="true">⌄</span>
             </div>
             <span className="sidebar-footnote">
-              Design platform <span>v0.1.0</span>
+              @dechasaejara/react <span>v{catalog.reactVersion}</span>
             </span>
           </div>
         </aside>
@@ -181,8 +184,10 @@ export default function DashboardPage() {
               </Card>
               <Card className="metric-card">
                 <span className="metric-label">Published packages</span>
-                <strong className="metric-value">08</strong>
-                <span className="metric-foot">Across all brands</span>
+                <strong className="metric-value">
+                  {String(catalog.packageCount).padStart(2, "0")}
+                </strong>
+                <span className="metric-foot">@dechasaejara scope</span>
                 <span className="metric-icon">▣</span>
               </Card>
               <Card className="metric-card">
@@ -192,9 +197,13 @@ export default function DashboardPage() {
                 <span className="metric-icon metric-icon-warm">◷</span>
               </Card>
               <Card className="metric-card">
-                <span className="metric-label">Latest release</span>
-                <strong className="metric-value metric-release">v1.4.2</strong>
-                <span className="metric-foot">Published 2 days ago</span>
+                <span className="metric-label">React package</span>
+                <strong className="metric-value metric-release">
+                  v{catalog.reactVersion}
+                </strong>
+                <span className="metric-foot">
+                  {catalog.componentCount} catalog components
+                </span>
                 <span className="metric-icon metric-icon-green">✓</span>
               </Card>
             </section>

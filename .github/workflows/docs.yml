@@ -1,22 +1,32 @@
-name: Deploy design system documentation
+name: Deploy sites
 on:
   push:
     branches: [main]
     paths:
       - "apps/docs/**"
+      - "apps/dashboard/**"
       - "packages/**"
+      - "registry/**"
+      - "scripts/sync-dashboard-data.mjs"
       - ".github/workflows/docs.yml"
+  workflow_run:
+    workflows: ["Release packages"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: docs-pages
+  group: github-pages
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -27,10 +37,20 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @dechasaejara/docs... build
+      - name: Build dashboard (studio)
+        run: pnpm --filter @dechasaejara/dashboard... build
+      - name: Build Storybook
+        run: pnpm --filter @dechasaejara/docs... build
+        env:
+          STORYBOOK_BASE_PATH: /storybook/
+      - name: Combine GitHub Pages site
+        run: |
+          mkdir -p site/storybook
+          cp -R apps/dashboard/out/. site/
+          cp -R apps/docs/storybook-static/. site/storybook/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/docs/storybook-static
+          path: site
   deploy:
     environment:
       name: github-pages

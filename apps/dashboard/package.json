@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node ../../scripts/sync-dashboard-data.mjs",
     "build": "next build",
     "start": "pnpm dlx serve out -p 3000",
     "typecheck": "tsc --noEmit",

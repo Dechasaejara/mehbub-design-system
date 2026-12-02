@@ -72,7 +72,7 @@ try {
   Write-Host ""
   Write-Host "Branch pushed. Create the code PR here: $compareUrl"
   Write-Host "After its checks pass, merge it in GitHub. Then merge the Changesets PR titled 'chore: release packages' to publish."
-  Write-Host "Approve the package-release environment in GitHub Actions if requested."
+  Write-Host "Watch Actions for Release packages and Deploy sites on main."
 }
 finally {
   Pop-Location
