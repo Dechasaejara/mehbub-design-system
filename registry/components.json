@@ -6,19 +6,70 @@
       "maturity": "stable",
       "platforms": ["react", "react-native"],
       "since": "0.1.0",
-      "description": "Primary action control"
+      "description": "Primary, secondary, and tertiary action control"
     },
     {
       "name": "Card",
       "maturity": "stable",
       "platforms": ["react", "react-native"],
-      "since": "0.1.0"
+      "since": "0.1.0",
+      "description": "Scannable container for related content and actions"
     },
     {
       "name": "Input",
       "maturity": "stable",
       "platforms": ["react", "react-native"],
-      "since": "0.1.0"
+      "since": "0.1.0",
+      "description": "Captures text, numbers, passwords, search queries, or dates"
+    },
+    {
+      "name": "Checkbox",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Multiple independent options"
+    },
+    {
+      "name": "RadioGroup",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Single choice from mutually exclusive options"
+    },
+    {
+      "name": "Switch",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Immediate on/off toggle"
+    },
+    {
+      "name": "DropdownMenu",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Choice or action list on click"
+    },
+    {
+      "name": "Dialog",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Modal focus for confirmation or critical tasks"
+    },
+    {
+      "name": "ProgressIndicator",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Task completion or loading status"
+    },
+    {
+      "name": "Tooltip",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.3.0",
+      "description": "Brief helper text on hover or focus"
     },
     {
       "name": "Avatar",

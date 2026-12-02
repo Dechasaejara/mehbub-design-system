@@ -6,7 +6,7 @@ import { cx } from "@dechasaejara/utils";
 import { VisuallyHidden } from "./visually-hidden.js";
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "tertiary" | "ghost";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
   asChild?: boolean;
