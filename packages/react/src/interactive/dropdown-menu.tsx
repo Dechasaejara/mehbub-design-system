@@ -102,15 +102,13 @@ export function DropdownMenuContent({
   );
 }
 
-export type DropdownMenuItemProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+export type DropdownMenuItemProps =
+  React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const DropdownMenuItem = React.forwardRef<
   HTMLButtonElement,
   DropdownMenuItemProps
->(function DropdownMenuItem(
-  { className, children, onClick, ...props },
-  ref,
-) {
+>(function DropdownMenuItem({ className, children, onClick, ...props }, ref) {
   const ctx = React.useContext(DropdownContext);
   return (
     <button

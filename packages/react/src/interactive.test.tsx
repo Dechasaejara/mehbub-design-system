@@ -27,13 +27,14 @@ function withProvider(ui: React.ReactElement) {
 describe("interactive primitives", () => {
   it("renders checkbox and switch with accessible names", () => {
     withProvider(<Checkbox label="Accept terms" defaultChecked />);
-    expect(screen.getByRole("checkbox", { name: "Accept terms" })).toBeChecked();
+    expect(
+      screen.getByRole("checkbox", { name: "Accept terms" }),
+    ).toBeChecked();
 
     withProvider(<Switch label="Enable alerts" defaultChecked />);
-    expect(screen.getByRole("switch", { name: "Enable alerts" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
+    expect(
+      screen.getByRole("switch", { name: "Enable alerts" }),
+    ).toHaveAttribute("aria-checked", "true");
   });
 
   it("supports radio group single selection", async () => {
@@ -44,8 +45,8 @@ describe("interactive primitives", () => {
         <Radio value="pro" label="Pro" />
       </RadioGroup>,
     );
-  const pro = screen.getByRole("radio", { name: "Pro" });
-  const starter = screen.getByRole("radio", { name: "Starter" });
+    const pro = screen.getByRole("radio", { name: "Pro" });
+    const starter = screen.getByRole("radio", { name: "Starter" });
     expect(pro).toBeChecked();
     await user.click(starter);
     expect(starter).toBeChecked();
@@ -73,15 +74,16 @@ describe("interactive primitives", () => {
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByRole("heading", { name: "Confirm" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Confirm" }),
+    ).toBeInTheDocument();
   });
 
   it("renders progress and tooltip helpers", () => {
     withProvider(<ProgressIndicator value={40} max={100} label="Uploading" />);
-    expect(screen.getByRole("progressbar", { name: "Uploading" })).toHaveAttribute(
-      "aria-valuenow",
-      "40",
-    );
+    expect(
+      screen.getByRole("progressbar", { name: "Uploading" }),
+    ).toHaveAttribute("aria-valuenow", "40");
 
     withProvider(
       <Tooltip content="Copy link">

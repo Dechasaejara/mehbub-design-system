@@ -15,14 +15,9 @@ const targets = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (
-      [
-        "node_modules",
-        ".git",
-        ".turbo",
-        "dist",
-        ".next",
-        "coverage",
-      ].includes(entry.name)
+      ["node_modules", ".git", ".turbo", "dist", ".next", "coverage"].includes(
+        entry.name,
+      )
     )
       continue;
     const full = path.join(dir, entry.name);

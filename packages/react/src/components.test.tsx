@@ -71,7 +71,9 @@ describe("Button accessibility and states", () => {
         +
       </Button>,
     );
-    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Add item" }),
+    ).toBeInTheDocument();
   });
 
   it("announces custom loading text to screen readers", () => {
@@ -81,7 +83,9 @@ describe("Button accessibility and states", () => {
       </Button>,
     );
     expect(
-      screen.getByText("Publishing draft", { selector: ".agency-visually-hidden" }),
+      screen.getByText("Publishing draft", {
+        selector: ".agency-visually-hidden",
+      }),
     ).toBeInTheDocument();
   });
 });

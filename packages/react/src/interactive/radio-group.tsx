@@ -66,7 +66,10 @@ export type RadioProps = Omit<
 };
 
 export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
-  function Radio({ value, label, disabled, className, onChange, ...props }, ref) {
+  function Radio(
+    { value, label, disabled, className, onChange, ...props },
+    ref,
+  ) {
     const group = React.useContext(RadioGroupContext);
     if (!group) {
       throw new Error("Radio must be used inside RadioGroup.");

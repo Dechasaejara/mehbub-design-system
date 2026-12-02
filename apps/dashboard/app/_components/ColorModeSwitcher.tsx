@@ -2,11 +2,7 @@
 
 import { useDashboardTheme } from "../../lib/dashboard-theme-context";
 
-export function ColorModeSwitcher({
-  compact = false,
-}: {
-  compact?: boolean;
-}) {
+export function ColorModeSwitcher({ compact = false }: { compact?: boolean }) {
   const { mode, setMode } = useDashboardTheme();
 
   return (
@@ -20,7 +16,8 @@ export function ColorModeSwitcher({
         aria-pressed={mode === "light"}
         onClick={() => setMode("light")}
       >
-        ☀ {!compact ? <span>Light</span> : <span className="sr-only">Light</span>}
+        ☀{" "}
+        {!compact ? <span>Light</span> : <span className="sr-only">Light</span>}
       </button>
       <button
         type="button"

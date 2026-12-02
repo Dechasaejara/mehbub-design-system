@@ -113,8 +113,7 @@
   color: var(--agency-color-on-primary);
   box-shadow: var(
     --agency-button-primary-shadow,
-    0 1px 2px
-      color-mix(in srgb, var(--agency-color-primary) 35%, transparent)
+    0 1px 2px color-mix(in srgb, var(--agency-color-primary) 35%, transparent)
   );
 }
 .agency-button--primary:not(:disabled):hover {
@@ -178,11 +177,7 @@
 .agency-button--secondary[aria-disabled="true"] {
   background: var(--agency-color-background);
   color: var(--agency-color-muted);
-  border-color: color-mix(
-    in srgb,
-    var(--agency-color-border) 55%,
-    transparent
-  );
+  border-color: color-mix(in srgb, var(--agency-color-border) 55%, transparent);
   box-shadow: none;
 }
 .agency-button--tertiary {
@@ -219,18 +214,10 @@
   color: var(--agency-color-primary);
 }
 .agency-button--ghost:not(:disabled):hover {
-  background: color-mix(
-    in srgb,
-    var(--agency-color-primary) 12%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--agency-color-primary) 12%, transparent);
 }
 .agency-button--ghost:not(:disabled):active {
-  background: color-mix(
-    in srgb,
-    var(--agency-color-primary) 18%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--agency-color-primary) 18%, transparent);
   transform: translateY(1px);
 }
 .agency-button--ghost:disabled,
@@ -313,14 +300,16 @@
   -webkit-backdrop-filter: var(--agency-glass-regular-blur);
   border-color: var(--agency-glass-regular-border);
   box-shadow:
-    var(--agency-glass-shadow-rest), var(--agency-glass-specular-top),
+    var(--agency-glass-shadow-rest),
+    var(--agency-glass-specular-top),
     var(--agency-glass-specular-bottom),
     0 0 0 0.5px var(--agency-glass-regular-outer-ring);
 }
 .agency-button--glass:not(:disabled):hover {
   background: var(--agency-glass-regular-bg-hover);
   box-shadow:
-    var(--agency-glass-shadow-hover), var(--agency-glass-specular-top),
+    var(--agency-glass-shadow-hover),
+    var(--agency-glass-specular-top),
     var(--agency-glass-specular-bottom),
     0 0 0 0.5px var(--agency-glass-regular-outer-ring);
 }
@@ -330,7 +319,8 @@
   backdrop-filter: var(--agency-glass-clear-blur);
   -webkit-backdrop-filter: var(--agency-glass-clear-blur);
   border-color: var(--agency-glass-clear-border);
-  box-shadow: var(--agency-glass-specular-top), var(--agency-glass-specular-bottom);
+  box-shadow:
+    var(--agency-glass-specular-top), var(--agency-glass-specular-bottom);
 }
 .agency-button--clear:not(:disabled):hover {
   background: var(--agency-glass-clear-bg-hover);
@@ -354,7 +344,8 @@
   color: #fff;
   border-color: color-mix(in srgb, #fff 22%, var(--agency-glass-destructive));
   box-shadow:
-    0 6px 18px -4px color-mix(in srgb, var(--agency-glass-destructive) 48%, transparent),
+    0 6px 18px -4px
+      color-mix(in srgb, var(--agency-glass-destructive) 48%, transparent),
     inset 0 1px 0.5px rgb(255 255 255 / 40%);
 }
 .agency-button--destructive:not(:disabled):hover {

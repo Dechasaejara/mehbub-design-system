@@ -24,12 +24,12 @@ There is **no separate “chore: release packages” PR** to merge.
 
 Pick one path after your changes are **committed** on `main` (include `.changeset/*.md` when publishing packages).
 
-| Goal | Command |
-|------|---------|
-| **Push only** — let GitHub Actions version + publish (needs Actions secret `NODE_AUTH_TOKEN`) | `pnpm ship` |
-| **Publish from your machine** — version, build, publish, push main + tags (uses `.env` token) | `pnpm publish:packages` |
-| **Dashboard/docs only** — no package bump | `git push origin main` (Deploy sites workflow) |
-| **Check registry** | `pnpm packages:status` |
+| Goal                                                                                          | Command                                        |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **Push only** — let GitHub Actions version + publish (needs Actions secret `NODE_AUTH_TOKEN`) | `pnpm ship`                                    |
+| **Publish from your machine** — version, build, publish, push main + tags (uses `.env` token) | `pnpm publish:packages`                        |
+| **Dashboard/docs only** — no package bump                                                     | `git push origin main` (Deploy sites workflow) |
+| **Check registry**                                                                            | `pnpm packages:status`                         |
 
 Before `pnpm ship` or `pnpm publish:packages`:
 
@@ -51,10 +51,10 @@ Or rely on `publish:packages` alone — it loads `.env` automatically.
 
 ## GitHub setup (required)
 
-| Item | Purpose |
-|------|---------|
+| Item                         | Purpose                                                                                                                                                                                                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Secret `NODE_AUTH_TOKEN`** | Same classic PAT in **GitHub → Settings → Secrets → Actions** and local **`.env`**. Scopes: `read:packages`, `write:packages`, `repo`. Without `read:packages`, `changeset publish` fails with **403 read_package** and new packages (e.g. `brand-egms`) never ship. |
-| **Pages → GitHub Actions** | One-time repo setting so `docs.yml` can deploy the dashboard after each release. |
+| **Pages → GitHub Actions**   | One-time repo setting so `docs.yml` can deploy the dashboard after each release.                                                                                                                                                                                     |
 
 ## Client apps
 

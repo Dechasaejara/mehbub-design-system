@@ -32,9 +32,7 @@ try {
   }
 
   if (!hasPendingChangesets()) {
-    console.error(
-      "No pending Changesets found. Add one with: pnpm changeset",
-    );
+    console.error("No pending Changesets found. Add one with: pnpm changeset");
     process.exit(1);
   }
 

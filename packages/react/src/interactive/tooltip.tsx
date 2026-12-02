@@ -30,7 +30,9 @@ export function Tooltip({
   } satisfies Partial<TooltipChildProps>);
 
   return (
-    <span className={cx("agency-tooltip", `agency-tooltip--${side}`, className)}>
+    <span
+      className={cx("agency-tooltip", `agency-tooltip--${side}`, className)}
+    >
       {child}
       <span id={tipId} role="tooltip" className="agency-tooltip-content">
         {content}

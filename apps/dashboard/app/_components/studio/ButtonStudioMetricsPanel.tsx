@@ -31,7 +31,8 @@ export function ButtonStudioMetricsPanel({
         <div>
           <p className="studio-metrics-kicker">Design tokens</p>
           <p className="studio-metrics-note">
-            Sliders override the live stage. Export tokens when the feel is right.
+            Sliders override the live stage. Export tokens when the feel is
+            right.
           </p>
         </div>
         <button type="button" className="studio-copy-btn" onClick={onReset}>
@@ -40,9 +41,14 @@ export function ButtonStudioMetricsPanel({
       </div>
 
       {GROUPS.map((group) => {
-        const controls = BUTTON_METRIC_CONTROLS.filter((c) => c.group === group.id);
+        const controls = BUTTON_METRIC_CONTROLS.filter(
+          (c) => c.group === group.id,
+        );
         return (
-          <fieldset key={group.id} className="studio-fieldset studio-metrics-group">
+          <fieldset
+            key={group.id}
+            className="studio-fieldset studio-metrics-group"
+          >
             <legend>{group.label}</legend>
             <div className="studio-slider-stack">
               {controls.map((control) => {

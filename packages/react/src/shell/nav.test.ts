@@ -25,9 +25,9 @@ const tree: ShellNavNode[] = [
 
 describe("shell nav helpers", () => {
   it("detects nested active routes", () => {
-    expect(isCurrentNavItem("/components/button", "/components/button", tree)).toBe(
-      true,
-    );
+    expect(
+      isCurrentNavItem("/components/button", "/components/button", tree),
+    ).toBe(true);
     expect(isCurrentNavItem("/components", "/components/button", tree)).toBe(
       false,
     );

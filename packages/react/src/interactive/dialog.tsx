@@ -57,11 +57,12 @@ export const DialogTrigger = React.forwardRef<
   );
 });
 
-export type DialogContentProps = React.DialogHTMLAttributes<HTMLDialogElement> & {
-  title?: string;
-  description?: string;
-  closeLabel?: string;
-};
+export type DialogContentProps =
+  React.DialogHTMLAttributes<HTMLDialogElement> & {
+    title?: string;
+    description?: string;
+    closeLabel?: string;
+  };
 
 export const DialogContent = React.forwardRef<
   HTMLDialogElement,

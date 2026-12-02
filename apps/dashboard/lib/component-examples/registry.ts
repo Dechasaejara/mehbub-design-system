@@ -17,7 +17,10 @@ import { inlineSections } from "./modules/inline";
 
 import type { ComponentExampleSection } from "./types";
 
-export const componentExampleRegistry: Record<string, ComponentExampleSection[]> = {
+export const componentExampleRegistry: Record<
+  string,
+  ComponentExampleSection[]
+> = {
   Button: buttonSections,
   Input: inputSections,
   Checkbox: checkboxSections,

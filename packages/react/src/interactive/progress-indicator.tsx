@@ -48,10 +48,7 @@ export function ProgressIndicator({
       aria-label={label}
     >
       <div className="agency-progress-track">
-        <div
-          className="agency-progress-bar"
-          style={{ width: `${percent}%` }}
-        />
+        <div className="agency-progress-bar" style={{ width: `${percent}%` }} />
       </div>
     </div>
   );

@@ -55,7 +55,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             {...props}
           />
           <span className="agency-checkbox-indicator" aria-hidden="true" />
-          {label ? <span className="agency-checkbox-label">{label}</span> : null}
+          {label ? (
+            <span className="agency-checkbox-label">{label}</span>
+          ) : null}
         </label>
         {error ? (
           <span id={errorId} role="alert" className="agency-field-error">

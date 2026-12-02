@@ -10,13 +10,7 @@ const hadTokenInShell = Boolean(process.env.NODE_AUTH_TOKEN);
 const envFromFile = loadEnvFile(root);
 
 function registryVersion(name) {
-  const result = spawnPnpm([
-    "view",
-    name,
-    "version",
-    "--registry",
-    registry,
-  ]);
+  const result = spawnPnpm(["view", name, "version", "--registry", registry]);
   const text = (result.stdout || result.stderr || "").trim();
   if (result.status !== 0) {
     if (/E404|404 Not Found|not found/i.test(text)) return null;
@@ -87,9 +81,7 @@ for (const row of rows) {
 
 const pendingPublish = rows.filter((r) => r.status === "not on registry");
 const problems = rows.filter(
-  (r) =>
-    r.status !== "in sync" &&
-    r.status !== "not on registry",
+  (r) => r.status !== "in sync" && r.status !== "not on registry",
 );
 const versionDrift = rows.filter((r) => r.status.startsWith("local "));
 
@@ -103,7 +95,9 @@ if (pendingPublish.length) {
 }
 
 if (versionDrift.length) {
-  console.log(`\n${versionDrift.length} package(s) differ from registry — publish or align versions.`);
+  console.log(
+    `\n${versionDrift.length} package(s) differ from registry — publish or align versions.`,
+  );
 }
 
 if (problems.length) {

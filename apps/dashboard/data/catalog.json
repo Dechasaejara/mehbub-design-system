@@ -9,10 +9,7 @@
       "name": "Button",
       "category": "actions",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Primary, secondary, and tertiary action control",
       "slug": "button",
@@ -25,10 +22,7 @@
       "name": "Card",
       "category": "containers",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Scannable container for related content and actions",
       "slug": "card",
@@ -41,10 +35,7 @@
       "name": "Input",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
@@ -57,9 +48,7 @@
       "name": "Checkbox",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Multiple independent options",
       "slug": "checkbox",
@@ -72,9 +61,7 @@
       "name": "RadioGroup",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Single choice from mutually exclusive options",
       "slug": "radio-group",
@@ -87,9 +74,7 @@
       "name": "Switch",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Immediate on/off toggle",
       "slug": "switch",
@@ -102,9 +87,7 @@
       "name": "DropdownMenu",
       "category": "actions",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Choice or action list on click",
       "slug": "dropdown-menu",
@@ -117,9 +100,7 @@
       "name": "Dialog",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Modal focus for confirmation or critical tasks",
       "slug": "dialog",
@@ -132,9 +113,7 @@
       "name": "ProgressIndicator",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Task completion or loading status",
       "slug": "progress-indicator",
@@ -147,9 +126,7 @@
       "name": "Tooltip",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Brief helper text on hover or focus",
       "slug": "tooltip",
@@ -162,9 +139,7 @@
       "name": "Avatar",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "avatar",
       "package": "@dechasaejara/react",
@@ -176,9 +151,7 @@
       "name": "Badge",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "badge",
       "package": "@dechasaejara/react",
@@ -190,9 +163,7 @@
       "name": "Tag",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "tag",
       "package": "@dechasaejara/react",
@@ -204,9 +175,7 @@
       "name": "InlineMessage",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "inline-message",
       "package": "@dechasaejara/react",
@@ -218,9 +187,7 @@
       "name": "Stack",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "stack",
       "package": "@dechasaejara/react",
@@ -232,9 +199,7 @@
       "name": "Inline",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "inline",
       "package": "@dechasaejara/react",
@@ -255,10 +220,7 @@
           "name": "Button",
           "category": "actions",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Primary, secondary, and tertiary action control",
           "slug": "button",
@@ -271,9 +233,7 @@
           "name": "DropdownMenu",
           "category": "actions",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Choice or action list on click",
           "slug": "dropdown-menu",
@@ -295,10 +255,7 @@
           "name": "Input",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Captures text, numbers, passwords, search queries, or dates",
           "slug": "input",
@@ -311,9 +268,7 @@
           "name": "Checkbox",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Multiple independent options",
           "slug": "checkbox",
@@ -326,9 +281,7 @@
           "name": "RadioGroup",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Single choice from mutually exclusive options",
           "slug": "radio-group",
@@ -341,9 +294,7 @@
           "name": "Switch",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Immediate on/off toggle",
           "slug": "switch",
@@ -365,9 +316,7 @@
           "name": "Dialog",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Modal focus for confirmation or critical tasks",
           "slug": "dialog",
@@ -380,9 +329,7 @@
           "name": "Tooltip",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Brief helper text on hover or focus",
           "slug": "tooltip",
@@ -404,10 +351,7 @@
           "name": "Card",
           "category": "containers",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Scannable container for related content and actions",
           "slug": "card",
@@ -429,9 +373,7 @@
           "name": "ProgressIndicator",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Task completion or loading status",
           "slug": "progress-indicator",
@@ -444,9 +386,7 @@
           "name": "InlineMessage",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "inline-message",
           "package": "@dechasaejara/react",
@@ -467,9 +407,7 @@
           "name": "Avatar",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "avatar",
           "package": "@dechasaejara/react",
@@ -481,9 +419,7 @@
           "name": "Badge",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "badge",
           "package": "@dechasaejara/react",
@@ -495,9 +431,7 @@
           "name": "Tag",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "tag",
           "package": "@dechasaejara/react",
@@ -518,9 +452,7 @@
           "name": "Stack",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "stack",
           "package": "@dechasaejara/react",
@@ -532,9 +464,7 @@
           "name": "Inline",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "inline",
           "package": "@dechasaejara/react",

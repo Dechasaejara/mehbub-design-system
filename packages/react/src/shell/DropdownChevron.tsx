@@ -10,11 +10,7 @@ export function DropdownChevron({
   return (
     <NavIcon
       name="chevron"
-      className={[
-        "agency-nav-item-chevron",
-        open ? "is-open" : "",
-        className,
-      ]
+      className={["agency-nav-item-chevron", open ? "is-open" : "", className]
         .filter(Boolean)
         .join(" ")}
     />

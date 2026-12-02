@@ -43,9 +43,7 @@ export function ComponentPreview({ name }: { name: string }) {
         />
       );
     case "Checkbox":
-      return (
-        <Checkbox label="Send me product updates" defaultChecked />
-      );
+      return <Checkbox label="Send me product updates" defaultChecked />;
     case "RadioGroup":
       return (
         <RadioGroup name="preview-plan" defaultValue="pro" label="Plan">

@@ -71,8 +71,11 @@ export function ButtonStudio() {
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>("design");
   const [copied, setCopied] = useState<"jsx" | "tokens" | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
-  const [metrics, setMetrics] = useState<ButtonStudioMetrics>(BUTTON_METRICS_DEFAULTS);
-  const { customCss, setCustomCss, scopedCss, resetCss } = useButtonStudioStyleCss();
+  const [metrics, setMetrics] = useState<ButtonStudioMetrics>(
+    BUTTON_METRICS_DEFAULTS,
+  );
+  const { customCss, setCustomCss, scopedCss, resetCss } =
+    useButtonStudioStyleCss();
 
   const metricsCss = useMemo(() => metricsToCss(metrics), [metrics]);
   const tokenSnippet = useMemo(() => metricsToTokenSnippet(metrics), [metrics]);
@@ -99,11 +102,7 @@ export function ButtonStudio() {
   );
 
   const generatedCode = useMemo(() => {
-    const lines = [
-      `<Button`,
-      `  variant="${variant}"`,
-      `  size="${size}"`,
-    ];
+    const lines = [`<Button`, `  variant="${variant}"`, `  size="${size}"`];
     if (leadingIcon) lines.push("  leadingIcon={<IconSparkles />}");
     if (trailingIcon) lines.push("  trailingIcon={<IconChevron />}");
     if (fullWidth) lines.push("  fullWidth");
@@ -114,7 +113,10 @@ export function ButtonStudio() {
   }, [variant, size, leadingIcon, trailingIcon, fullWidth, loading, disabled]);
 
   const updateMetric = useCallback(
-    <K extends keyof ButtonStudioMetrics>(key: K, value: ButtonStudioMetrics[K]) => {
+    <K extends keyof ButtonStudioMetrics>(
+      key: K,
+      value: ButtonStudioMetrics[K],
+    ) => {
       setMetrics((prev) => ({ ...prev, [key]: value }));
     },
     [],
@@ -149,7 +151,11 @@ export function ButtonStudio() {
         />
       ) : null}
 
-      <section id="button-studio" className="studio-playground" aria-label="Button playground">
+      <section
+        id="button-studio"
+        className="studio-playground"
+        aria-label="Button playground"
+      >
         <div className="studio-canvas">
           <header className="studio-canvas-bar">
             <div className="studio-canvas-identity">
@@ -164,7 +170,11 @@ export function ButtonStudio() {
               </div>
             </div>
 
-            <div className="studio-backdrop-switch" role="group" aria-label="Stage backdrop">
+            <div
+              className="studio-backdrop-switch"
+              role="group"
+              aria-label="Stage backdrop"
+            >
               {BACKDROPS.map(({ id, label, hint }) => (
                 <button
                   key={id}
@@ -178,7 +188,9 @@ export function ButtonStudio() {
                   aria-pressed={backdrop === id}
                   onClick={() => setBackdrop(id)}
                 >
-                  <span className={`studio-backdrop-swatch studio-backdrop-swatch--${id}`} />
+                  <span
+                    className={`studio-backdrop-swatch studio-backdrop-swatch--${id}`}
+                  />
                   {label}
                 </button>
               ))}
@@ -208,7 +220,9 @@ export function ButtonStudio() {
                     {feedback}
                   </span>
                 ) : (
-                  <span className="studio-stage-meta">{VARIANT_HINTS[variant]}</span>
+                  <span className="studio-stage-meta">
+                    {VARIANT_HINTS[variant]}
+                  </span>
                 )}
               </div>
 
@@ -226,7 +240,10 @@ export function ButtonStudio() {
                 >
                   Continue
                 </Button>
-                <div className="studio-metric-chips" aria-label="Active metrics">
+                <div
+                  className="studio-metric-chips"
+                  aria-label="Active metrics"
+                >
                   <span>{metrics.radius}px radius</span>
                   <span>
                     {metrics.paddingY}/{metrics.paddingX} pad
@@ -239,13 +256,25 @@ export function ButtonStudio() {
               <div className="studio-stage-footer studio-stage-footer--context">
                 <div className="studio-context-cluster">
                   <span className="studio-context-label">In context</span>
-                  <Button variant="ghost" size="sm" onClick={() => pulse("Cancel")}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => pulse("Cancel")}
+                  >
                     Cancel
                   </Button>
-                  <Button variant="secondary" size="sm" onClick={() => pulse("Preview")}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => pulse("Preview")}
+                  >
                     Preview
                   </Button>
-                  <Button variant="primary" size="sm" onClick={() => pulse("Save")}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => pulse("Save")}
+                  >
                     Save
                   </Button>
                 </div>
@@ -458,7 +487,9 @@ function VariantPicker({
             type="button"
             title={VARIANT_HINTS[v]}
             className={
-              selected === v ? "studio-variant-btn is-active" : "studio-variant-btn"
+              selected === v
+                ? "studio-variant-btn is-active"
+                : "studio-variant-btn"
             }
             aria-pressed={selected === v}
             onClick={() => onSelect(v)}

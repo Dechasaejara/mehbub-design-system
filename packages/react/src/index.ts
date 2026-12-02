@@ -84,7 +84,10 @@ export {
   type ShellLinkComponent,
   type ShellLinkProps,
 } from "./shell/Sidebar.js";
-export { SidebarNavMenu, SidebarNavMenu as StudioNavMenu } from "./shell/SidebarNavMenu.js";
+export {
+  SidebarNavMenu,
+  SidebarNavMenu as StudioNavMenu,
+} from "./shell/SidebarNavMenu.js";
 export { ShellToggleButton } from "./shell/ShellToggleButton.js";
 export { NavIcon } from "./shell/NavIcon.js";
 export type { ShellNavNode } from "./shell/nav.js";

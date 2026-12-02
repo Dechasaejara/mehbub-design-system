@@ -51,7 +51,9 @@ try {
 
   const branch = git("branch --show-current");
   if (branch !== "main") {
-    console.error(`On branch "${branch}". Checkout main or merge before publish.`);
+    console.error(
+      `On branch "${branch}". Checkout main or merge before publish.`,
+    );
     process.exit(1);
   }
 
@@ -59,20 +61,22 @@ try {
     console.log("Applying Changesets (version bump)...");
     run("pnpm version-packages");
   } else {
-    console.log("No pending Changesets — publishing current package versions only.");
+    console.log(
+      "No pending Changesets — publishing current package versions only.",
+    );
   }
 
   run("pnpm build");
   run("pnpm test");
   run("pnpm typecheck");
-  run("pnpm release", { env: { NODE_AUTH_TOKEN: process.env.NODE_AUTH_TOKEN } });
+  run("pnpm release", {
+    env: { NODE_AUTH_TOKEN: process.env.NODE_AUTH_TOKEN },
+  });
 
   const after = git("status --porcelain");
   if (after) {
-    run('git add -A');
-    run(
-      'git commit -m "chore: release packages"',
-    );
+    run("git add -A");
+    run('git commit -m "chore: release packages"');
   }
 
   console.log("Pushing main and tags...");

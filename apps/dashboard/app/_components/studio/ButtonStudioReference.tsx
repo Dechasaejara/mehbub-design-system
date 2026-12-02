@@ -25,7 +25,8 @@ const API_ROWS = [
     prop: "variant",
     type: '"primary" | "secondary" | "tertiary" | "ghost" | "glass" | "clear" | "tinted" | "destructive"',
     defaultValue: '"primary"',
-    notes: "Visual treatment. Material set (glass/clear/tinted/destructive) needs a rich backdrop.",
+    notes:
+      "Visual treatment. Material set (glass/clear/tinted/destructive) needs a rich backdrop.",
   },
   {
     prop: "size",
@@ -37,13 +38,15 @@ const API_ROWS = [
     prop: "loading",
     type: "boolean",
     defaultValue: "false",
-    notes: "Disables activation, sets aria-busy, keeps label, shows spinner + loadingText.",
+    notes:
+      "Disables activation, sets aria-busy, keeps label, shows spinner + loadingText.",
   },
   {
     prop: "loadingText",
     type: "string",
     defaultValue: '"Loading"',
-    notes: "Visually hidden status appended while loading for a stable accessible name.",
+    notes:
+      "Visually hidden status appended while loading for a stable accessible name.",
   },
   {
     prop: "leadingIcon / trailingIcon",
@@ -94,7 +97,11 @@ export function ButtonVariantMatrix({
       <div
         className={`studio-stage studio-style-preview studio-backdrop--${backdrop} studio-matrix-stage`}
       >
-        <div className="studio-matrix-table" role="table" aria-label="Button variants by size">
+        <div
+          className="studio-matrix-table"
+          role="table"
+          aria-label="Button variants by size"
+        >
           <div className="studio-matrix-row studio-matrix-head" role="row">
             <span role="columnheader">Variant</span>
             {SIZES.map((size) => (
@@ -109,7 +116,11 @@ export function ButtonVariantMatrix({
                 {variant}
               </span>
               {SIZES.map((size) => (
-                <div key={`${variant}-${size}`} role="cell" className="studio-matrix-cell">
+                <div
+                  key={`${variant}-${size}`}
+                  role="cell"
+                  className="studio-matrix-cell"
+                >
                   <Button variant={variant} size={size}>
                     {size === "sm" ? "Go" : "Continue"}
                   </Button>
@@ -140,8 +151,8 @@ export function ButtonStatesGallery({
         <p className="studio-section-kicker">Interaction</p>
         <h2 id="button-states-heading">States</h2>
         <p className="studio-section-lead">
-          Default, loading, disabled, and icon-only. Focus rings are keyboard-only
-          via <code>:focus-visible</code>.
+          Default, loading, disabled, and icon-only. Focus rings are
+          keyboard-only via <code>:focus-visible</code>.
         </p>
       </header>
 
@@ -189,7 +200,12 @@ export function ButtonStatesGallery({
               title: "Icon only",
               body: "Square target — always provide aria-label.",
               render: (
-                <Button variant="glass" size="md" iconOnly aria-label="Add item">
+                <Button
+                  variant="glass"
+                  size="md"
+                  iconOnly
+                  aria-label="Add item"
+                >
                   {sparkles}
                 </Button>
               ),
@@ -244,24 +260,34 @@ export function ButtonAnatomySection() {
       <div className="studio-anatomy">
         <div className="studio-anatomy-stage" aria-hidden>
           <div className="studio-anatomy-button">
-            <span className="studio-anatomy-chip studio-anatomy-chip--lead">Leading icon</span>
+            <span className="studio-anatomy-chip studio-anatomy-chip--lead">
+              Leading icon
+            </span>
             <span className="studio-anatomy-label">Label</span>
-            <span className="studio-anatomy-chip studio-anatomy-chip--trail">Trailing icon</span>
-            <span className="studio-anatomy-chip studio-anatomy-chip--spin">Spinner</span>
+            <span className="studio-anatomy-chip studio-anatomy-chip--trail">
+              Trailing icon
+            </span>
+            <span className="studio-anatomy-chip studio-anatomy-chip--spin">
+              Spinner
+            </span>
           </div>
         </div>
         <ol className="studio-anatomy-list">
           <li>
-            <strong>Container</strong> — hit target, focus ring, radius, padding tokens.
+            <strong>Container</strong> — hit target, focus ring, radius, padding
+            tokens.
           </li>
           <li>
-            <strong>Content row</strong> — label + optional leading/trailing icons.
+            <strong>Content row</strong> — label + optional leading/trailing
+            icons.
           </li>
           <li>
-            <strong>Loading layer</strong> — spinner + visually hidden status text.
+            <strong>Loading layer</strong> — spinner + visually hidden status
+            text.
           </li>
           <li>
-            <strong>Material shell</strong> — glass/clear/tinted/destructive surfaces.
+            <strong>Material shell</strong> — glass/clear/tinted/destructive
+            surfaces.
           </li>
         </ol>
       </div>
@@ -327,23 +353,26 @@ export function ButtonAccessibilitySection() {
 
       <ul className="studio-a11y-list">
         <li>
-          <strong>Keyboard</strong> — Enter/Space activate; focus-visible ring uses
-          primary-tinted outline tokens.
+          <strong>Keyboard</strong> — Enter/Space activate; focus-visible ring
+          uses primary-tinted outline tokens.
         </li>
         <li>
-          <strong>Loading</strong> — <code>aria-busy</code>, disabled activation,
-          stable visible label + visually hidden <code>loadingText</code>.
+          <strong>Loading</strong> — <code>aria-busy</code>, disabled
+          activation, stable visible label + visually hidden{" "}
+          <code>loadingText</code>.
         </li>
         <li>
-          <strong>Disabled</strong> — <code>disabled</code> / <code>aria-disabled</code>;
-          pointer-events none; muted contrast still readable.
+          <strong>Disabled</strong> — <code>disabled</code> /{" "}
+          <code>aria-disabled</code>; pointer-events none; muted contrast still
+          readable.
         </li>
         <li>
-          <strong>Icons</strong> — decorative icons are <code>aria-hidden</code>;
-          icon-only requires <code>aria-label</code>.
+          <strong>Icons</strong> — decorative icons are <code>aria-hidden</code>
+          ; icon-only requires <code>aria-label</code>.
         </li>
         <li>
-          <strong>Motion</strong> — glass tap/scale respects reduced motion via package CSS.
+          <strong>Motion</strong> — glass tap/scale respects reduced motion via
+          package CSS.
         </li>
       </ul>
     </section>

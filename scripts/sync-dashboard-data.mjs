@@ -70,7 +70,9 @@ const components = (registry.components ?? [])
 const designElementCategories = (categoryRegistry.categories ?? [])
   .map((entry) => ({
     ...entry,
-    components: components.filter((component) => component.category === entry.id),
+    components: components.filter(
+      (component) => component.category === entry.id,
+    ),
   }))
   .filter((entry) => entry.components.length > 0);
 
@@ -97,7 +99,5 @@ const tokensSource = path.join(root, "packages/tokens/generated/tokens.json");
 const tokensOut = path.join(outDir, "design-tokens.json");
 if (fs.existsSync(tokensSource)) {
   fs.copyFileSync(tokensSource, tokensOut);
-  console.log(
-    `Copied design tokens → ${path.relative(root, tokensOut)}`,
-  );
+  console.log(`Copied design tokens → ${path.relative(root, tokensOut)}`);
 }

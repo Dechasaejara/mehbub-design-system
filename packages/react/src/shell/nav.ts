@@ -34,9 +34,14 @@ export function isCurrentNavItem(
   return Boolean(href && currentNavHref(pathname, nodes) === href);
 }
 
-export function nodeContainsPath(node: ShellNavNode, pathname: string): boolean {
+export function nodeContainsPath(
+  node: ShellNavNode,
+  pathname: string,
+): boolean {
   if (isNavActive(node.href, pathname)) return true;
-  return Boolean(node.children?.some((child) => nodeContainsPath(child, pathname)));
+  return Boolean(
+    node.children?.some((child) => nodeContainsPath(child, pathname)),
+  );
 }
 
 export function flattenNav(nodes: ShellNavNode[]): ShellNavNode[] {

@@ -68,9 +68,9 @@ export function ButtonStudioStyleSection({
         <p className="studio-section-kicker">Tokens</p>
         <h2 id="button-styles-heading">Custom styles</h2>
         <p className="studio-styles-lead">
-          Prototype token overrides against the live stage and matrices. Selectors
-          like <code>.agency-button</code> are scoped automatically — promote
-          keepers into <code>packages/react/styles.css</code>.
+          Prototype token overrides against the live stage and matrices.
+          Selectors like <code>.agency-button</code> are scoped automatically —
+          promote keepers into <code>packages/react/styles.css</code>.
         </p>
       </header>
 

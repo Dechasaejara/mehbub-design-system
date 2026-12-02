@@ -29,7 +29,9 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
   ) {
     const generatedId = React.useId();
     const switchId = id ?? generatedId;
-    const [uncontrolled, setUncontrolled] = React.useState(defaultChecked ?? false);
+    const [uncontrolled, setUncontrolled] = React.useState(
+      defaultChecked ?? false,
+    );
     const isOn = checked ?? uncontrolled;
     const toggle = () => {
       if (disabled) return;

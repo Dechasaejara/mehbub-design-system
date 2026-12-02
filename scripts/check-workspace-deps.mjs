@@ -58,10 +58,7 @@ for (const { dir, pkg } of packages) {
     !pkg.name.startsWith(`${scope}/`) &&
     pkg.name !== "agency-design-platform"
   ) {
-    if (
-      pkg.private &&
-      dir.startsWith("apps/")
-    ) {
+    if (pkg.private && dir.startsWith("apps/")) {
       // private apps should still use scoped names in this monorepo
       if (!pkg.name.startsWith(`${scope}/`))
         failures.push(`${dir}: expected scoped private package name`);

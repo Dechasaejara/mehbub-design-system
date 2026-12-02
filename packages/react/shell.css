@@ -4,7 +4,11 @@
     var(--agency-color-primary) 72%,
     #0c0d10
   );
-  --agency-sidebar-fg: color-mix(in srgb, white 94%, var(--agency-color-surface));
+  --agency-sidebar-fg: color-mix(
+    in srgb,
+    white 94%,
+    var(--agency-color-surface)
+  );
   --agency-sidebar-fg-muted: color-mix(
     in srgb,
     white 72%,
@@ -46,14 +50,15 @@
       color-mix(in srgb, var(--agency-color-surface) 22%, transparent),
       transparent 58%
     ),
-  linear-gradient(
+    linear-gradient(
       180deg,
       color-mix(in srgb, black 18%, transparent),
       transparent 7.5rem
     ),
     var(--agency-sidebar-bg);
   box-shadow:
-    inset -1px 0 0 color-mix(in srgb, var(--agency-color-surface) 18%, transparent),
+    inset -1px 0 0
+      color-mix(in srgb, var(--agency-color-surface) 18%, transparent),
     8px 0 28px -24px rgb(0 0 0 / 0.55);
   transition: width 220ms ease;
 }
@@ -290,7 +295,11 @@
 
 .agency-nav-item-current-sub {
   background: var(--agency-sidebar-hover);
-  border-color: color-mix(in srgb, var(--agency-sidebar-accent) 28%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--agency-sidebar-accent) 28%,
+    transparent
+  );
   color: var(--agency-sidebar-fg);
   font-weight: 650;
   box-shadow: inset 3px 0 0 var(--agency-sidebar-accent);

@@ -1128,13 +1128,12 @@ td {
   padding: 14px;
   border: 1px solid var(--agency-color-border);
   border-radius: 24px;
-  background:
-    linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--agency-color-surface) 88%, #dbeafe) 0%,
-      var(--agency-color-background) 48%,
-      color-mix(in srgb, var(--agency-color-surface) 92%, #fce7f3) 100%
-    );
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--agency-color-surface) 88%, #dbeafe) 0%,
+    var(--agency-color-background) 48%,
+    color-mix(in srgb, var(--agency-color-surface) 92%, #fce7f3) 100%
+  );
   box-shadow: 0 18px 50px rgb(15 23 42 / 6%);
 }
 .studio-canvas-bar {
@@ -1240,7 +1239,9 @@ td {
   padding: 22px;
   border: 1px solid var(--agency-color-border);
   border-radius: 20px;
-  transition: background 0.45s ease, color 0.3s ease;
+  transition:
+    background 0.45s ease,
+    color 0.3s ease;
 }
 .studio-stage--hero {
   min-height: 520px;
@@ -1270,8 +1271,16 @@ td {
 }
 .studio-backdrop--midnight {
   background:
-    radial-gradient(circle at 20% 20%, rgb(14 165 233 / 28%) 0%, transparent 45%),
-    radial-gradient(circle at 80% 75%, rgb(99 102 241 / 28%) 0%, transparent 50%),
+    radial-gradient(
+      circle at 20% 20%,
+      rgb(14 165 233 / 28%) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgb(99 102 241 / 28%) 0%,
+      transparent 50%
+    ),
     #090d16;
   color: #f8fafc;
 }
@@ -1443,7 +1452,11 @@ td {
   gap: 4px;
   padding: 10px;
   border-bottom: 1px solid var(--agency-color-border);
-  background: color-mix(in srgb, var(--agency-color-background) 70%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--agency-color-background) 70%,
+    transparent
+  );
 }
 .studio-inspector-tab {
   border: 0;
@@ -1533,7 +1546,11 @@ td {
   height: 4px;
   appearance: none;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--agency-color-primary) 18%, var(--agency-color-border));
+  background: color-mix(
+    in srgb,
+    var(--agency-color-primary) 18%,
+    var(--agency-color-border)
+  );
   outline: none;
   cursor: pointer;
 }
@@ -1544,7 +1561,8 @@ td {
   border: 2px solid #fff;
   border-radius: 999px;
   background: var(--agency-color-primary);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--agency-color-primary) 45%, transparent);
+  box-shadow: 0 2px 8px
+    color-mix(in srgb, var(--agency-color-primary) 45%, transparent);
   cursor: pointer;
 }
 .studio-slider input[type="range"]::-moz-range-thumb {
@@ -1553,7 +1571,8 @@ td {
   border: 2px solid #fff;
   border-radius: 999px;
   background: var(--agency-color-primary);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--agency-color-primary) 45%, transparent);
+  box-shadow: 0 2px 8px
+    color-mix(in srgb, var(--agency-color-primary) 45%, transparent);
   cursor: pointer;
 }
 .studio-slider input[type="range"]:focus-visible {
@@ -1616,7 +1635,11 @@ td {
 }
 .studio-variant-btn:hover,
 .studio-segmented button:hover {
-  border-color: color-mix(in srgb, var(--agency-color-primary) 35%, var(--agency-color-border));
+  border-color: color-mix(
+    in srgb,
+    var(--agency-color-primary) 35%,
+    var(--agency-color-border)
+  );
 }
 .studio-variant-btn.is-active,
 .studio-segmented button.is-active {
@@ -1642,7 +1665,9 @@ td {
   border-radius: 10px;
   font-size: 11px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .studio-toggles label:hover {
   background: var(--agency-color-background);
@@ -1801,9 +1826,18 @@ td {
   gap: 10px;
   min-height: 48px;
   padding: 0 18px;
-  border: 1px dashed color-mix(in srgb, var(--agency-color-primary) 40%, var(--agency-color-border));
+  border: 1px dashed
+    color-mix(
+      in srgb,
+      var(--agency-color-primary) 40%,
+      var(--agency-color-border)
+    );
   border-radius: 999px;
-  background: color-mix(in srgb, var(--agency-color-primary) 8%, var(--agency-color-background));
+  background: color-mix(
+    in srgb,
+    var(--agency-color-primary) 8%,
+    var(--agency-color-background)
+  );
 }
 .studio-anatomy-label {
   font-size: 14px;
@@ -1928,7 +1962,11 @@ td {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: color-mix(in srgb, var(--agency-color-background) 70%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--agency-color-background) 70%,
+    transparent
+  );
 }
 .studio-api-table tbody tr:last-child th,
 .studio-api-table tbody tr:last-child td {

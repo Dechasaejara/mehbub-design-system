@@ -21,9 +21,9 @@ Requires the `NODE_AUTH_TOKEN` repository secret with `write:packages` (and `rea
 
 Builds the dashboard studio and deploys it to **GitHub Pages** on every relevant `main` push (no repo variables or extra environments).
 
-| Path | Content |
-| --- | --- |
-| `/` | Dashboard studio (`apps/dashboard` export) — component docs and brands |
+| Path | Content                                                                |
+| ---- | ---------------------------------------------------------------------- |
+| `/`  | Dashboard studio (`apps/dashboard` export) — component docs and brands |
 
 Also runs after a successful **Release packages** workflow so package bumps redeploy the studio with updated catalog versions.
 

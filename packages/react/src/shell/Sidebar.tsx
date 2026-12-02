@@ -47,16 +47,15 @@ export function Sidebar({
     ? (expandLabel ?? "Expand sidebar")
     : (collapseLabel ?? "Collapse sidebar");
   const homeHref = brand.href ?? "/";
-  const brandMark =
-    brand.mark ?? (
-      <span className="agency-sidebar-mark-fallback" aria-hidden>
-        {brand.title.slice(0, 1)}
-      </span>
-    );
+  const brandMark = brand.mark ?? (
+    <span className="agency-sidebar-mark-fallback" aria-hidden>
+      {brand.title.slice(0, 1)}
+    </span>
+  );
 
   const brandLinkClass = "agency-sidebar-brand-home";
   const brandContent = (
-  <>
+    <>
       <span className="agency-sidebar-brand-mark">{brandMark}</span>
       <div className="agency-sidebar-brand-copy">
         {brand.product ? (
@@ -77,7 +76,9 @@ export function Sidebar({
             href={homeHref}
             className={brandLinkClass}
             aria-current={undefined}
-            title={collapsed ? `${brand.product ?? ""} · ${brand.title}` : undefined}
+            title={
+              collapsed ? `${brand.product ?? ""} · ${brand.title}` : undefined
+            }
           >
             {brandContent}
           </LinkComponent>
@@ -86,7 +87,9 @@ export function Sidebar({
             href={homeHref}
             className={brandLinkClass}
             aria-label={brand.title}
-            title={collapsed ? `${brand.product ?? ""} · ${brand.title}` : undefined}
+            title={
+              collapsed ? `${brand.product ?? ""} · ${brand.title}` : undefined
+            }
           >
             {brandContent}
           </a>
@@ -111,9 +114,7 @@ export function Sidebar({
       </div>
       {footerMotto || footer ? (
         <div className="agency-sidebar-foot">
-          {footer ?? (
-            <p className="agency-sidebar-foot-motto">{footerMotto}</p>
-          )}
+          {footer ?? <p className="agency-sidebar-foot-motto">{footerMotto}</p>}
         </div>
       ) : null}
     </aside>
