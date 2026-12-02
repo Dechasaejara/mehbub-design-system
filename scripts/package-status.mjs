@@ -87,10 +87,37 @@ for (const row of rows) {
   );
 }
 
-const unsynced = rows.filter((r) => r.status !== "in sync");
-if (unsynced.length) {
-  console.log(`\n${unsynced.length} package(s) need attention.`);
+const pendingPublish = rows.filter((r) => r.status === "not on registry");
+const problems = rows.filter(
+  (r) =>
+    r.status !== "in sync" &&
+    r.status !== "not on registry",
+);
+const versionDrift = rows.filter((r) => r.status.startsWith("local "));
+
+if (pendingPublish.length) {
+  console.log(
+    `\n${pendingPublish.length} package(s) not on registry yet (add a Changeset, commit, then pnpm ship):`,
+  );
+  for (const row of pendingPublish) {
+    console.log(`  - ${row.name}@${row.local}`);
+  }
+}
+
+if (versionDrift.length) {
+  console.log(`\n${versionDrift.length} package(s) differ from registry — publish or align versions.`);
+}
+
+if (problems.length) {
+  console.log(`\n${problems.length} package(s) have registry errors.`);
+  for (const row of problems) {
+    console.log(`  - ${row.name}: ${row.status}`);
+  }
   process.exitCode = 1;
+} else if (pendingPublish.length || versionDrift.length) {
+  console.log(
+    "\nRegistry check OK for published packages; unpublish or drift rows above are informational.",
+  );
 } else {
   console.log(`\nAll ${rows.length} publishable packages match the registry.`);
 }
