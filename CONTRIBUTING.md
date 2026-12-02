@@ -13,7 +13,7 @@ Use `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests fo
 - Keyboard/focus behavior on web.
 - Native behavior implemented using React Native primitives.
 - Tests for meaningful behavior.
-- Storybook story for web components.
+- Dashboard example entry in `apps/dashboard/lib/component-examples.tsx` for web components.
 - Changeset for publishable package changes.
 
 ## Changesets

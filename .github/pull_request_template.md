@@ -11,5 +11,5 @@
 - [ ] Tests added/updated
 - [ ] No client brand values hardcoded in core
 - [ ] Accessibility considered
-- [ ] Storybook updated
+- [ ] Dashboard component examples updated (`component-examples.tsx`)
 - [ ] Changeset added when a publishable package changes

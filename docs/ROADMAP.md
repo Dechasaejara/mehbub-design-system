@@ -7,8 +7,7 @@
 - [x] Initial web Button, Card, Input
 - [x] Initial native Button, Card, Input
 - [x] Two sample client brand packages
-- [x] Storybook starter
-- [x] Dashboard UI shell
+- [x] Dashboard studio (component docs + playground)
 - [x] CLI client folder generator
 - [x] CI and Changesets release workflow
 
@@ -19,7 +18,7 @@
 - [x] Validate brand token JSON and generate CSS, TypeScript, and React Native token outputs
 - [ ] Adopt Style Dictionary for token transformations once its dependency and frozen lockfile can be updated together
 - [ ] Add component coverage, keyboard tests, accessibility checks
-- [ ] Add native Expo example and React Native Storybook
+- [ ] Add native Expo example with component gallery
 - [ ] Add dashboard authentication, RBAC, persistence, audit log
 - [ ] Add asset upload/approval pipeline
 - [ ] Add client package access policies and private publishing test

@@ -29,7 +29,7 @@ try {
 
   # Stage only existing project source, release notes, and docs. Secrets, generated
   # artifacts, local build output, and unrelated files such as prompt.md are excluded.
-  $stagePaths = @(".changeset", "packages", "apps/dashboard/app", "apps/docs/app", "docs", "README.md", "package.json", "scripts") |
+  $stagePaths = @(".changeset", "packages", "apps/dashboard/app", "docs", "README.md", "package.json", "scripts") |
     Where-Object { Test-Path -LiteralPath $_ }
   if ($stagePaths.Count -eq 0) { throw "No recognized project paths were found to stage." }
   Invoke-Git (@("add", "-A", "--") + $stagePaths)

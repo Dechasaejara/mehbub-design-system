@@ -41,7 +41,7 @@ Use `Card` to group related content. Supply a heading in the content and label t
 
 ## State review
 
-Storybook documents each component's primary, secondary, ghost, disabled, loading, hint, and invalid states. Before adding a component, cover its keyboard and screen-reader behavior, focus appearance, error/disabled/loading states, and any platform-specific interaction in tests and stories.
+The dashboard studio documents each component's primary, secondary, ghost, disabled, loading, hint, and invalid states under `/components/[slug]`. Before adding a component, cover its keyboard and screen-reader behavior, focus appearance, error/disabled/loading states, and any platform-specific interaction in tests and in `apps/dashboard/lib/component-examples.tsx`.
 
 ## Avatar, Badge, and Tag
 
@@ -74,4 +74,4 @@ Use `InlineMessage` for feedback next to the content it describes. Info, success
 | beta / stable | `@dechasaejara/react`              | SemVer-covered                             |
 | deprecated    | main entry with `@deprecated`      | kept for ≥1 minor, then removed in a major |
 
-Track maturity in `registry/components.json`. Storybook stories show a maturity badge from that registry.
+Track maturity in `registry/components.json`. Dashboard component pages show a maturity badge from that registry.

@@ -9,7 +9,6 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "@dechasaejara/dashboard",
-    "@dechasaejara/docs",
     "@dechasaejara/example-next-app"
   ]
 }

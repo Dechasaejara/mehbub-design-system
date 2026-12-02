@@ -17,7 +17,7 @@ Build packages first (`pnpm build`), then run `pnpm validate:packages`. Exports 
 Project Pages are served under `https://<owner>.github.io/<repo>/`, not the domain root. The **Deploy sites** workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo>` when building the dashboard so `/_next/*` assets resolve correctly. Use `next/link` for internal routes (not raw `<a href="/...">`).
 
 Studio URL: `https://dechasaejara.github.io/mehbub-design-system/`  
-Storybook: `https://dechasaejara.github.io/mehbub-design-system/storybook/`
+Component docs live in the dashboard at `https://dechasaejara.github.io/mehbub-design-system/components/`.
 
 ## Brand tokens rejected
 

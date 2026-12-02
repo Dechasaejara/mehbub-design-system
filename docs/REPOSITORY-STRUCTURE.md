@@ -10,8 +10,7 @@ packages/
   brand-client-*/           # lightweight brand overrides + assets
   cli/                      # @dechasaejara/cli (bin: agency)
 apps/
-  docs/                     # Storybook
-  dashboard/                # static playground (output: export)
+  dashboard/                # studio + component docs (static export → GitHub Pages)
 examples/
   next-app/                 # consumer example (build-verified)
 registry/

@@ -36,7 +36,6 @@
     "check:stale": "node scripts/check-stale-refs.mjs",
     "check:semver": "node scripts/check-semver.mjs",
     "scope:sync": "node scripts/scope-sync.mjs",
-    "docs:build": "pnpm --filter @dechasaejara/docs build",
     "deploy:design-system": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-design-system.ps1"
   },
   "devDependencies": {

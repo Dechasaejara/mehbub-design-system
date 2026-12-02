@@ -42,8 +42,6 @@ jobs:
         run: pnpm check:semver
       - name: Validate packages
         run: pnpm validate:packages
-      - name: Build documentation
-        run: pnpm docs:build
       - name: Build report
         run: pnpm build:report
       - uses: actions/upload-artifact@v4

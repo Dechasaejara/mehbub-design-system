@@ -55,5 +55,5 @@ console.log(
     : `Theme ${pkgName} already registered in known consumers.`,
 );
 console.log(
-  `Import ${themeExport} from "${pkgName}" in apps and Storybook as needed.`,
+  `Import ${themeExport} from "${pkgName}" in consumer apps and the dashboard studio as needed.`,
 );

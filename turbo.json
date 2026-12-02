@@ -6,7 +6,6 @@
       "outputs": [
         "dist/**",
         ".next/**",
-        "storybook-static/**",
         "out/**",
         "generated/**"
       ]

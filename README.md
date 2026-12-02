@@ -14,7 +14,7 @@ A multi-brand, multi-platform design-system monorepo for a design and software d
 - React Native primitives
 - Client brand packages (`client-alpha`, `client-beta`)
 - Single CLI (`@dechasaejara/cli`, bin `agency`)
-- Storybook documentation and static playground dashboard
+- Dashboard studio (component docs, playground, brands) deployed to GitHub Pages
 - Changesets + GitHub Actions release workflows
 
 ## Requirements
@@ -75,7 +75,7 @@ pnpm dlx @dechasaejara/cli create my-app --template next --brand client-alpha
 | `pnpm check:deps` / `check:stale` / `check:semver` | Governance checks              |
 | `pnpm validate:packages`                           | Pack + publint/attw validation |
 | `pnpm create-client --name=client-x`               | Scaffold a brand package       |
-| `pnpm docs:build`                                  | Build Storybook                |
+| `pnpm --filter @dechasaejara/dashboard build`      | Build dashboard studio         |
 
 ## Private registry authentication
 

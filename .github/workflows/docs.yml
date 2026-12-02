@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "apps/docs/**"
       - "apps/dashboard/**"
       - "packages/**"
       - "registry/**"
@@ -42,15 +41,10 @@ jobs:
         env:
           GITHUB_ACTIONS: "true"
           GITHUB_REPOSITORY: ${{ github.repository }}
-      - name: Build Storybook
-        run: pnpm --filter @dechasaejara/docs... build
-        env:
-          STORYBOOK_BASE_PATH: /${{ github.event.repository.name }}/storybook/
-      - name: Combine GitHub Pages site
+      - name: Prepare GitHub Pages site
         run: |
-          mkdir -p site/storybook
+          mkdir -p site
           cp -R apps/dashboard/out/. site/
-          cp -R apps/docs/storybook-static/. site/storybook/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

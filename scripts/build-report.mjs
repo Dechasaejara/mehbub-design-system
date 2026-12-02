@@ -16,7 +16,7 @@ for (const dir of fs
 const report = {
   generatedAt: new Date().toISOString(),
   packages,
-  docsBuilt: fs.existsSync("apps/docs/storybook-static/index.html"),
+  dashboardBuilt: fs.existsSync("apps/dashboard/out/index.html"),
 };
 fs.mkdirSync("artifacts", { recursive: true });
 fs.writeFileSync(

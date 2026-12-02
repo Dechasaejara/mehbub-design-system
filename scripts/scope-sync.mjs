@@ -22,7 +22,6 @@ function walk(dir) {
         "dist",
         ".next",
         "coverage",
-        "storybook-static",
       ].includes(entry.name)
     )
       continue;
