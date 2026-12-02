@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function NotFoundPage() {
   return (
     <main
@@ -22,9 +24,9 @@ export default function NotFoundPage() {
       <p style={{ color: "#64748B" }}>
         The address may be out of date, or the page may have moved.
       </p>
-      <a href="/" style={{ color: "#126e68", fontWeight: 650 }}>
+      <Link href="/" style={{ color: "#126e68", fontWeight: 650 }}>
         Return to dashboard
-      </a>
+      </Link>
     </main>
   );
 }

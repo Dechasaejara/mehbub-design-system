@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+function resolveBasePath() {
+  const configured = process.env.NEXT_PUBLIC_BASE_PATH?.trim();
+  if (configured) return configured;
+  if (process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY) {
+    const repoName = process.env.GITHUB_REPOSITORY.split("/")[1];
+    if (repoName) return `/${repoName}`;
+  }
+  return "";
+}
+
+const basePath = resolveBasePath();
 
 const nextConfig: NextConfig = {
   output: "export",

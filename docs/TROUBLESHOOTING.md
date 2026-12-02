@@ -12,9 +12,12 @@ Ensure `if:` expressions in workflow YAML are valid. Quoted expressions such as 
 
 Build packages first (`pnpm build`), then run `pnpm validate:packages`. Exports pointing at `dist/**` must exist on disk.
 
-## Static playground 404s under GitHub Pages
+## Dashboard looks unstyled or routes 404 on GitHub Pages
 
-Set `NEXT_PUBLIC_BASE_PATH` to the repository Pages base path (for example `/mehbub-design-system`) and use `next/link` for internal navigation.
+Project Pages are served under `https://<owner>.github.io/<repo>/`, not the domain root. The **Deploy sites** workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo>` when building the dashboard so `/_next/*` assets resolve correctly. Use `next/link` for internal routes (not raw `<a href="/...">`).
+
+Studio URL: `https://dechasaejara.github.io/mehbub-design-system/`  
+Storybook: `https://dechasaejara.github.io/mehbub-design-system/storybook/`
 
 ## Brand tokens rejected
 

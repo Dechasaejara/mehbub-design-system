@@ -39,10 +39,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build dashboard (studio)
         run: pnpm --filter @dechasaejara/dashboard... build
+        env:
+          GITHUB_ACTIONS: "true"
+          GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Build Storybook
         run: pnpm --filter @dechasaejara/docs... build
         env:
-          STORYBOOK_BASE_PATH: /storybook/
+          STORYBOOK_BASE_PATH: /${{ github.event.repository.name }}/storybook/
       - name: Combine GitHub Pages site
         run: |
           mkdir -p site/storybook

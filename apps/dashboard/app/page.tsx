@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   AgencyProvider,
@@ -66,7 +67,7 @@ export default function DashboardPage() {
     <AgencyProvider theme={activeBrand.theme} mode={mode}>
       <div className="dashboard-shell">
         <aside className="sidebar">
-          <a
+          <Link
             className="brand-lockup"
             href="/#overview"
             aria-label="Mehbub Design Platform home"
@@ -75,23 +76,23 @@ export default function DashboardPage() {
             <span>
               mehbub<span className="lockup-light">/studio</span>
             </span>
-          </a>
+          </Link>
           <p className="nav-caption">WORKSPACE</p>
           <nav aria-label="Main navigation" className="main-nav">
-            <a className="nav-item nav-item-active" href="/#overview">
+            <Link className="nav-item nav-item-active" href="/#overview">
               <span aria-hidden="true">◫</span> Overview
-            </a>
+            </Link>
             <a className="nav-item" href="#brands">
               <span aria-hidden="true">◈</span> Brand library{" "}
               <span className="nav-count">02</span>
             </a>
-            <a className="nav-item" href="/components">
+            <Link className="nav-item" href="/components">
               <span aria-hidden="true">▦</span> Components{" "}
               <span className="nav-count">{catalog.componentCount}</span>
-            </a>
-            <a className="nav-item" href="/playground">
+            </Link>
+            <Link className="nav-item" href="/playground">
               <span aria-hidden="true">◇</span> Playground
-            </a>
+            </Link>
             <a className="nav-item" href="#tokens">
               <span aria-hidden="true">◉</span> Design tokens
             </a>
@@ -552,7 +553,7 @@ export default function DashboardPage() {
                 Mehbub Design Platform <span aria-hidden="true">·</span> Design
                 system playground (sample data)
               </span>
-              <a href="/#overview">Back to top ↑</a>
+              <Link href="/#overview">Back to top ↑</Link>
             </footer>
           </div>
         </main>
