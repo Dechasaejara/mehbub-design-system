@@ -4,7 +4,7 @@
 
 Use a native `Button` for an action and keep its accessible name concise and descriptive. The default `type` is `button` so a button inside a form does not submit accidentally. Set `type="submit"` when submitting that form. Native keyboard activation and disabled semantics are preserved.
 
-Choose `primary` for the main action, `secondary` for supporting actions, and `ghost` for low emphasis. Use `sm`, `md`, or `lg` when the surrounding layout calls for a different size. `loading` disables activation, sets `aria-busy`, keeps the visible label, and appends visually hidden “Loading” status text so the accessible name stays stable.
+Choose `primary` for the main action, `secondary` for supporting actions, and `ghost` for low emphasis. Material variants `glass`, `clear`, `tinted`, and `destructive` target liquid-glass surfaces on rich backdrops; tune them on the dashboard golden page at `/components/button/`. Use `sm`, `md`, or `lg` when the surrounding layout calls for a different size. `loading` disables activation, sets `aria-busy`, keeps the visible label, and appends visually hidden status text (`loadingText`) so the accessible name stays stable.
 
 ```tsx
 <Button variant="primary" onClick={saveDraft}>Save draft</Button>
@@ -41,7 +41,7 @@ Use `Card` to group related content. Supply a heading in the content and label t
 
 ## State review
 
-The dashboard studio documents each component's primary, secondary, ghost, disabled, loading, hint, and invalid states under `/components/[slug]`. Before adding a component, cover its keyboard and screen-reader behavior, focus appearance, error/disabled/loading states, and any platform-specific interaction in tests and in `apps/dashboard/lib/component-examples.tsx`.
+The dashboard studio documents each component's primary, secondary, ghost, disabled, loading, hint, and invalid states under `/components/[slug]`. Before adding a component, cover its keyboard and screen-reader behavior, focus appearance, error/disabled/loading states, and any platform-specific interaction in tests and in `apps/dashboard/lib/component-examples/modules/`.
 
 ## Avatar, Badge, and Tag
 

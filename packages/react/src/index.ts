@@ -16,9 +16,11 @@ export {
   InlineMessage,
   Stack,
   Inline,
-} from "./components.js";
+} from "./components/index.js";
 export type {
   ButtonProps,
+  ButtonSize,
+  ButtonVariant,
   InputProps,
   AvatarProps,
   BadgeProps,
@@ -26,7 +28,7 @@ export type {
   InlineMessageProps,
   LayoutPrimitiveProps,
   InlineProps,
-} from "./components.js";
+} from "./components/index.js";
 
 export {
   Checkbox,
@@ -46,7 +48,7 @@ export {
   CardTitle,
   CardDescription,
   CardFooter,
-} from "./interactive.js";
+} from "./interactive/index.js";
 export type {
   CheckboxProps,
   RadioGroupProps,
@@ -65,7 +67,7 @@ export type {
   CardTitleProps,
   CardDescriptionProps,
   CardFooterProps,
-} from "./interactive.js";
+} from "./interactive/index.js";
 
 /**
  * @stable Screen-reader-only text helper.

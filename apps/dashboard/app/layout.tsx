@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import "@dechasaejara/react/styles.css";
 import "./dashboard.css";
+import { DashboardThemeProvider } from "../lib/dashboard-theme-context";
 
 export const metadata = {
   title: "Agency Design Platform",
@@ -8,9 +9,9 @@ export const metadata = {
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body style={{ margin: 0, fontFamily: "Inter, system-ui, sans-serif" }}>
-        {children}
+        <DashboardThemeProvider>{children}</DashboardThemeProvider>
       </body>
     </html>
   );

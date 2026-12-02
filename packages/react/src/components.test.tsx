@@ -12,7 +12,7 @@ import {
   InlineMessage,
   Input,
   Stack,
-} from "./components";
+} from "./components/index.js";
 
 function withProvider(ui: React.ReactElement) {
   return render(<AgencyProvider>{ui}</AgencyProvider>);
@@ -56,6 +56,33 @@ describe("Button accessibility and states", () => {
     const { container } = withProvider(<Button>Continue</Button>);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("renders glass material variant classes", () => {
+    withProvider(<Button variant="glass">Glass</Button>);
+    const button = screen.getByRole("button", { name: "Glass" });
+    expect(button.className).toContain("agency-button--glass");
+    expect(button.className).toContain("agency-button--material");
+  });
+
+  it("supports icon-only buttons with an accessible name", () => {
+    withProvider(
+      <Button variant="glass" iconOnly aria-label="Add item">
+        +
+      </Button>,
+    );
+    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+  });
+
+  it("announces custom loading text to screen readers", () => {
+    withProvider(
+      <Button loading loadingText="Publishing draft">
+        Publish
+      </Button>,
+    );
+    expect(
+      screen.getByText("Publishing draft", { selector: ".agency-visually-hidden" }),
+    ).toBeInTheDocument();
   });
 });
 

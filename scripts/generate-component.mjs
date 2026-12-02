@@ -17,5 +17,5 @@ fs.writeFileSync(
   `import React from "react";\n\nexport type ${name}Props = React.HTMLAttributes<HTMLDivElement>;\n\nexport function ${name}({ children, ...props }: ${name}Props) {\n  return <div {...props}>{children}</div>;\n}\n`,
 );
 console.log(
-  `Created ${target}. Export it from packages/react/src/index.ts when ready.`,
+  `Created ${target}. Export it from packages/react/src/components/index.ts when ready.`,
 );

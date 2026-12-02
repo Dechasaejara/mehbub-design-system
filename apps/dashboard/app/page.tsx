@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  AgencyProvider,
   Avatar,
   Badge,
   Button,
@@ -14,21 +13,25 @@ import {
   Stack,
   Tag,
 } from "@dechasaejara/react";
-import type { ThemeMode } from "@dechasaejara/themes";
+import { resolveTheme } from "@dechasaejara/themes";
 import { getDashboardCatalog } from "../lib/catalog";
 import { workspaceBrands } from "../lib/brands";
+import { useDashboardTheme } from "../lib/dashboard-theme-context";
+import { ColorModeSwitcher } from "./_components/ColorModeSwitcher";
 import { DashboardShell } from "./_components/DashboardShell";
+import { TokenExportToolbar } from "./_components/TokenExportToolbar";
 
 const brands = workspaceBrands;
 
 export default function DashboardPage() {
   const catalog = getDashboardCatalog();
-  const [activeId, setActiveId] = useState(brands[0].id);
-  const [mode, setMode] = useState<ThemeMode>("light");
+  const { mode, activeBrand, setActiveBrandId } = useDashboardTheme();
+  const resolvedTheme = useMemo(
+    () => resolveTheme(activeBrand.theme, mode),
+    [activeBrand.theme, mode],
+  );
   const [query, setQuery] = useState("");
   const [showCreateGuide, setShowCreateGuide] = useState(false);
-  const activeBrand =
-    brands.find((brand) => brand.id === activeId) ?? brands[0];
   const filteredBrands = useMemo(
     () =>
       brands.filter((brand) =>
@@ -40,8 +43,7 @@ export default function DashboardPage() {
   );
 
   return (
-    <AgencyProvider theme={activeBrand.theme} mode={mode}>
-      <DashboardShell platformVersion={catalog.reactVersion}>
+    <DashboardShell platformVersion={catalog.reactVersion}>
           <header className="topbar">
             <div className="breadcrumb">
               <span>Workspace</span>
@@ -49,6 +51,7 @@ export default function DashboardPage() {
               <strong>Overview</strong>
             </div>
             <div className="topbar-actions">
+              <ColorModeSwitcher compact />
               <span className="status-dot" aria-hidden="true" />{" "}
               <span className="sync-label">All changes synced</span>
               <button
@@ -157,9 +160,9 @@ export default function DashboardPage() {
                   <button
                     key={brand.id}
                     type="button"
-                    className={`brand-card ${brand.id === activeId ? "brand-card-selected" : ""}`}
-                    aria-pressed={brand.id === activeId}
-                    onClick={() => setActiveId(brand.id)}
+                    className={`brand-card ${brand.id === activeBrand.id ? "brand-card-selected" : ""}`}
+                    aria-pressed={brand.id === activeBrand.id}
+                    onClick={() => setActiveBrandId(brand.id)}
                   >
                     <span className="brand-card-top">
                       <span
@@ -221,26 +224,6 @@ export default function DashboardPage() {
                     <p className="eyebrow">LIVE PREVIEW</p>
                     <h2>{activeBrand.name} design system</h2>
                     <p>Preview the brand theme across shared components.</p>
-                  </div>
-                  <div
-                    className="mode-switch"
-                    role="group"
-                    aria-label="Preview color mode"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={mode === "light"}
-                      onClick={() => setMode("light")}
-                    >
-                      ☀ <span>Light</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={mode === "dark"}
-                      onClick={() => setMode("dark")}
-                    >
-                      ◐ <span>Dark</span>
-                    </button>
                   </div>
                 </div>
                 <div className="showcase-grid">
@@ -360,47 +343,48 @@ export default function DashboardPage() {
                     <dt>
                       <span
                         className="token-color"
-                        style={{ background: activeBrand.theme.colors.primary }}
+                        style={{ background: resolvedTheme.colors.primary }}
                       />
                       Primary
                     </dt>
-                    <dd>{activeBrand.theme.colors.primary}</dd>
+                    <dd>{resolvedTheme.colors.primary}</dd>
                   </div>
                   <div>
                     <dt>
                       <span
                         className="token-color"
-                        style={{ background: activeBrand.theme.colors.surface }}
+                        style={{ background: resolvedTheme.colors.surface }}
                       />
                       Surface
                     </dt>
-                    <dd>{activeBrand.theme.colors.surface}</dd>
+                    <dd>{resolvedTheme.colors.surface}</dd>
                   </div>
                   <div>
                     <dt>
                       <span
                         className="token-color"
-                        style={{ background: activeBrand.theme.colors.text }}
+                        style={{ background: resolvedTheme.colors.text }}
                       />
                       Text
                     </dt>
-                    <dd>{activeBrand.theme.colors.text}</dd>
+                    <dd>{resolvedTheme.colors.text}</dd>
                   </div>
                   <div>
                     <dt>
                       <span className="token-color token-radius" />
                       Radius / large
                     </dt>
-                    <dd>{activeBrand.theme.radius.lg}</dd>
+                    <dd>{resolvedTheme.radius.lg}</dd>
                   </div>
                   <div>
                     <dt>
                       <span className="token-space" />
                       Spacing / 4
                     </dt>
-                    <dd>{activeBrand.theme.spacing?.[4] ?? "16px"}</dd>
+                    <dd>{resolvedTheme.spacing?.[4] ?? "16px"}</dd>
                   </div>
                 </dl>
+                <TokenExportToolbar />
               </Card>
             </section>
 
@@ -462,7 +446,7 @@ export default function DashboardPage() {
                             className="row-action"
                             type="button"
                             onClick={() => {
-                              setActiveId(brand.id);
+                              setActiveBrandId(brand.id);
                               document
                                 .getElementById("components")
                                 ?.scrollIntoView({ behavior: "smooth" });
@@ -485,7 +469,6 @@ export default function DashboardPage() {
               <Link href="/#overview">Back to top ↑</Link>
             </footer>
           </div>
-      </DashboardShell>
-    </AgencyProvider>
+    </DashboardShell>
   );
 }

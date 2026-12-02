@@ -7,7 +7,7 @@
 - [x] Initial web Button, Card, Input
 - [x] Initial native Button, Card, Input
 - [x] Two sample client brand packages
-- [x] Dashboard studio (component docs + playground)
+- [x] Dashboard studio (component docs + live examples)
 - [x] CLI client folder generator
 - [x] CI and Changesets release workflow
 

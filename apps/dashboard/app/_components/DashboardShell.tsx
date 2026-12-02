@@ -10,6 +10,7 @@ import {
 } from "@dechasaejara/react";
 import { getDashboardCatalog } from "../../lib/catalog";
 import { buildDashboardNav } from "../../lib/dashboard-nav";
+import { ColorModeSwitcher } from "./ColorModeSwitcher";
 
 const NextShellLink: ShellLinkComponent = ({
   href,
@@ -90,6 +91,7 @@ export function DashboardShell({
                 <small>Agency workspace</small>
               </span>
             </div>
+            <ColorModeSwitcher compact />
             <p className="dashboard-sidebar-version">
               @dechasaejara/react <span>v{version}</span>
             </p>

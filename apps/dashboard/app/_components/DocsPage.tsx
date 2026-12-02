@@ -13,6 +13,8 @@ export function DocsPage({
   importSnippet,
   toc,
   breadcrumbParent = { href: "/components", label: "Components" },
+  tabLabel = "Examples",
+  eyebrow,
   children,
 }: {
   title: string;
@@ -24,6 +26,8 @@ export function DocsPage({
   importSnippet?: string;
   toc: DocsTocItem[];
   breadcrumbParent?: { href: string; label: string };
+  tabLabel?: string;
+  eyebrow?: string;
   children: ReactNode;
 }) {
   return (
@@ -34,6 +38,7 @@ export function DocsPage({
           <span aria-hidden="true">/</span>
           <span>{title}</span>
         </nav>
+        {eyebrow ? <p className="docs-page-eyebrow">{eyebrow}</p> : null}
         <div className="docs-page-title-row">
           <h1>{title}</h1>
           {maturity ? (
@@ -71,7 +76,7 @@ export function DocsPage({
         ) : null}
         <div className="docs-tabs" role="tablist" aria-label="Documentation">
           <span className="docs-tab docs-tab-active" role="tab" aria-selected>
-            Examples
+            {tabLabel}
           </span>
         </div>
       </header>

@@ -1,5 +1,7 @@
 # CI/CD operations
 
+Cloud agents and local developers share this pipeline: push to GitHub `main`, Actions run on GitHub-hosted runners. See [`AGENTS.md`](../AGENTS.md) for repo map and dev commands.
+
 ## Pull requests (`ci.yml`)
 
 Installs with a frozen lockfile, then runs format check, lint, typecheck, tests, builds, token validation, dependency boundary checks, stale-reference checks, SemVer surface checks, package validation, docs build, and uploads a build report. Never publishes packages.
@@ -21,7 +23,7 @@ Builds the dashboard studio and deploys it to **GitHub Pages** on every relevant
 
 | Path | Content |
 | --- | --- |
-| `/` | Dashboard studio (`apps/dashboard` export) — component docs, playground, brands |
+| `/` | Dashboard studio (`apps/dashboard` export) — component docs and brands |
 
 Also runs after a successful **Release packages** workflow so package bumps redeploy the studio with updated catalog versions.
 

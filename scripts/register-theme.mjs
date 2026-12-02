@@ -39,13 +39,13 @@ if (fs.existsSync(dashboardPkg)) {
   }
 }
 
-const example = path.join(root, "examples/client-app-usage.md");
+const example = path.join(root, "docs/client-app-usage.md");
 if (fs.existsSync(example)) {
   const block = `\n## ${pascal}\n\n\`\`\`tsx\nimport { ${themeExport} } from "${pkgName}";\n\`\`\`\n`;
   const current = fs.readFileSync(example, "utf8");
   if (!current.includes(pkgName)) {
     fs.writeFileSync(example, current.trimEnd() + "\n" + block);
-    notes.push(`Documented ${pkgName} in examples/client-app-usage.md`);
+    notes.push(`Documented ${pkgName} in docs/client-app-usage.md`);
   }
 }
 

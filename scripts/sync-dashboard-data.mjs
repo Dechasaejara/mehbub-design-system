@@ -92,3 +92,12 @@ fs.writeFileSync(outPath, JSON.stringify(payload, null, 2) + "\n");
 console.log(
   `Wrote dashboard catalog (${components.length} components, ${packages.length} packages) → ${path.relative(root, outPath)}`,
 );
+
+const tokensSource = path.join(root, "packages/tokens/generated/tokens.json");
+const tokensOut = path.join(outDir, "design-tokens.json");
+if (fs.existsSync(tokensSource)) {
+  fs.copyFileSync(tokensSource, tokensOut);
+  console.log(
+    `Copied design tokens → ${path.relative(root, tokensOut)}`,
+  );
+}

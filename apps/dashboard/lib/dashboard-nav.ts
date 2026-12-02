@@ -41,12 +41,6 @@ export function buildDashboardNav(catalog: Catalog): ShellNavNode[] {
       children: categoryBranches,
     },
     {
-      id: "playground",
-      label: "Playground",
-      href: "/playground",
-      icon: "eye",
-    },
-    {
       id: "tokens",
       label: "Design tokens",
       href: "/#tokens",

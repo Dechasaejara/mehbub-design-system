@@ -8,7 +8,7 @@ Audit refreshed during the Mehbub platform automation work.
 - Stale `@agency`, `@mehubub`, and `mehubub.dev` references removed or gated by `pnpm check:stale`.
 - Dual ESM/CJS package exports, `files` allowlists, and publish metadata standardized.
 - Three-tier DTCG tokens, theme `extendTheme`, accessible React primitives, maturity registry, and SemVer surface checks added.
-- Release workflow YAML fixed; docs and playground workflows separated.
+- Release and docs workflows separated from package publishing.
 - Tracked `.turbo` artifacts removed from git.
 
 ## Remaining manual actions

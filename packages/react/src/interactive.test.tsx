@@ -17,8 +17,8 @@ import {
   RadioGroup,
   Switch,
   Tooltip,
-} from "./interactive";
-import { Button } from "./components";
+} from "./interactive/index.js";
+import { Button } from "./components/index.js";
 
 function withProvider(ui: React.ReactElement) {
   return render(<AgencyProvider>{ui}</AgencyProvider>);

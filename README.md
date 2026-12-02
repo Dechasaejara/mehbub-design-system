@@ -14,7 +14,7 @@ A multi-brand, multi-platform design-system monorepo for a design and software d
 - React Native primitives
 - Client brand packages (`client-alpha`, `client-beta`)
 - Single CLI (`@dechasaejara/cli`, bin `agency`)
-- Dashboard studio (component docs, playground, brands) deployed to GitHub Pages
+- Dashboard studio (component docs and brands) deployed to GitHub Pages
 - Changesets + GitHub Actions release workflows
 
 ## Requirements
@@ -83,6 +83,20 @@ pnpm dlx @dechasaejara/cli create my-app --template next --brand client-alpha
 @dechasaejara:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
+
+## Cursor Cloud & agents
+
+Push and publish from **GitHub** (`origin`). Cloud agents and local dev use the same commands:
+
+```bash
+pnpm install
+pnpm run dev          # dashboard studio
+pnpm test && pnpm build
+```
+
+After push to `main`, CI validates the repo and **docs.yml** deploys the dashboard to GitHub Pages. Package releases need a Changeset (`pnpm changeset`) so **release.yml** can bump and publish to GitHub Packages.
+
+Agent-oriented map: [`AGENTS.md`](./AGENTS.md).
 
 ## Documentation
 

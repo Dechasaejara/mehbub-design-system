@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { getDashboardCatalog } from "../../lib/catalog";
 import { DashboardShell } from "./DashboardShell";
+import { ColorModeSwitcher } from "./ColorModeSwitcher";
 
 export function WorkspaceRoute({
   title,
@@ -41,6 +42,7 @@ export function WorkspaceRoute({
           )}
         </div>
         <div className="topbar-actions">
+          <ColorModeSwitcher compact />
           <span className="status-dot" aria-hidden="true" />
           <span className="sync-label">Preview workspace</span>
           <span className="avatar-button">D</span>

@@ -60,7 +60,7 @@ for (const { dir, pkg } of packages) {
   ) {
     if (
       pkg.private &&
-      (dir.startsWith("apps/") || dir.startsWith("examples/"))
+      dir.startsWith("apps/")
     ) {
       // private apps should still use scoped names in this monorepo
       if (!pkg.name.startsWith(`${scope}/`))

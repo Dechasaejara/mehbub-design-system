@@ -46,7 +46,6 @@ export default tseslint.config(
     files: [
       "packages/react/**/*.{ts,tsx}",
       "apps/**/*.{ts,tsx}",
-      "examples/**/*.{ts,tsx}",
     ],
     languageOptions: {
       globals: { ...globals.browser },

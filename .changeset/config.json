@@ -7,8 +7,5 @@
   "access": "restricted",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "@dechasaejara/dashboard",
-    "@dechasaejara/example-next-app"
-  ]
+  "ignore": ["@dechasaejara/dashboard"]
 }

@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { AgencyProvider } from "@dechasaejara/react";
-import { EgmsTheme } from "@dechasaejara/brand-egms";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 import { getDashboardCatalog } from "../../lib/catalog";
 
@@ -9,8 +7,7 @@ export default function ComponentsPage() {
   const categories = catalog.designElementCategories ?? [];
 
   return (
-    <AgencyProvider theme={EgmsTheme}>
-      <WorkspaceRoute
+    <WorkspaceRoute
         title="Components"
         platformVersion={catalog.reactVersion}
         variant="docs"
@@ -52,6 +49,5 @@ export default function ComponentsPage() {
           ))}
         </div>
       </WorkspaceRoute>
-    </AgencyProvider>
   );
 }

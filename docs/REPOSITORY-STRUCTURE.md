@@ -11,14 +11,15 @@ packages/
   cli/                      # @dechasaejara/cli (bin: agency)
 apps/
   dashboard/                # studio + component docs (static export → GitHub Pages)
-examples/
-  next-app/                 # consumer example (build-verified)
+    app/_components/golden/ # golden detail pages (studio-first)
+    app/_components/studio/ # interactive component studios
+    lib/golden-component-pages.ts
 registry/
   components.json           # maturity registry
   baselines/                # SemVer export/token baselines
 scripts/                    # doctor, tokens, validate, generators
 docs/                       # architecture and operations guides
-.github/workflows/          # ci, release, docs, playground
+.github/workflows/          # ci, release, docs
 ```
 
 Layer order is enforced by `pnpm check:deps`. Scope consistency is enforced by `pnpm check:stale` and `mehbub.config.json`.

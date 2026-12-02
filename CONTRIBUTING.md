@@ -13,7 +13,8 @@ Use `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests fo
 - Keyboard/focus behavior on web.
 - Native behavior implemented using React Native primitives.
 - Tests for meaningful behavior.
-- Dashboard example entry in `apps/dashboard/lib/component-examples.tsx` for web components.
+- Dashboard example module in `apps/dashboard/lib/component-examples/modules/` and registry entry in `registry.ts` for web components (until the component graduates to a **golden** studio page).
+- Mature components: golden page per `AGENTS.md` (`Button` is the template).
 - Changeset for publishable package changes.
 
 ## Changesets
