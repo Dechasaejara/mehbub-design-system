@@ -6,6 +6,7 @@ import { AgencyProvider } from "./provider.js";
 import { defaultTheme } from "@dechasaejara/themes";
 import { FormErrors } from "./layout/form-errors.js";
 import { Accordion } from "./layout/accordion.js";
+import { DataGrid } from "./data-grid/DataGrid.js";
 
 function wrap(ui: ReactNode) {
   return render(<AgencyProvider theme={defaultTheme}>{ui}</AgencyProvider>);
@@ -15,6 +16,19 @@ describe("egms layout primitives", () => {
   it("renders FormErrors", () => {
     wrap(<FormErrors title="Invalid" messages={["Email required"]} />);
     expect(screen.getByRole("alert")).toHaveTextContent("Email required");
+  });
+
+  it("renders DataGrid rows", () => {
+    wrap(
+      <DataGrid
+        columns={["ID", "Status"]}
+        rows={[["1", "Active"]]}
+        empty="No records"
+        rowIds={["1"]}
+        features={{ search: false, export: false }}
+      />,
+    );
+    expect(screen.getByText("Active")).toBeInTheDocument();
   });
 
   it("expands accordion sections", async () => {

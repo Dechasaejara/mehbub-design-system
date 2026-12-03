@@ -127,3 +127,15 @@ export {
   PrimaryActions,
 } from "./layout/index.js";
 export type { SwitchFieldProps, AccordionItem } from "./layout/index.js";
+
+/**
+ * @stable Feature-rich data table (ported from egms-admin DataGrid).
+ */
+export { DataGrid, DEFAULT_LABELS } from "./data-grid/index.js";
+export type {
+  DataGridColumn,
+  DataGridFeatures,
+  DataGridProps,
+  DataGridServerPagination,
+  DataGridLabels,
+} from "./data-grid/index.js";

@@ -17,7 +17,8 @@
   "types": "./dist/esm/index.d.ts",
   "files": [
     "dist",
-    "styles.css"
+    "styles.css",
+    "data-grid.css"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -35,6 +36,7 @@
       "require": "./dist/cjs/index.js"
     },
     "./styles.css": "./styles.css",
+    "./data-grid.css": "./data-grid.css",
     "./experimental": {
       "types": "./dist/esm/experimental.d.ts",
       "import": "./dist/esm/experimental.js",

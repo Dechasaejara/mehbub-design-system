@@ -9,6 +9,7 @@ import { dropdownMenuSections } from "./modules/dropdown-menu";
 import { progressIndicatorSections } from "./modules/progress-indicator";
 import { tooltipSections } from "./modules/tooltip";
 import { pageFrameSections } from "./modules/page-frame";
+import { dataGridSections } from "./modules/data-grid";
 import { avatarSections } from "./modules/avatar";
 import { badgeSections } from "./modules/badge";
 import { tagSections } from "./modules/tag";
@@ -39,4 +40,5 @@ export const componentExampleRegistry: Record<
   Stack: stackSections,
   Inline: inlineSections,
   PageFrame: pageFrameSections,
+  DataGrid: dataGridSections,
 };
