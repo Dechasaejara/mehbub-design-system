@@ -1,5 +1,13 @@
 # @dechasaejara/react
 
+## 0.4.0
+
+### Minor Changes
+
+- 2b38dba: Button glass/material variants and modular component package exports.
+- a53b026: Add reusable `DataGrid` component ported from egms-admin with `data-grid.css` styles, configurable labels, and server pagination callbacks.
+- 5454f8c: Port reusable egms-admin layout primitives: PageFrame, SectionPanel, FieldGroup, LayoutGrid, PageSection, FormErrors, SwitchField, Accordion, and typography helpers.
+
 ## 0.3.0
 
 ### Minor Changes
