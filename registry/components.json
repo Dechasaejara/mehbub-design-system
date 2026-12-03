@@ -196,6 +196,54 @@
       "description": "Admin data table with search, filters, sorting, pagination, and export"
     },
     {
+      "name": "AdminPageHeader",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "List and record page titles with status, meta, and actions"
+    },
+    {
+      "name": "PageListShell",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Standard list page body with toolbar panel"
+    },
+    {
+      "name": "DetailLayout",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Record detail main/aside layout with panels"
+    },
+    {
+      "name": "AdminStatusBadge",
+      "category": "identity",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Workflow status pill with tone mapping"
+    },
+    {
+      "name": "LoadingIndicator",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Inline and centered loading spinner with label"
+    },
+    {
+      "name": "PageErrorState",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Full-page and section error surfaces for query failures"
+    },
+    {
       "name": "ExperimentalBanner",
       "category": "feedback",
       "maturity": "alpha",

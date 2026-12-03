@@ -10,6 +10,7 @@ import { progressIndicatorSections } from "./modules/progress-indicator";
 import { tooltipSections } from "./modules/tooltip";
 import { pageFrameSections } from "./modules/page-frame";
 import { dataGridSections } from "./modules/data-grid";
+import { adminPageHeaderSections } from "./modules/admin-page-header";
 import { avatarSections } from "./modules/avatar";
 import { badgeSections } from "./modules/badge";
 import { tagSections } from "./modules/tag";
@@ -41,4 +42,10 @@ export const componentExampleRegistry: Record<
   Inline: inlineSections,
   PageFrame: pageFrameSections,
   DataGrid: dataGridSections,
+  AdminPageHeader: adminPageHeaderSections,
+  PageListShell: adminPageHeaderSections,
+  DetailLayout: adminPageHeaderSections,
+  AdminStatusBadge: adminPageHeaderSections,
+  LoadingIndicator: adminPageHeaderSections,
+  PageErrorState: adminPageHeaderSections,
 };

@@ -1,5 +1,6 @@
 @import "./shell.css";
 @import "./data-grid.css";
+@import "./admin-ui.css";
 
 .agency-root {
   min-height: 100%;

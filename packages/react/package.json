@@ -18,7 +18,8 @@
   "files": [
     "dist",
     "styles.css",
-    "data-grid.css"
+    "data-grid.css",
+    "admin-ui.css"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -37,6 +38,7 @@
     },
     "./styles.css": "./styles.css",
     "./data-grid.css": "./data-grid.css",
+    "./admin-ui.css": "./admin-ui.css",
     "./experimental": {
       "types": "./dist/esm/experimental.d.ts",
       "import": "./dist/esm/experimental.js",

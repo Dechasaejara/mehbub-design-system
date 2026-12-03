@@ -139,3 +139,35 @@ export type {
   DataGridServerPagination,
   DataGridLabels,
 } from "./data-grid/index.js";
+
+/**
+ * @stable EGMS admin UI primitives (ported from egms-admin).
+ */
+export {
+  LoadingIndicator,
+  Spinner,
+  AdminEmptyState,
+  PageEmptyState,
+  AdminStatusBadge,
+  statusTone,
+  formatStatusLabel,
+  PageListShell,
+  ListSection,
+  ListPagePanel,
+  AdminPageHeader,
+  HeaderFact,
+  DetailLayout,
+  DetailSummary,
+  DetailMeta,
+  DetailPanel,
+  PageErrorState,
+  SectionErrorState,
+  ListGridSkeleton,
+  PageLoadingState,
+} from "./admin-ui/index.js";
+export type {
+  AdminStatusBadgeProps,
+  AdminPageHeaderProps,
+  QueryErrorState,
+  StatusBadgeTone,
+} from "./admin-ui/index.js";
