@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.5.0
+
+### Minor Changes
+
+- 4f458cf: Port egms-admin UI primitives: AdminPageHeader, PageListShell, DetailLayout, AdminStatusBadge, LoadingIndicator, and query error states with admin-ui.css.
+
 ## 0.4.0
 
 ### Minor Changes
