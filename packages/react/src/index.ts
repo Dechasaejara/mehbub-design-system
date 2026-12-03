@@ -100,3 +100,30 @@ export {
   isNavActive,
   nodeContainsPath,
 } from "./shell/nav.js";
+
+/**
+ * @stable EGMS admin layout primitives (ported from egms-admin).
+ */
+export {
+  PageTitle,
+  SectionTitle,
+  LeadText,
+  CaptionText,
+  EyebrowText,
+  PageCanvas,
+  PageFrame,
+  SectionPanel,
+  FieldGroup,
+  FormGrid,
+  FormGridItem,
+  LayoutGrid,
+  GridCol,
+  PageSection,
+  PageStatGrid,
+  PageStat,
+  FormErrors,
+  SwitchField,
+  Accordion,
+  PrimaryActions,
+} from "./layout/index.js";
+export type { SwitchFieldProps, AccordionItem } from "./layout/index.js";
