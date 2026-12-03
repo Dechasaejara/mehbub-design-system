@@ -1,9 +1,8 @@
+"use client";
+
 import { cx } from "@dechasaejara/utils";
-import {
-  formatStatusLabel,
-  statusTone,
-  type StatusBadgeTone,
-} from "./status-tone.js";
+import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
+import { statusTone, type StatusBadgeTone } from "./status-tone.js";
 
 export type AdminStatusBadgeProps = {
   status?: string | null;
@@ -18,8 +17,9 @@ export function AdminStatusBadge({
   tone,
   className,
 }: AdminStatusBadgeProps) {
+  const { getStatusLabel } = useAgencyIntl();
   const resolvedTone = tone ?? statusTone(status);
-  const text = label ?? formatStatusLabel(status);
+  const text = label ?? getStatusLabel(status);
   return (
     <span
       className={cx(

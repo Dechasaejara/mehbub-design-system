@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cx } from "@dechasaejara/utils";
+import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 import { AdminStatusBadge } from "./status-badge.js";
 
 export type AdminPageHeaderProps = {
@@ -70,9 +73,12 @@ export function AdminPageHeader({
 }
 
 function HeaderStatus({ status }: { status: string }) {
+  const { t } = useAgencyIntl();
   return (
     <div className="agency-admin-page-header-status">
-      <span className="agency-admin-page-header-status-label">Status</span>
+      <span className="agency-admin-page-header-status-label">
+        {t("common.status")}
+      </span>
       <AdminStatusBadge status={status} />
     </div>
   );

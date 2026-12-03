@@ -8,6 +8,7 @@ Use `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests fo
 
 - Semantic HTML on web and accessible labels/states.
 - No hardcoded client brand values in shared components.
+- User-visible chrome strings use `AgencyIntl` (`useAgencyIntl` / `enMessages`); see [docs/I18N.md](docs/I18N.md). Domain copy stays in the app.
 - Token-driven colors, typography, spacing, and radii.
 - Typed props and documented variants.
 - Keyboard/focus behavior on web.

@@ -4,6 +4,29 @@
 export { AgencyProvider, useAgencyTheme } from "./provider.js";
 
 /**
+ * @stable Intl for shared UI chrome (grid, admin, loading).
+ */
+export {
+  AgencyIntlProvider,
+  useAgencyIntl,
+  defineAgencyMessages,
+  enMessages,
+  amMessagesExample,
+  deepMergeMessages,
+  mergeLocaleCatalog,
+  translate,
+  formatMessage,
+  useDataGridLabels,
+  gridLabel,
+} from "./intl/index.js";
+export type {
+  AgencyMessages,
+  AgencyMessageKey,
+  DeepPartialAgencyMessages,
+  AgencyIntlContextValue,
+} from "./intl/index.js";
+
+/**
  * @stable Core layout and interactive primitives.
  */
 export {

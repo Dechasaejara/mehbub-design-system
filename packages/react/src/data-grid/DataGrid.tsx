@@ -13,7 +13,9 @@ import {
 } from "react";
 import { cx } from "@dechasaejara/utils";
 import { DataGridSelect } from "./DataGridSelect.js";
-import { DEFAULT_LABELS, formatLabel, type DataGridLabels } from "./labels.js";
+import type { DataGridLabels } from "./labels.js";
+import { DEFAULT_LABELS } from "./labels.js";
+import { gridLabel, useDataGridLabels } from "../intl/grid-labels.js";
 import { GridIcon } from "./icons.js";
 import {
   compareValues,
@@ -307,7 +309,7 @@ export function DataGrid({
   onServerPageChange,
   linkComponent: LinkComponent = "a",
 }: DataGridProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useDataGridLabels(labelsProp);
   const serverMode = Boolean(serverPagination);
   const gridId = useId();
   const enabled = { ...DEFAULT_FEATURES, ...features };
@@ -497,9 +499,7 @@ export function DataGrid({
     Boolean(toolbar) ||
     Boolean(createAction);
   const emptyMessage =
-    isFiltered && sorted.length === 0
-      ? (noResults ?? labels["noResults"] ?? formatLabel("grid.noResults"))
-      : empty;
+    isFiltered && sorted.length === 0 ? (noResults ?? labels.noResults) : empty;
   const allPageSelected =
     displayed.length > 0 &&
     displayed.every((record) => selected.has(record.id));
@@ -645,7 +645,7 @@ export function DataGrid({
       "application/vnd.ms-excel;charset=utf-8",
       `${exportFilename}.xls`,
     );
-    showToast(labels["exportedExcel"] ?? formatLabel("grid.exportedExcel"));
+    showToast(labels.exportedExcel);
     setPanel(null);
   }
 
@@ -661,9 +661,9 @@ export function DataGrid({
     ].join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      showToast(labels["copied"] ?? formatLabel("grid.copied"));
+      showToast(labels.copied);
     } catch {
-      showToast(labels["copyFailed"] ?? formatLabel("grid.copyFailed"));
+      showToast(labels.copyFailed);
     }
     setPanel(null);
   }
@@ -735,9 +735,7 @@ export function DataGrid({
               <div className="agency-data-grid-toolbar-start">
                 {enabled.search ? (
                   <label className="agency-data-grid-search">
-                    <span className="agency-sr-only">
-                      {labels["search"] ?? formatLabel("grid.search")}
-                    </span>
+                    <span className="agency-sr-only">{labels.search}</span>
                     <input
                       className="agency-data-grid-search-input"
                       type="search"
@@ -747,9 +745,7 @@ export function DataGrid({
                         setQuery(event.target.value);
                         setPage(1);
                       }}
-                      placeholder={
-                        labels["search"] ?? formatLabel("grid.search")
-                      }
+                      placeholder={labels.search}
                     />
                     {query ? (
                       <button
@@ -759,10 +755,7 @@ export function DataGrid({
                           setQuery("");
                           setPage(1);
                         }}
-                        aria-label={
-                          labels["clearSearch"] ??
-                          formatLabel("grid.clearSearch")
-                        }
+                        aria-label={labels.clearSearch}
                       >
                         <GridIcon name="close" />
                       </button>
@@ -781,20 +774,20 @@ export function DataGrid({
                   aria-live="polite"
                 >
                   {loading
-                    ? (labels["loading"] ?? formatLabel("common.loading"))
+                    ? labels.loading
                     : isFiltered
-                      ? formatLabel("grid.filteredCount", {
+                      ? gridLabel(labels, "filteredCount", {
                           count: sorted.length,
                           total: records.length,
                         })
-                      : formatLabel("grid.recordCount", {
+                      : gridLabel(labels, "recordCount", {
                           count: records.length,
                         })}
                 </p>
                 <div className="agency-data-grid-toolbar-cluster">
                   {enabled.filters ? (
                     <ToolbarButton
-                      label={labels["filters"] ?? formatLabel("grid.filters")}
+                      label={labels.filters}
                       icon={<GridIcon name="filter" />}
                       active={activeFilters.length > 0}
                       pressed={panel === "filters"}
@@ -807,7 +800,7 @@ export function DataGrid({
                   {enabled.columnVisibility ? (
                     <div className="relative" ref={columnsMenuRef}>
                       <ToolbarButton
-                        label={labels["columns"] ?? formatLabel("grid.columns")}
+                        label={labels.columns}
                         icon={<GridIcon name="columns" />}
                         pressed={panel === "columns"}
                         onClick={() => togglePanel("columns")}
@@ -854,9 +847,8 @@ export function DataGrid({
                     <ToolbarButton
                       label={
                         density === "comfortable"
-                          ? (labels["compact"] ?? formatLabel("grid.compact"))
-                          : (labels["comfortable"] ??
-                            formatLabel("grid.comfortable"))
+                          ? labels.compact
+                          : labels.comfortable
                       }
                       icon={
                         <GridIcon
@@ -874,7 +866,7 @@ export function DataGrid({
                   {enabled.export ? (
                     <div className="relative" ref={exportMenuRef}>
                       <ToolbarButton
-                        label={labels["export"] ?? formatLabel("grid.export")}
+                        label={labels.export}
                         icon={<GridIcon name="download" />}
                         pressed={panel === "export"}
                         onClick={() => togglePanel("export")}
@@ -906,10 +898,7 @@ export function DataGrid({
                   {hasMoreActions ? (
                     <div className="relative" ref={moreMenuRef}>
                       <ToolbarButton
-                        label={
-                          labels["moreActions"] ??
-                          formatLabel("grid.moreActions")
-                        }
+                        label={labels.moreActions}
                         icon={<GridIcon name="more" />}
                         pressed={panel === "more"}
                         onClick={() => togglePanel("more")}
@@ -965,7 +954,7 @@ export function DataGrid({
             <div className="agency-data-grid-filters no-print">
               <div className="agency-data-grid-filters-head">
                 <h3 className="agency-data-grid-filters-title">
-                  {labels["filters"] ?? formatLabel("grid.filters")}
+                  {labels.filters}
                 </h3>
                 <button
                   type="button"
@@ -975,7 +964,7 @@ export function DataGrid({
                     setPage(1);
                   }}
                 >
-                  {labels["resetFilters"] ?? formatLabel("grid.resetFilters")}
+                  {labels.resetFilters}
                 </button>
               </div>
               <div className="agency-data-grid-filters-grid">
@@ -993,10 +982,7 @@ export function DataGrid({
                           <input
                             className="field"
                             value={columnFilters[column.id] ?? ""}
-                            placeholder={
-                              labels["filterPlaceholder"] ??
-                              formatLabel("grid.filterPlaceholder")
-                            }
+                            placeholder={labels.filterPlaceholder}
                             onChange={(event) => {
                               setColumnFilters((current) => ({
                                 ...current,
@@ -1043,8 +1029,7 @@ export function DataGrid({
                   }}
                 >
                   <span>
-                    {labels["search"] ?? formatLabel("grid.search")}:{" "}
-                    {query.trim()}
+                    {labels.search}: {query.trim()}
                   </span>
                   <GridIcon name="close" className="h-3.5 w-3.5" />
                 </button>
@@ -1071,8 +1056,7 @@ export function DataGrid({
                   setPage(1);
                 }}
               >
-                {labels["clearAllFilters"] ??
-                  formatLabel("grid.clearAllFilters")}
+                {labels.clearAllFilters}
               </button>
             </div>
           ) : null}
@@ -1080,7 +1064,7 @@ export function DataGrid({
           {enabled.selection && selected.size ? (
             <div className="agency-data-grid-bulk no-print">
               <span className="agency-data-grid-bulk-count">
-                {formatLabel("grid.selected", { count: selected.size })}
+                {gridLabel(labels, "selected", { count: selected.size })}
               </span>
               <div className="agency-data-grid-bulk-actions">
                 {bulkActions}
@@ -1089,8 +1073,7 @@ export function DataGrid({
                   className="agency-button agency-button--ghost agency-button--sm"
                   onClick={clearSelection}
                 >
-                  {labels["clearSelection"] ??
-                    formatLabel("grid.clearSelection")}
+                  {labels.clearSelection}
                 </button>
               </div>
             </div>
@@ -1116,9 +1099,7 @@ export function DataGrid({
                       <GridCheckbox
                         checked={allPageSelected}
                         indeterminate={somePageSelected}
-                        label={
-                          labels["selectPage"] ?? formatLabel("grid.selectPage")
-                        }
+                        label={labels.selectPage}
                         onChange={toggleDisplayed}
                       />
                     </th>
@@ -1129,7 +1110,7 @@ export function DataGrid({
                       className="agency-data-grid-head agency-data-grid-head-num"
                     >
                       <span className="agency-data-grid-head-label">
-                        {labels["rowNumber"] ?? formatLabel("grid.rowNumber")}
+                        {labels.rowNumber}
                       </span>
                     </th>
                   ) : null}
@@ -1204,9 +1185,7 @@ export function DataGrid({
                       scope="col"
                       className="agency-data-grid-head agency-data-grid-head-action"
                     >
-                      <span className="agency-sr-only">
-                        {labels["actions"] ?? formatLabel("grid.actions")}
-                      </span>
+                      <span className="agency-sr-only">{labels.actions}</span>
                     </th>
                   ) : null}
                 </tr>
@@ -1249,10 +1228,7 @@ export function DataGrid({
                           >
                             <GridCheckbox
                               checked={isSelected}
-                              label={
-                                labels["selectRow"] ??
-                                formatLabel("grid.selectRow")
-                              }
+                              label={labels.selectRow}
                               onChange={() => toggleSelection(record.id)}
                             />
                           </td>
@@ -1312,12 +1288,8 @@ export function DataGrid({
                                   )}
                                   className="agency-data-grid-action"
                                   data-action="view"
-                                  aria-label={
-                                    labels["view"] ?? formatLabel("grid.view")
-                                  }
-                                  title={
-                                    labels["view"] ?? formatLabel("grid.view")
-                                  }
+                                  aria-label={labels.view}
+                                  title={labels.view}
                                 >
                                   <GridIcon name="view" />
                                 </LinkComponent>
@@ -1387,8 +1359,7 @@ export function DataGrid({
                               setPage(1);
                             }}
                           >
-                            {labels["clearAllFilters"] ??
-                              formatLabel("grid.clearAllFilters")}
+                            {labels.clearAllFilters}
                           </button>
                         ) : null}
                       </div>
@@ -1404,15 +1375,15 @@ export function DataGrid({
               <div className="agency-data-grid-range-group">
                 <p className="agency-data-grid-range">
                   {loading
-                    ? (labels["loading"] ?? formatLabel("common.loading"))
+                    ? labels.loading
                     : isFiltered && !serverMode
-                      ? formatLabel("grid.rangeFiltered", {
+                      ? gridLabel(labels, "rangeFiltered", {
                           from: rangeFrom,
                           to: rangeTo,
                           total: rangeTotal,
                           all: records.length,
                         })
-                      : formatLabel("grid.range", {
+                      : gridLabel(labels, "range", {
                           from: rangeFrom,
                           to: rangeTo,
                           total: rangeTotal,
@@ -1420,7 +1391,7 @@ export function DataGrid({
                 </p>
                 {!loading && totalPages > 1 ? (
                   <p className="agency-data-grid-page-label">
-                    {formatLabel("grid.page", {
+                    {gridLabel(labels, "page", {
                       page: safePage,
                       total: totalPages,
                     })}
@@ -1429,9 +1400,7 @@ export function DataGrid({
               </div>
               <div className="agency-data-grid-pagination">
                 <label className="agency-data-grid-page-size">
-                  <span>
-                    {labels["rowsPerPage"] ?? formatLabel("grid.rowsPerPage")}
-                  </span>
+                  <span>{labels.rowsPerPage}</span>
                   <DataGridSelect
                     value={String(effectivePageSize)}
                     disabled={loading}
@@ -1451,9 +1420,7 @@ export function DataGrid({
                     className="agency-data-grid-page-btn"
                     disabled={!canGoPrevious || loading}
                     onClick={() => pushPage(1)}
-                    aria-label={
-                      labels["firstPage"] ?? formatLabel("grid.firstPage")
-                    }
+                    aria-label={labels.firstPage}
                   >
                     <GridIcon name="first" />
                   </button>
@@ -1462,9 +1429,7 @@ export function DataGrid({
                     className="agency-data-grid-page-btn"
                     disabled={!canGoPrevious || loading}
                     onClick={() => pushPage(Math.max(1, safePage - 1))}
-                    aria-label={
-                      labels["previousPage"] ?? formatLabel("grid.previousPage")
-                    }
+                    aria-label={labels.previousPage}
                   >
                     <GridIcon name="prev" />
                   </button>
@@ -1499,9 +1464,7 @@ export function DataGrid({
                     className="agency-data-grid-page-btn"
                     disabled={!canGoNext || loading}
                     onClick={() => pushPage(Math.min(totalPages, safePage + 1))}
-                    aria-label={
-                      labels["nextPage"] ?? formatLabel("grid.nextPage")
-                    }
+                    aria-label={labels.nextPage}
                   >
                     <GridIcon name="next" />
                   </button>
@@ -1510,9 +1473,7 @@ export function DataGrid({
                     className="agency-data-grid-page-btn"
                     disabled={!canGoNext || loading}
                     onClick={() => pushPage(totalPages)}
-                    aria-label={
-                      labels["lastPage"] ?? formatLabel("grid.lastPage")
-                    }
+                    aria-label={labels.lastPage}
                   >
                     <GridIcon name="last" />
                   </button>
@@ -1526,9 +1487,7 @@ export function DataGrid({
                     }}
                   >
                     <label className="agency-data-grid-page-jump-label">
-                      <span className="agency-sr-only">
-                        {labels["goToPage"] ?? formatLabel("grid.goToPage")}
-                      </span>
+                      <span className="agency-sr-only">{labels.goToPage}</span>
                       <input
                         className="field agency-data-grid-page-jump-input"
                         type="number"
@@ -1537,9 +1496,7 @@ export function DataGrid({
                         inputMode="numeric"
                         value={pageJump}
                         disabled={loading}
-                        aria-label={
-                          labels["goToPage"] ?? formatLabel("grid.goToPage")
-                        }
+                        aria-label={labels.goToPage}
                         onChange={(event) => setPageJump(event.target.value)}
                         onBlur={submitPageJump}
                       />
@@ -1549,8 +1506,7 @@ export function DataGrid({
                       className="agency-button agency-button--ghost agency-button--sm agency-data-grid-page-jump-btn"
                       disabled={loading}
                     >
-                      {labels["goToPageAction"] ??
-                        formatLabel("grid.goToPageAction")}
+                      {labels.goToPageAction}
                     </button>
                   </form>
                 ) : null}

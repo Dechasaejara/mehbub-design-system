@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cx } from "@dechasaejara/utils";
 import { Button } from "../components/button.js";
+import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 import { LoadingIndicator } from "./loading.js";
 
 export type QueryErrorState = {
@@ -12,16 +15,17 @@ export type QueryErrorState = {
 export function PageErrorState({
   error,
   onRetry,
-  retryLabel = "Try again",
+  retryLabel,
 }: {
   error: QueryErrorState;
   onRetry?: () => void;
   retryLabel?: string;
 }) {
+  const { t } = useAgencyIntl();
   return (
     <div className="agency-admin-page-error" role="alert">
       <h2 className="agency-admin-page-error-title">
-        {error.title ?? "Something went wrong"}
+        {error.title ?? t("admin.errorTitle")}
       </h2>
       <p className="agency-admin-page-error-message">{error.message}</p>
       {error.details?.length ? (
@@ -33,7 +37,7 @@ export function PageErrorState({
       ) : null}
       {onRetry ? (
         <Button type="button" variant="secondary" size="sm" onClick={onRetry}>
-          {retryLabel}
+          {retryLabel ?? t("admin.errorRetry")}
         </Button>
       ) : null}
     </div>
@@ -99,12 +103,13 @@ export function ListGridSkeleton({ label = "Loading" }: { label?: string }) {
   );
 }
 
-export function PageLoadingState({ label = "Loading…" }: { label?: string }) {
+export function PageLoadingState({ label }: { label?: string }) {
+  const { t } = useAgencyIntl();
   return (
     <LoadingIndicator
       layout="centered"
       size="lg"
-      label={label}
+      label={label ?? t("common.loading")}
       className="agency-admin-page-loading"
     />
   );
