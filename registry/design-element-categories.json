@@ -49,6 +49,13 @@
       "icon": "inventory",
       "order": 7,
       "description": "Spacing and alignment primitives"
+    },
+    {
+      "id": "data-display",
+      "label": "Data display",
+      "icon": "record",
+      "order": 8,
+      "description": "Tables, lists, and dense record views"
     }
   ]
 }
