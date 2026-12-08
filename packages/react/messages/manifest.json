@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "catalog": {
+    "en": "./en.json",
+    "am": "./am.json"
+  },
+  "components": [
+    {
+      "name": "DataGrid",
+      "slug": "data-grid",
+      "file": "./components/data-grid.json",
+      "registryCategory": "data-display"
+    },
+    {
+      "name": "Admin UI",
+      "slug": "admin-ui",
+      "file": "./components/admin-ui.json",
+      "registryCategory": "layout"
+    }
+  ]
+}

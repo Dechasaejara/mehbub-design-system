@@ -11,6 +11,7 @@ export {
   useAgencyIntl,
   defineAgencyMessages,
   enMessages,
+  amMessages,
   amMessagesExample,
   deepMergeMessages,
   mergeLocaleCatalog,

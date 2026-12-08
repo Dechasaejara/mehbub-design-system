@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { enMessages } from "./messages/en.js";
+import enLocale from "./messages/locales/en.json";
 import { deepMergeMessages } from "./merge.js";
 import { translate } from "./translate.js";
 import { defineAgencyMessages } from "./AgencyIntlProvider.js";
 
 describe("Agency intl", () => {
+  it("loads en from JSON catalog", () => {
+    expect(enMessages).toEqual(enLocale);
+  });
+
   it("interpolates variables", () => {
     expect(
       translate(enMessages, enMessages, "grid.recordCount", { count: 3 }),

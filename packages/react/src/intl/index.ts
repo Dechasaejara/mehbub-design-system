@@ -5,7 +5,7 @@ export {
   type AgencyIntlContextValue,
 } from "./AgencyIntlProvider.js";
 export { enMessages } from "./messages/en.js";
-export { amMessagesExample } from "./messages/am.example.js";
+export { amMessages, amMessagesExample } from "./messages/am.example.js";
 export type {
   AgencyMessages,
   AgencyMessageKey,

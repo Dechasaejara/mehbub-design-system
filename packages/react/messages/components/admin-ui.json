@@ -1,0 +1,36 @@
+{
+  "component": "Admin UI",
+  "slug": "admin-ui",
+  "description": "Page errors, loading, and status chrome for admin layout primitives.",
+  "namespaces": ["admin", "common.loading", "common.status"],
+  "components": [
+    "AdminPageHeader",
+    "AdminStatusBadge",
+    "LoadingIndicator",
+    "PageErrorState",
+    "PageListShell",
+    "DetailLayout"
+  ],
+  "en": {
+    "common": {
+      "loading": "Loading…",
+      "status": "Status"
+    },
+    "admin": {
+      "errorTitle": "Something went wrong",
+      "errorRetry": "Try again",
+      "sectionUnavailable": "This section is unavailable."
+    }
+  },
+  "am": {
+    "common": {
+      "loading": "እየተጫነ ነው…",
+      "status": "ሁኔታ"
+    },
+    "admin": {
+      "errorTitle": "ችግር ተፈጥሯል",
+      "errorRetry": "እንደገና ሞክር",
+      "sectionUnavailable": "ይህ ውሂብ ሊጫን አልቻለም።"
+    }
+  }
+}

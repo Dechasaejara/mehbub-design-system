@@ -17,13 +17,16 @@
   "types": "./dist/esm/index.d.ts",
   "files": [
     "dist",
-    "styles.css"
+    "messages",
+    "styles.css",
+    "data-grid.css",
+    "admin-ui.css"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
+    "build": "node ../../scripts/sync-react-messages.mjs && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
@@ -36,6 +39,13 @@
       "require": "./dist/cjs/index.js"
     },
     "./styles.css": "./styles.css",
+    "./data-grid.css": "./data-grid.css",
+    "./admin-ui.css": "./admin-ui.css",
+    "./messages/en.json": "./messages/en.json",
+    "./messages/am.json": "./messages/am.json",
+    "./messages/manifest.json": "./messages/manifest.json",
+    "./messages/components/data-grid.json": "./messages/components/data-grid.json",
+    "./messages/components/admin-ui.json": "./messages/components/admin-ui.json",
     "./experimental": {
       "types": "./dist/esm/experimental.d.ts",
       "import": "./dist/esm/experimental.js",
