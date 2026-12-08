@@ -96,7 +96,7 @@ pnpm changeset        # when publishable packages change
 git push -u origin HEAD
 ```
 
-After the PR merges to `main`, `ci.yml` / `release.yml` / `docs.yml` validate, publish `@dechasaejara/*` (needs Actions secret `NODE_AUTH_TOKEN`), and deploy the dashboard studio.
+After the PR merges to `main`, `ci.yml` validates and `docs.yml` deploys the studio. Package publish is **manual**: **Actions → Release packages → Run workflow**, or `pnpm release:publish` (needs `NODE_AUTH_TOKEN`).
 
 Agent-oriented map: [`AGENTS.md`](./AGENTS.md).
 

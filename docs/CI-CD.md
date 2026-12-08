@@ -6,18 +6,17 @@ Cloud agents and local developers share this pipeline: **PR → merge to GitHub 
 
 Installs with a frozen lockfile, then runs format check, lint, typecheck, tests, builds, token validation, dependency boundary checks, stale-reference checks, SemVer surface checks, package validation, docs build, and uploads a build report. Never publishes packages.
 
-## Releases (`release.yml`)
+## Releases (`release.yml`) — manual only
 
-On every `main` push (and manual **Run workflow**):
+**Does not run on push to `main`.** Trigger with **Actions → Release packages → Run workflow** (`workflow_dispatch`):
 
 1. Runs build, test, typecheck, and lint.
-2. Applies pending Changesets (`pnpm version-packages`) when `.changeset/*.md` files exist.
-3. Publishes `@dechasaejara/*` to GitHub Packages with repository secret **`NODE_AUTH_TOKEN`**.
-4. Commits `chore: release packages` when versions changed and pushes tags.
+2. Validates repository secret **`NODE_AUTH_TOKEN`** is a `ghp_…` / `github_pat_…` PAT.
+3. Applies pending Changesets (`pnpm version-packages`) when `.changeset/*.md` files exist.
+4. Re-validates after a version bump, then publishes `@dechasaejara/*` to GitHub Packages.
+5. Commits `chore: release packages` when versions changed and pushes tags.
 
-Requires the `NODE_AUTH_TOKEN` repository secret with `write:packages` and `read:packages`. Do not expect `GITHUB_TOKEN` alone to work here (403 `read_package`).
-
-If publish was failing and you just added the secret, use **Actions → Release packages → Run workflow** so pending Changesets ship without another code push.
+Local equivalent: `pnpm release:publish` (see [`RELEASES.md`](./RELEASES.md)).
 
 ## Sites (`docs.yml`)
 
