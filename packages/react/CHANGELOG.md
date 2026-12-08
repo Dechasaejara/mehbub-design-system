@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.7.1
+
+### Patch Changes
+
+- c00458a: Publish shipped `messages/*.json` locale catalogs and `amMessages` export on npm.
+
 ## 0.7.0
 
 ### Minor Changes
