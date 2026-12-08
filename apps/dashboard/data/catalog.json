@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T11:59:24.902Z",
-  "reactVersion": "0.6.0",
+  "generatedAt": "2026-12-08T12:22:33.867Z",
+  "reactVersion": "0.7.0",
   "componentCount": 31,
   "packageCount": 10,
   "components": [
@@ -9,15 +9,12 @@
       "name": "Button",
       "category": "actions",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Primary, secondary, and tertiary action control",
       "slug": "button",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Actions",
       "categoryIcon": "line"
     },
@@ -25,15 +22,12 @@
       "name": "Card",
       "category": "containers",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Scannable container for related content and actions",
       "slug": "card",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Containers",
       "categoryIcon": "record"
     },
@@ -41,15 +35,12 @@
       "name": "Input",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react",
-        "react-native"
-      ],
+      "platforms": ["react", "react-native"],
       "since": "0.1.0",
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -57,14 +48,12 @@
       "name": "Checkbox",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Multiple independent options",
       "slug": "checkbox",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -72,14 +61,12 @@
       "name": "RadioGroup",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Single choice from mutually exclusive options",
       "slug": "radio-group",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -87,14 +74,12 @@
       "name": "Switch",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Immediate on/off toggle",
       "slug": "switch",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -102,14 +87,12 @@
       "name": "DropdownMenu",
       "category": "actions",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Choice or action list on click",
       "slug": "dropdown-menu",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Actions",
       "categoryIcon": "line"
     },
@@ -117,14 +100,12 @@
       "name": "Dialog",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Modal focus for confirmation or critical tasks",
       "slug": "dialog",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Overlays",
       "categoryIcon": "shield"
     },
@@ -132,14 +113,12 @@
       "name": "ProgressIndicator",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Task completion or loading status",
       "slug": "progress-indicator",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -147,14 +126,12 @@
       "name": "Tooltip",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.3.0",
       "description": "Brief helper text on hover or focus",
       "slug": "tooltip",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Overlays",
       "categoryIcon": "shield"
     },
@@ -162,13 +139,11 @@
       "name": "Avatar",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "avatar",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -176,13 +151,11 @@
       "name": "Badge",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "badge",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -190,13 +163,11 @@
       "name": "Tag",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "tag",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -204,13 +175,11 @@
       "name": "InlineMessage",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "inline-message",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -218,13 +187,11 @@
       "name": "Stack",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "stack",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -232,13 +199,11 @@
       "name": "Inline",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.1.0",
       "slug": "inline",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -246,14 +211,12 @@
       "name": "PageFrame",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Standard admin page shell with title and actions",
       "slug": "page-frame",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -261,14 +224,12 @@
       "name": "SectionPanel",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Card section with eyebrow, title, and actions",
       "slug": "section-panel",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -276,14 +237,12 @@
       "name": "PageSection",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Grouped page block with optional stats",
       "slug": "page-section",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -291,14 +250,12 @@
       "name": "FieldGroup",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Label, control, hint, and error grouping",
       "slug": "field-group",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -306,14 +263,12 @@
       "name": "LayoutGrid",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "12-column responsive layout grid",
       "slug": "layout-grid",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -321,14 +276,12 @@
       "name": "Accordion",
       "category": "containers",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Expandable sections for dense admin views",
       "slug": "accordion",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Containers",
       "categoryIcon": "record"
     },
@@ -336,14 +289,12 @@
       "name": "FormErrors",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Validation summary for forms",
       "slug": "form-errors",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -351,14 +302,12 @@
       "name": "SwitchField",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Switch with label and description row",
       "slug": "switch-field",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Form controls",
       "categoryIcon": "edit"
     },
@@ -366,14 +315,12 @@
       "name": "DataGrid",
       "category": "data-display",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Admin data table with search, filters, sorting, pagination, and export",
       "slug": "data-grid",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Data display",
       "categoryIcon": "record"
     },
@@ -381,14 +328,12 @@
       "name": "AdminPageHeader",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "List and record page titles with status, meta, and actions",
       "slug": "admin-page-header",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -396,14 +341,12 @@
       "name": "PageListShell",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Standard list page body with toolbar panel",
       "slug": "page-list-shell",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -411,14 +354,12 @@
       "name": "DetailLayout",
       "category": "layout",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Record detail main/aside layout with panels",
       "slug": "detail-layout",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
     },
@@ -426,14 +367,12 @@
       "name": "AdminStatusBadge",
       "category": "identity",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Workflow status pill with tone mapping",
       "slug": "admin-status-badge",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Identity & labels",
       "categoryIcon": "users"
     },
@@ -441,14 +380,12 @@
       "name": "LoadingIndicator",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Inline and centered loading spinner with label",
       "slug": "loading-indicator",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     },
@@ -456,14 +393,12 @@
       "name": "PageErrorState",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": [
-        "react"
-      ],
+      "platforms": ["react"],
       "since": "0.4.0",
       "description": "Full-page and section error surfaces for query failures",
       "slug": "page-error-state",
       "package": "@dechasaejara/react",
-      "packageVersion": "0.6.0",
+      "packageVersion": "0.7.0",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
     }
@@ -480,15 +415,12 @@
           "name": "Button",
           "category": "actions",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Primary, secondary, and tertiary action control",
           "slug": "button",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Actions",
           "categoryIcon": "line"
         },
@@ -496,14 +428,12 @@
           "name": "DropdownMenu",
           "category": "actions",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Choice or action list on click",
           "slug": "dropdown-menu",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Actions",
           "categoryIcon": "line"
         }
@@ -520,15 +450,12 @@
           "name": "Input",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Captures text, numbers, passwords, search queries, or dates",
           "slug": "input",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -536,14 +463,12 @@
           "name": "Checkbox",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Multiple independent options",
           "slug": "checkbox",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -551,14 +476,12 @@
           "name": "RadioGroup",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Single choice from mutually exclusive options",
           "slug": "radio-group",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -566,14 +489,12 @@
           "name": "Switch",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Immediate on/off toggle",
           "slug": "switch",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -581,14 +502,12 @@
           "name": "FieldGroup",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Label, control, hint, and error grouping",
           "slug": "field-group",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         },
@@ -596,14 +515,12 @@
           "name": "SwitchField",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Switch with label and description row",
           "slug": "switch-field",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
         }
@@ -620,14 +537,12 @@
           "name": "Dialog",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Modal focus for confirmation or critical tasks",
           "slug": "dialog",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Overlays",
           "categoryIcon": "shield"
         },
@@ -635,14 +550,12 @@
           "name": "Tooltip",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Brief helper text on hover or focus",
           "slug": "tooltip",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Overlays",
           "categoryIcon": "shield"
         }
@@ -659,15 +572,12 @@
           "name": "Card",
           "category": "containers",
           "maturity": "stable",
-          "platforms": [
-            "react",
-            "react-native"
-          ],
+          "platforms": ["react", "react-native"],
           "since": "0.1.0",
           "description": "Scannable container for related content and actions",
           "slug": "card",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Containers",
           "categoryIcon": "record"
         },
@@ -675,14 +585,12 @@
           "name": "Accordion",
           "category": "containers",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Expandable sections for dense admin views",
           "slug": "accordion",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Containers",
           "categoryIcon": "record"
         }
@@ -699,14 +607,12 @@
           "name": "ProgressIndicator",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.3.0",
           "description": "Task completion or loading status",
           "slug": "progress-indicator",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         },
@@ -714,13 +620,11 @@
           "name": "InlineMessage",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "inline-message",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         },
@@ -728,14 +632,12 @@
           "name": "FormErrors",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Validation summary for forms",
           "slug": "form-errors",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         },
@@ -743,14 +645,12 @@
           "name": "LoadingIndicator",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Inline and centered loading spinner with label",
           "slug": "loading-indicator",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         },
@@ -758,14 +658,12 @@
           "name": "PageErrorState",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Full-page and section error surfaces for query failures",
           "slug": "page-error-state",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Status & feedback",
           "categoryIcon": "alert"
         }
@@ -782,13 +680,11 @@
           "name": "Avatar",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "avatar",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         },
@@ -796,13 +692,11 @@
           "name": "Badge",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "badge",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         },
@@ -810,13 +704,11 @@
           "name": "Tag",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "tag",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         },
@@ -824,14 +716,12 @@
           "name": "AdminStatusBadge",
           "category": "identity",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Workflow status pill with tone mapping",
           "slug": "admin-status-badge",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Identity & labels",
           "categoryIcon": "users"
         }
@@ -848,13 +738,11 @@
           "name": "Stack",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "stack",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -862,13 +750,11 @@
           "name": "Inline",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.1.0",
           "slug": "inline",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -876,14 +762,12 @@
           "name": "PageFrame",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Standard admin page shell with title and actions",
           "slug": "page-frame",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -891,14 +775,12 @@
           "name": "SectionPanel",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Card section with eyebrow, title, and actions",
           "slug": "section-panel",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -906,14 +788,12 @@
           "name": "PageSection",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Grouped page block with optional stats",
           "slug": "page-section",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -921,14 +801,12 @@
           "name": "LayoutGrid",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "12-column responsive layout grid",
           "slug": "layout-grid",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -936,14 +814,12 @@
           "name": "AdminPageHeader",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "List and record page titles with status, meta, and actions",
           "slug": "admin-page-header",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -951,14 +827,12 @@
           "name": "PageListShell",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Standard list page body with toolbar panel",
           "slug": "page-list-shell",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         },
@@ -966,14 +840,12 @@
           "name": "DetailLayout",
           "category": "layout",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Record detail main/aside layout with panels",
           "slug": "detail-layout",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
         }
@@ -990,14 +862,12 @@
           "name": "DataGrid",
           "category": "data-display",
           "maturity": "stable",
-          "platforms": [
-            "react"
-          ],
+          "platforms": ["react"],
           "since": "0.4.0",
           "description": "Admin data table with search, filters, sorting, pagination, and export",
           "slug": "data-grid",
           "package": "@dechasaejara/react",
-          "packageVersion": "0.6.0",
+          "packageVersion": "0.7.0",
           "categoryLabel": "Data display",
           "categoryIcon": "record"
         }
@@ -1032,7 +902,7 @@
     },
     {
       "name": "@dechasaejara/react",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "directory": "packages/react"
     },
     {
