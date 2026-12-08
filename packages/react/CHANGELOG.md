@@ -5,6 +5,7 @@
 ### Minor Changes
 
 - Consolidate shell, data-grid, and admin-ui CSS into a single bundled `styles.css`. Remove separate CSS package exports; consumers should import only `@dechasaejara/react/styles.css`.
+- 8a4db91: Ship component translation JSON catalogs (`messages/en.json`, `am.json`, per-component slices) and export `amMessages` for AgencyIntl.
 
 ## 0.6.0
 
