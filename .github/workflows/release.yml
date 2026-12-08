@@ -1,7 +1,6 @@
 name: Release packages
+# Manual only — never auto-publish on push/merge to main.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +13,6 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Skip the follow-up commit this job creates after version + publish (avoids a second run).
-    if: "${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: release packages') }}"
     permissions:
       contents: write
       packages: write
@@ -29,6 +26,7 @@ jobs:
           fetch-depth: 0
           # Needed so the release commit can push back to main.
           persist-credentials: true
+          ref: main
 
       - uses: pnpm/action-setup@v4
         with:
@@ -43,8 +41,46 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Validate
+      - name: Validate (build, test, typecheck, lint)
         run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
+
+      - name: Verify GitHub Packages token
+        run: |
+          # Trim accidental whitespace/newlines from secret paste.
+          NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          export NODE_AUTH_TOKEN
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Missing repository secret NODE_AUTH_TOKEN."
+            echo "Add it under Repo → Settings → Secrets and variables → Actions (not Environments / Dependabot-only)."
+            echo "Value must be a classic PAT starting with ghp_ (or fine-grained github_pat_)."
+            echo "Scopes: read:packages, write:packages, repo. Paste the token only — not NODE_AUTH_TOKEN=ghp_…"
+            exit 1
+          fi
+          prefix="$(printf '%s' "$NODE_AUTH_TOKEN" | cut -c1-4)"
+          echo "Secret present (prefix ${prefix}…, length ${#NODE_AUTH_TOKEN})."
+          if printf '%s' "$NODE_AUTH_TOKEN" | grep -q '='; then
+            echo "::error::NODE_AUTH_TOKEN looks like KEY=value. Paste only the token (ghp_…), not NODE_AUTH_TOKEN=ghp_…."
+            exit 1
+          fi
+          case "$NODE_AUTH_TOKEN" in
+            ghp_*|github_pat_*) ;;
+            *)
+              echo "::error::NODE_AUTH_TOKEN prefix '${prefix}' is not a valid GitHub Packages PAT."
+              echo "Expected classic PAT ghp_… or fine-grained github_pat_… with read:packages, write:packages, repo."
+              echo "Do not paste an npm token, OAuth token, placeholder, or KEY=value line."
+              exit 1
+              ;;
+          esac
+          if ! npm_out="$(npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com 2>&1)"; then
+            echo "::error::NODE_AUTH_TOKEN cannot access @dechasaejara/* on GitHub Packages."
+            echo "$npm_out"
+            echo "Use a classic PAT (ghp_…) with read:packages, write:packages, and repo."
+            echo "401 → invalid/expired token. 403 read_package → missing read:packages."
+            exit 1
+          fi
+          echo "GitHub Packages auth OK (saw @dechasaejara/utils@$npm_out)."
+          # Persist trimmed token for the publish step.
+          echo "NODE_AUTH_TOKEN=$NODE_AUTH_TOKEN" >> "$GITHUB_ENV"
 
       - name: Apply Changesets (bump versions on main)
         id: version
@@ -62,52 +98,11 @@ jobs:
 
       - name: Rebuild after version bump
         if: steps.version.outputs.versioned == 'true'
-        run: pnpm build
-
-      - name: Verify GitHub Packages token
-        run: |
-          # Trim accidental whitespace/newlines from secret paste (common 401 cause).
-          NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-          export NODE_AUTH_TOKEN
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::Missing repository secret NODE_AUTH_TOKEN."
-            echo "Add it under Repo → Settings → Secrets and variables → Actions (not Environments / Dependabot-only)."
-            echo "Classic PAT scopes: read:packages, write:packages, repo (same value as local .env)."
-            echo "Then re-run: Actions → Release packages → Run workflow."
-            exit 1
-          fi
-          prefix="$(printf '%s' "$NODE_AUTH_TOKEN" | cut -c1-4)"
-          echo "Secret present (prefix ${prefix}…, length ${#NODE_AUTH_TOKEN})."
-          if printf '%s' "$NODE_AUTH_TOKEN" | grep -q '='; then
-            echo "::error::NODE_AUTH_TOKEN looks like KEY=value. Paste only the token (ghp_…), not NODE_AUTH_TOKEN=ghp_…."
-            exit 1
-          fi
-          case "$NODE_AUTH_TOKEN" in
-            ghp_*|github_pat_*|gho_*|ghu_*) ;;
-            *)
-              echo "::error::NODE_AUTH_TOKEN prefix '${prefix}' is not a GitHub token."
-              echo "Expected classic PAT ghp_… (recommended), fine-grained github_pat_…, or gho_/ghu_ from gh auth."
-              echo "Do not paste an npm token, placeholder, or unrelated secret."
-              echo "Update: Repo → Settings → Secrets and variables → Actions → NODE_AUTH_TOKEN"
-              exit 1
-              ;;
-          esac
-          if ! npm_out="$(npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com 2>&1)"; then
-            echo "::error::NODE_AUTH_TOKEN cannot access @dechasaejara/* on GitHub Packages."
-            echo "$npm_out"
-            echo "Use a classic PAT with read:packages, write:packages, and repo."
-            echo "401 unauthenticated → invalid/expired token, wrong secret location, or paste corruption."
-            echo "403 read_package → missing read:packages on the PAT."
-            exit 1
-          fi
-          echo "GitHub Packages auth OK (saw @dechasaejara/utils@$npm_out)."
+        run: pnpm build && pnpm test && pnpm typecheck
 
       - name: Publish to GitHub Packages
         id: publish
-        run: |
-          NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-          export NODE_AUTH_TOKEN
-          pnpm release
+        run: pnpm release
 
       - name: Commit version and changelog updates
         if: steps.version.outputs.versioned == 'true'
@@ -126,11 +121,11 @@ jobs:
         if: always()
         run: |
           {
-            echo "## Package release"
+            echo "## Package release (manual)"
             echo
+            echo "- Trigger: \`workflow_dispatch\` only (no publish on push to main)"
             echo "- Registry: \`https://npm.pkg.github.com\`"
             echo "- Scope: \`@dechasaejara\`"
             echo "- Commit: \`${{ github.sha }}\`"
-            echo "- Event: \`${{ github.event_name }}\`"
             echo "- Version bump from Changesets: \`${{ steps.version.outputs.versioned }}\`"
           } >> "$GITHUB_STEP_SUMMARY"

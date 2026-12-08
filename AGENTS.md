@@ -2,7 +2,7 @@
 
 This repo is the source of truth for Mehbub Design System. Use **GitHub** (`origin`) for push, pull, and CI — not a second remote.
 
-**Primary flow is cloud (and local) branch → PR → `main`.** Do not treat direct local publishes as the normal release path. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
+**Primary flow is cloud (and local) branch → PR → `main`.** Package publish is **manual only** (`workflow_dispatch` or `pnpm release:publish`) — never automatic on merge. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
 
 ## Environment
 
@@ -46,11 +46,11 @@ Mature components use **`/components/[slug]/`** as the studio (not a separate pl
 
 ## Publish paths
 
-| What                      | How                                                                 |
-| ------------------------- | ------------------------------------------------------------------- |
-| **Studio (GitHub Pages)** | Merge/push to `main` → `.github/workflows/docs.yml`                 |
-| **npm `@dechasaejara/*`** | Changeset on the PR → merge to `main` → `release.yml` (Actions PAT) |
-| **PR validation**         | `ci.yml` on every PR and `main` push                                |
+| What                      | How                                                                      |
+| ------------------------- | ------------------------------------------------------------------------ |
+| **Studio (GitHub Pages)** | Merge/push to `main` → `.github/workflows/docs.yml`                      |
+| **npm `@dechasaejara/*`** | Changeset on PR → merge `main` → **Actions → Release packages** (manual) |
+| **PR validation**         | `ci.yml` on every PR and `main` push                                     |
 
 See `docs/CI-CD.md` and `docs/CLOUD-DEVELOPMENT.md`.
 

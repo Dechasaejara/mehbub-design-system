@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * Push a feature branch (or main) after local validation.
+ * Does NOT publish packages — publishing is manual only:
+ *   Actions → Release packages → Run workflow
+ *   or: pnpm release:publish (on main, with .env NODE_AUTH_TOKEN)
+ */
 import { execSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -43,14 +49,16 @@ try {
   const branch = git("branch --show-current");
   if (branch !== "main") {
     console.log(
-      `Pushing ${branch}. Open/merge a PR into main so release.yml can publish (needs Actions secret NODE_AUTH_TOKEN).`,
+      `Pushing ${branch}. After the PR merges to main, publish manually:`,
     );
+    console.log("  Actions → Release packages → Run workflow");
+    console.log("  or: pnpm release:publish");
     run(`git push -u origin ${branch}`);
     process.exit(0);
   }
 
   console.log(
-    "Pushing main. release.yml will bump versions and publish @dechasaejara/* when NODE_AUTH_TOKEN is set.",
+    "Pushing main. Packages are NOT auto-published; run Actions → Release packages → Run workflow when ready.",
   );
   run("git push origin main");
 } catch (error) {
