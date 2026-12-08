@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.6.0
+
+### Minor Changes
+
+- 1ff8fe0: Add AgencyIntlProvider with English defaults, DataGrid/admin-ui intl integration, and I18N docs for extensible locales.
+
 ## 0.5.0
 
 ### Minor Changes
