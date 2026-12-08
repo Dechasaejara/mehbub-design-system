@@ -87,7 +87,7 @@ const versionDrift = rows.filter((r) => r.status.startsWith("local "));
 
 if (pendingPublish.length) {
   console.log(
-    `\n${pendingPublish.length} package(s) not on registry yet (add a Changeset, commit, then pnpm ship):`,
+    `\n${pendingPublish.length} package(s) not on registry yet (Changeset + pnpm ship, then pnpm release:publish):`,
   );
   for (const row of pendingPublish) {
     console.log(`  - ${row.name}@${row.local}`);

@@ -2,16 +2,16 @@
 
 This repo is the source of truth for Mehbub Design System. Use **GitHub** (`origin`) for push, pull, and CI — not a second remote.
 
-**Primary flow is cloud (and local) branch → PR → `main`.** Package publish is **manual only** (`workflow_dispatch` or `pnpm release:publish`) — never automatic on merge. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
+**Primary flow is direct-to-`main`:** commit, validate (`pnpm ship` / test+build), push `origin/main` — no PR management. Package publish is **manual only** (`workflow_dispatch` or `pnpm release:publish`) — never automatic on push. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
 
 ## Environment
 
 - Node 20+ (CI uses 22), pnpm 9+ (`corepack enable`)
 - Install: `pnpm install`
 - Dev studio: `pnpm run dev` → dashboard only (`apps/dashboard`)
-- Before pushing a PR: `pnpm test && pnpm build` (matches `ci.yml`)
+- Before pushing `main`: `pnpm test && pnpm build` (or `pnpm ship`)
 
-Secrets: never commit `.env` or tokens. Package publish on `main` requires the repository Actions secret **`NODE_AUTH_TOKEN`** (classic PAT with `read:packages`, `write:packages`, `repo`). `GITHUB_TOKEN` alone gets `403 read_package` on this registry.
+Secrets: never commit `.env` or tokens. Package publish requires Actions secret **`NODE_AUTH_TOKEN`** as raw `ghp_…` (`read:packages`, `write:packages`, `repo`).
 
 ## Layout (high signal)
 
@@ -46,19 +46,20 @@ Mature components use **`/components/[slug]/`** as the studio (not a separate pl
 
 ## Publish paths
 
-| What                      | How                                                                      |
-| ------------------------- | ------------------------------------------------------------------------ |
-| **Studio (GitHub Pages)** | Merge/push to `main` → `.github/workflows/docs.yml`                      |
-| **npm `@dechasaejara/*`** | Changeset on PR → merge `main` → **Actions → Release packages** (manual) |
-| **PR validation**         | `ci.yml` on every PR and `main` push                                     |
+| What                      | How                                                               |
+| ------------------------- | ----------------------------------------------------------------- |
+| **Studio (GitHub Pages)** | Push to `main` → `.github/workflows/docs.yml`                     |
+| **npm `@dechasaejara/*`** | Changeset → push `main` → **Actions → Release packages** (manual) |
+| **CI validation**         | `ci.yml` on `main` push (and any PRs if opened)                   |
 
 See `docs/CI-CD.md` and `docs/CLOUD-DEVELOPMENT.md`.
 
 ## Agent conventions
 
-- Work on a feature branch; open/update a PR into `main` (do not push package releases from the agent laptop path)
+- Commit on `main` (or a short-lived branch) and **push directly to `main`** after tests; do not open PRs for normal work
 - Include a Changeset whenever a publishable `@dechasaejara/*` package changes
+- Do not auto-publish; leave package release to `workflow_dispatch` / `pnpm release:publish`
 - Minimal diffs; match existing patterns in adjacent files
 - Token-driven styles; no hardcoded client brands in shared packages
 - Do not amend published commits unless the user asks
-- Commit with coherent messages; push the feature branch and keep the PR current
+- Commit with coherent messages; `pnpm ship` or `git push origin main` when ready
