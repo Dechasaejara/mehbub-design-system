@@ -20,6 +20,9 @@ jobs:
       contents: write
       packages: write
       id-token: write
+    env:
+      # Available to setup-node registry auth and all later steps.
+      NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,33 +65,42 @@ jobs:
         run: pnpm build
 
       - name: Verify GitHub Packages token
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
         run: |
+          # Trim accidental whitespace/newlines from secret paste (common 401 cause).
+          NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          export NODE_AUTH_TOKEN
           if [ -z "$NODE_AUTH_TOKEN" ]; then
             echo "::error::Missing repository secret NODE_AUTH_TOKEN."
-            echo "Cloud / CI publish cannot use GITHUB_TOKEN alone (GitHub Packages returns 403 read_package)."
-            echo "Add the same classic PAT you use locally in .env:"
-            echo "  Repo → Settings → Secrets and variables → Actions → New repository secret"
-            echo "  Name: NODE_AUTH_TOKEN"
-            echo "  Scopes: read:packages, write:packages, repo"
-            echo "Then re-run this workflow (Actions → Release packages → Run workflow)."
+            echo "Add it under Repo → Settings → Secrets and variables → Actions (not Environments / Dependabot-only)."
+            echo "Classic PAT scopes: read:packages, write:packages, repo (same value as local .env)."
+            echo "Then re-run: Actions → Release packages → Run workflow."
             exit 1
           fi
+          case "$NODE_AUTH_TOKEN" in
+            ghp_*|github_pat_*) ;;
+            *)
+              echo "::error::NODE_AUTH_TOKEN does not look like a GitHub PAT (expected ghp_… or github_pat_…)."
+              echo "Regenerate a classic PAT and update the Actions repository secret."
+              exit 1
+              ;;
+          esac
+          echo "Secret present (prefix $(printf '%s' "$NODE_AUTH_TOKEN" | cut -c1-4)…, length ${#NODE_AUTH_TOKEN})."
           if ! npm_out="$(npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com 2>&1)"; then
             echo "::error::NODE_AUTH_TOKEN cannot access @dechasaejara/* on GitHub Packages."
             echo "$npm_out"
             echo "Use a classic PAT with read:packages, write:packages, and repo."
-            echo "401 unauthenticated → token invalid/expired/wrong type. 403 read_package → missing read:packages."
+            echo "401 unauthenticated → invalid/expired token, wrong secret location, or paste corruption."
+            echo "403 read_package → missing read:packages on the PAT."
             exit 1
           fi
           echo "GitHub Packages auth OK (saw @dechasaejara/utils@$npm_out)."
 
       - name: Publish to GitHub Packages
         id: publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
-        run: pnpm release
+        run: |
+          NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          export NODE_AUTH_TOKEN
+          pnpm release
 
       - name: Commit version and changelog updates
         if: steps.version.outputs.versioned == 'true'
