@@ -2,7 +2,9 @@
 
 ## Branches and pull requests
 
-Use `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests focused and include screenshots for visual changes.
+**Cloud development is the primary flow:** work on a branch, open a PR into `main`, let CI validate, then merge. Packages publish from `main` via Actions (see [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md)).
+
+Use `cursor/`, `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests focused and include screenshots for visual changes. Prefer not to push package releases from a laptop; fix the Actions `NODE_AUTH_TOKEN` secret instead.
 
 ## Component checklist
 

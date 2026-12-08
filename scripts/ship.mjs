@@ -42,13 +42,15 @@ try {
 
   const branch = git("branch --show-current");
   if (branch !== "main") {
-    console.log(`Pushing ${branch} only. Merge to main for automatic publish.`);
+    console.log(
+      `Pushing ${branch}. Open/merge a PR into main so release.yml can publish (needs Actions secret NODE_AUTH_TOKEN).`,
+    );
     run(`git push -u origin ${branch}`);
     process.exit(0);
   }
 
   console.log(
-    "Pushing main. The release workflow will bump versions, publish @dechasaejara/*, and push chore: release packages.",
+    "Pushing main. release.yml will bump versions and publish @dechasaejara/* when NODE_AUTH_TOKEN is set.",
   );
   run("git push origin main");
 } catch (error) {

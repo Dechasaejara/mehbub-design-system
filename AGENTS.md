@@ -2,14 +2,16 @@
 
 This repo is the source of truth for Mehbub Design System. Use **GitHub** (`origin`) for push, pull, and CI — not a second remote.
 
+**Primary flow is cloud (and local) branch → PR → `main`.** Do not treat direct local publishes as the normal release path. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
+
 ## Environment
 
 - Node 20+ (CI uses 22), pnpm 9+ (`corepack enable`)
 - Install: `pnpm install`
 - Dev studio: `pnpm run dev` → dashboard only (`apps/dashboard`)
-- Before pushing: `pnpm test && pnpm build` (matches `ci.yml`)
+- Before pushing a PR: `pnpm test && pnpm build` (matches `ci.yml`)
 
-Secrets: never commit `.env` or tokens. CI uses `NODE_AUTH_TOKEN` / `GITHUB_TOKEN` for GitHub Packages publish.
+Secrets: never commit `.env` or tokens. Package publish on `main` requires the repository Actions secret **`NODE_AUTH_TOKEN`** (classic PAT with `read:packages`, `write:packages`, `repo`). `GITHUB_TOKEN` alone gets `403 read_package` on this registry.
 
 ## Layout (high signal)
 
@@ -44,17 +46,19 @@ Mature components use **`/components/[slug]/`** as the studio (not a separate pl
 
 ## Publish paths
 
-| What                      | How                                                            |
-| ------------------------- | -------------------------------------------------------------- |
-| **Studio (GitHub Pages)** | Push to `main` → `.github/workflows/docs.yml`                  |
-| **npm `@dechasaejara/*`** | Add Changeset (`pnpm changeset`) → push `main` → `release.yml` |
-| **PR validation**         | `ci.yml` on every PR and `main` push                           |
+| What                      | How                                                                 |
+| ------------------------- | ------------------------------------------------------------------- |
+| **Studio (GitHub Pages)** | Merge/push to `main` → `.github/workflows/docs.yml`                 |
+| **npm `@dechasaejara/*`** | Changeset on the PR → merge to `main` → `release.yml` (Actions PAT) |
+| **PR validation**         | `ci.yml` on every PR and `main` push                                |
 
-See `docs/CI-CD.md` for workflow detail.
+See `docs/CI-CD.md` and `docs/CLOUD-DEVELOPMENT.md`.
 
 ## Agent conventions
 
+- Work on a feature branch; open/update a PR into `main` (do not push package releases from the agent laptop path)
+- Include a Changeset whenever a publishable `@dechasaejara/*` package changes
 - Minimal diffs; match existing patterns in adjacent files
 - Token-driven styles; no hardcoded client brands in shared packages
 - Do not amend published commits unless the user asks
-- Commit only when the user asks to save/push; include coherent messages
+- Commit with coherent messages; push the feature branch and keep the PR current

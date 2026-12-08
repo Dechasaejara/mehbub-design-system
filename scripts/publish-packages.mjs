@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Local publish: bump (if Changesets pending), build, test, publish, commit, push.
- * Use when CI cannot publish (e.g. missing NODE_AUTH_TOKEN secret).
+ * Emergency local publish only.
+ * Prefer cloud/PR → main → release.yml once Actions secret NODE_AUTH_TOKEN is set
+ * (see docs/CLOUD-DEVELOPMENT.md). Use this script only when CI cannot publish.
  * Requires root `.env` with NODE_AUTH_TOKEN (read:packages + write:packages + repo).
  */
 import { execSync } from "node:child_process";

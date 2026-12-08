@@ -12,4 +12,4 @@
 - [ ] No client brand values hardcoded in core
 - [ ] Accessibility considered
 - [ ] Dashboard component examples updated (`lib/component-examples/modules/`)
-- [ ] Changeset added when a publishable package changes
+- [ ] Changeset added when a publishable package changes (merge to `main` publishes via Actions)

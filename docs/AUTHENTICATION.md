@@ -13,7 +13,9 @@ Use a GitHub PAT (or fine-grained token) with `read:packages`. Never commit the 
 
 ## CI
 
-GitHub Actions uses `GITHUB_TOKEN` with `packages: write` for publishing and `packages: read` for installs in private consumers. Set `NODE_AUTH_TOKEN` to that token when configuring `actions/setup-node` with `registry-url: https://npm.pkg.github.com`.
+`release.yml` must use repository secret **`NODE_AUTH_TOKEN`** (classic PAT: `read:packages`, `write:packages`, `repo`). Map it into the job env as `NODE_AUTH_TOKEN` when using `actions/setup-node` with `registry-url: https://npm.pkg.github.com`.
+
+Do not rely on `GITHUB_TOKEN` for publishing `@dechasaejara/*` here: Changesets `npm info` fails with **403 `read_package`**. Consumer workflows in other repos can still use a read-only PAT or a carefully scoped token.
 
 ## Local development
 

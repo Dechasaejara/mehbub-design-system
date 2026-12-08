@@ -86,15 +86,17 @@ pnpm dlx @dechasaejara/cli create my-app --template next --brand client-alpha
 
 ## Cursor Cloud & agents
 
-Push and publish from **GitHub** (`origin`). Cloud agents and local dev use the same commands:
+**Primary development flow is cloud (or local) branch → PR → `main`.** Details: [`docs/CLOUD-DEVELOPMENT.md`](./docs/CLOUD-DEVELOPMENT.md).
 
 ```bash
 pnpm install
 pnpm run dev          # dashboard studio
 pnpm test && pnpm build
+pnpm changeset        # when publishable packages change
+git push -u origin HEAD
 ```
 
-After push to `main`, CI validates the repo and **docs.yml** deploys the dashboard to GitHub Pages. Package releases need a Changeset (`pnpm changeset`) so **release.yml** can bump and publish to GitHub Packages.
+After the PR merges to `main`, `ci.yml` / `release.yml` / `docs.yml` validate, publish `@dechasaejara/*` (needs Actions secret `NODE_AUTH_TOKEN`), and deploy the dashboard studio.
 
 Agent-oriented map: [`AGENTS.md`](./AGENTS.md).
 

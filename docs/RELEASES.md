@@ -1,8 +1,10 @@
 ﻿# Release process
 
-## Push-to-publish on `main`
+## Cloud-first: merge to `main` publishes
 
-Every push to `main` (except the bot commit `chore: release packages`) runs **Release packages**:
+**Normal path:** branch → PR (with Changeset) → merge to `main` → **Release packages** workflow versions + publishes.
+
+Every push to `main` (except the bot commit `chore: release packages`) and manual **workflow_dispatch** runs **Release packages**:
 
 1. CI gates: `build`, `test`, `typecheck`, `lint`
 2. If pending Changesets exist → `pnpm version-packages` (bumps versions on `main`)
@@ -10,51 +12,46 @@ Every push to `main` (except the bot commit `chore: release packages`) runs **Re
 4. Commits changelogs / version bumps back to `main` when Changesets were applied
 5. Pushes package tags
 
-There is **no separate “chore: release packages” PR** to merge.
+There is **no separate “chore: release packages” PR** to merge. Full agent/local flow: [`CLOUD-DEVELOPMENT.md`](./CLOUD-DEVELOPMENT.md).
 
-## Author flow
+## Author flow (cloud agent or local Cursor)
 
-1. Create a feature branch.
+1. Create a feature branch from `main`.
 2. Make changes and tests.
 3. Add a Changeset for every publishable package affected (`pnpm changeset`).
-4. Open a PR; CI validates.
+4. Push the branch and open a PR; `ci.yml` validates.
 5. Merge to `main` → release workflow versions (if needed) and publishes.
 
-## One command (run locally — no need to ask the agent)
+Do not push feature work straight to `main` unless you intentionally bypass review.
 
-Pick one path after your changes are **committed** on `main` (include `.changeset/*.md` when publishing packages).
+## Commands
 
-| Goal                                                                                          | Command                                        |
-| --------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| **Push only** — let GitHub Actions version + publish (needs Actions secret `NODE_AUTH_TOKEN`) | `pnpm ship`                                    |
-| **Publish from your machine** — version, build, publish, push main + tags (uses `.env` token) | `pnpm publish:packages`                        |
-| **Dashboard/docs only** — no package bump                                                     | `git push origin main` (Deploy sites workflow) |
-| **Check registry**                                                                            | `pnpm packages:status`                         |
+| Goal                                                                                       | Command                                              |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| **Default** — push the PR branch; merge later for Actions publish                          | `git push -u origin HEAD` (after Changeset + commit) |
+| **On `main` only** — let GitHub Actions version + publish (needs secret `NODE_AUTH_TOKEN`) | `pnpm ship`                                          |
+| **Emergency only** — publish from your machine when Actions cannot (uses `.env` token)     | `pnpm publish:packages`                              |
+| **Dashboard/docs only** — no package bump                                                  | merge/push to `main` (Deploy sites workflow)         |
+| **Check registry**                                                                         | `pnpm packages:status`                               |
+| **Re-run publish after fixing the secret**                                                 | Actions → Release packages → Run workflow            |
 
-Before `pnpm ship` or `pnpm publish:packages`:
+Before shipping package changes:
 
 ```bash
 pnpm changeset          # if you changed publishable packages
 git add -A && git commit -m "feat: ..."
+git push -u origin HEAD # open / update the PR
 ```
 
-`pnpm publish:packages` runs: `version-packages` (when Changesets exist) → `build` → `test` → `typecheck` → `changeset publish` → `chore: release packages` commit if needed → `git push` + tags.
+`pnpm publish:packages` is a fallback: `version-packages` → `build` → `test` → `typecheck` → `changeset publish` → `chore: release packages` → `git push` + tags. Prefer fixing the Actions secret instead.
 
-On Windows, if `pnpm release` fails with 401, ensure the shell sees the token:
+## GitHub setup (required for cloud publish)
 
-```bash
-export NODE_AUTH_TOKEN="$(grep NODE_AUTH_TOKEN .env | cut -d= -f2-)"
-pnpm publish:packages
-```
-
-Or rely on `publish:packages` alone — it loads `.env` automatically.
-
-## GitHub setup (required)
-
-| Item                         | Purpose                                                                                                                                                                                                                                                              |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Secret `NODE_AUTH_TOKEN`** | Same classic PAT in **GitHub → Settings → Secrets → Actions** and local **`.env`**. Scopes: `read:packages`, `write:packages`, `repo`. Without `read:packages`, `changeset publish` fails with **403 read_package** and new packages (e.g. `brand-egms`) never ship. |
-| **Pages → GitHub Actions**   | One-time repo setting so `docs.yml` can deploy the dashboard after each release.                                                                                                                                                                                     |
+| Item                            | Purpose                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Secret `NODE_AUTH_TOKEN`**    | Same classic PAT in **GitHub → Settings → Secrets → Actions** and local **`.env`**. Scopes: `read:packages`, `write:packages`, `repo`. Without it, `release.yml` fails; without `read:packages`, publish fails with **403 read_package**. `GITHUB_TOKEN` is not enough for this registry. |
+| **Pages → GitHub Actions**      | One-time repo setting so `docs.yml` can deploy the dashboard after each release.                                                                                                                                                                                                          |
+| **Branch protection on `main`** | Optional but recommended so local and cloud both use PRs.                                                                                                                                                                                                                                 |
 
 ## Client apps
 

@@ -2,6 +2,7 @@ name: Release packages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +15,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     # Skip the follow-up commit this job creates after version + publish (avoids a second run).
-    if: "${{ !startsWith(github.event.head_commit.message, 'chore: release packages') }}"
+    if: "${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: release packages') }}"
     permissions:
       contents: write
       packages: write
@@ -23,6 +24,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Needed so the release commit can push back to main.
+          persist-credentials: true
 
       - uses: pnpm/action-setup@v4
         with:
@@ -63,13 +66,18 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "Missing repository secret NODE_AUTH_TOKEN."
-            echo "Add a classic PAT with read:packages, write:packages, and repo (same token as local .env)."
+            echo "::error::Missing repository secret NODE_AUTH_TOKEN."
+            echo "Cloud / CI publish cannot use GITHUB_TOKEN alone (GitHub Packages returns 403 read_package)."
+            echo "Add the same classic PAT you use locally in .env:"
+            echo "  Repo → Settings → Secrets and variables → Actions → New repository secret"
+            echo "  Name: NODE_AUTH_TOKEN"
+            echo "  Scopes: read:packages, write:packages, repo"
+            echo "Then re-run this workflow (Actions → Release packages → Run workflow)."
             exit 1
           fi
           npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com >/dev/null \
             || {
-              echo "NODE_AUTH_TOKEN cannot read @dechasaejara/* (need read:packages)."
+              echo "::error::NODE_AUTH_TOKEN cannot read @dechasaejara/* (need read:packages)."
               exit 1
             }
 
@@ -101,5 +109,6 @@ jobs:
             echo "- Registry: \`https://npm.pkg.github.com\`"
             echo "- Scope: \`@dechasaejara\`"
             echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Event: \`${{ github.event_name }}\`"
             echo "- Version bump from Changesets: \`${{ steps.version.outputs.versioned }}\`"
           } >> "$GITHUB_STEP_SUMMARY"

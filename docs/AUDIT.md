@@ -13,8 +13,8 @@ Audit refreshed during the Mehbub platform automation work.
 
 ## Remaining manual actions
 
-1. Set repository secret `NODE_AUTH_TOKEN` for package publish (see `docs/PUBLISHING.md`).
-2. Enable GitHub Pages (Source: GitHub Actions).
-3. Enable GitHub Pages with **GitHub Actions** as the source (see `docs/CI-CD.md`).
-4. Configure branch protection on `main`.
-5. Confirm package write access for Actions on first publish.
+1. **Required for cloud publish:** set repository secret `NODE_AUTH_TOKEN` (classic PAT: `read:packages`, `write:packages`, `repo`) — see [`CLOUD-DEVELOPMENT.md`](./CLOUD-DEVELOPMENT.md). Until this exists, local `pnpm publish:packages` works but Actions `release.yml` fails.
+2. After adding the secret, run **Actions → Release packages → Run workflow** once for any pending Changesets.
+3. Enable GitHub Pages with **GitHub Actions** as the source (see `docs/CI-CD.md`) if not already.
+4. Configure branch protection on `main` (require PR + CI) so local and cloud share one flow.
+5. Delete stale merged remote branches (`cursor/mehbub-platform-automation-7fbc`, `integrate/automation-foundation`, `codex/foundation-consumer-deploy`) when unused.
