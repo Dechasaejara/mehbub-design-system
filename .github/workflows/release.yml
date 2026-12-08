@@ -75,11 +75,14 @@ jobs:
             echo "Then re-run this workflow (Actions → Release packages → Run workflow)."
             exit 1
           fi
-          npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com >/dev/null \
-            || {
-              echo "::error::NODE_AUTH_TOKEN cannot read @dechasaejara/* (need read:packages)."
-              exit 1
-            }
+          if ! npm_out="$(npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com 2>&1)"; then
+            echo "::error::NODE_AUTH_TOKEN cannot access @dechasaejara/* on GitHub Packages."
+            echo "$npm_out"
+            echo "Use a classic PAT with read:packages, write:packages, and repo."
+            echo "401 unauthenticated → token invalid/expired/wrong type. 403 read_package → missing read:packages."
+            exit 1
+          fi
+          echo "GitHub Packages auth OK (saw @dechasaejara/utils@$npm_out)."
 
       - name: Publish to GitHub Packages
         id: publish
