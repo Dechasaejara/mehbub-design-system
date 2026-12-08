@@ -76,15 +76,22 @@ jobs:
             echo "Then re-run: Actions → Release packages → Run workflow."
             exit 1
           fi
+          prefix="$(printf '%s' "$NODE_AUTH_TOKEN" | cut -c1-4)"
+          echo "Secret present (prefix ${prefix}…, length ${#NODE_AUTH_TOKEN})."
+          if printf '%s' "$NODE_AUTH_TOKEN" | grep -q '='; then
+            echo "::error::NODE_AUTH_TOKEN looks like KEY=value. Paste only the token (ghp_…), not NODE_AUTH_TOKEN=ghp_…."
+            exit 1
+          fi
           case "$NODE_AUTH_TOKEN" in
-            ghp_*|github_pat_*) ;;
+            ghp_*|github_pat_*|gho_*|ghu_*) ;;
             *)
-              echo "::error::NODE_AUTH_TOKEN does not look like a GitHub PAT (expected ghp_… or github_pat_…)."
-              echo "Regenerate a classic PAT and update the Actions repository secret."
+              echo "::error::NODE_AUTH_TOKEN prefix '${prefix}' is not a GitHub token."
+              echo "Expected classic PAT ghp_… (recommended), fine-grained github_pat_…, or gho_/ghu_ from gh auth."
+              echo "Do not paste an npm token, placeholder, or unrelated secret."
+              echo "Update: Repo → Settings → Secrets and variables → Actions → NODE_AUTH_TOKEN"
               exit 1
               ;;
           esac
-          echo "Secret present (prefix $(printf '%s' "$NODE_AUTH_TOKEN" | cut -c1-4)…, length ${#NODE_AUTH_TOKEN})."
           if ! npm_out="$(npm view "@dechasaejara/utils" version --registry=https://npm.pkg.github.com 2>&1)"; then
             echo "::error::NODE_AUTH_TOKEN cannot access @dechasaejara/* on GitHub Packages."
             echo "$npm_out"
