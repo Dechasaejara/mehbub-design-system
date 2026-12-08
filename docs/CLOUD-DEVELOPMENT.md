@@ -1,37 +1,45 @@
 # Cloud development (primary flow)
 
-Cloud agents and local Cursor share one GitHub source of truth. **Feature work lands via branches and PRs. Package publish is manual and on-demand — never automatic on merge to `main`.**
+Cloud agents and local Cursor share one GitHub source of truth. **Completed, CI-passing work lands directly on `main` (no PR review/merge step).** Package publish stays **manual and on-demand**.
 
-## Publish model
+## Land on `main`
 
-| Path                         | What happens                                                             |
-| ---------------------------- | ------------------------------------------------------------------------ |
-| Cloud/local → feature branch | CI validates the PR; **does not publish**                                |
-| Merge to `main`              | `ci.yml` + `docs.yml` run; **no package publish**                        |
-| Manual release               | **Actions → Release packages → Run workflow**, or `pnpm release:publish` |
+| Step             | What happens                                                                    |
+| ---------------- | ------------------------------------------------------------------------------- |
+| Develop          | Commit on `main`, or on a short-lived branch                                    |
+| Validate         | `pnpm test && pnpm build` (and `pnpm ship` runs build/test/typecheck)           |
+| Land             | Push/`pnpm ship` → **`origin/main`** directly                                   |
+| Publish packages | **Only when you choose:** Actions → Release packages, or `pnpm release:publish` |
 
-`GITHUB_TOKEN` alone is not enough for this registry: Changesets needs a PAT with `read:packages` + `write:packages`.
+Push to `main` never publishes `@dechasaejara/*`. `release.yml` is `workflow_dispatch` only.
 
-## Required one-time setup
+## GitHub settings (required for direct-to-main)
 
-1. Create a classic PAT (`ghp_…`) with `read:packages`, `write:packages`, and `repo` (same token as local `.env`).
-2. Add it as repository secret **`NODE_AUTH_TOKEN`**:  
-   GitHub → **Settings → Secrets and variables → Actions → New repository secret**.  
-   Paste **only** the token (not `NODE_AUTH_TOKEN=ghp_…`).
-3. Confirm Pages source is **GitHub Actions** (dashboard deploy).
-4. Prefer branch protection on `main` (require PR + CI).
+Disable “Require a pull request before merging” on `main` (or allow the pushing identity to bypass), otherwise `git push origin main` / `pnpm ship` will be rejected. Local `ship` already runs build/test/typecheck.
 
-## Day-to-day (cloud or local)
+## Required one-time setup (publish)
 
-1. Branch from `main` (`cursor/…`, `feat/…`, `fix/…`, …).
-2. Implement + tests; add a Changeset when a publishable package changes (`pnpm changeset`).
-3. Push the branch; open a PR into `main`.
-4. Wait for `ci.yml` to pass; merge the PR.
-5. When the release is ready: **Actions → Release packages → Run workflow** (or `pnpm release:publish` on `main`).
+1. Classic PAT (`ghp_…`) with `read:packages`, `write:packages`, and `repo`.
+2. Repository Actions secret **`NODE_AUTH_TOKEN`** = raw token only (not `NODE_AUTH_TOKEN=ghp_…`).
+3. Pages source: **GitHub Actions**.
+
+## Day-to-day
+
+```bash
+# on main (preferred)
+pnpm changeset          # when publishable packages change
+git add -A && git commit -m "feat: ..."
+pnpm ship               # validate + push origin/main
+
+# when you want packages on GitHub Packages:
+# Actions → Release packages → Run workflow
+# or:
+pnpm release:publish
+```
 
 ## Related docs
 
-- [`RELEASES.md`](./RELEASES.md) — release steps
+- [`RELEASES.md`](./RELEASES.md) — manual release steps
 - [`CI-CD.md`](./CI-CD.md) — workflow map
 - [`PUBLISHING.md`](./PUBLISHING.md) — registry details
 - [`AGENTS.md`](../AGENTS.md) — repo map for agents

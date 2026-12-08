@@ -2,63 +2,50 @@
 
 ## Manual publish only
 
-Packages are **never** auto-published on push/merge to `main`. Publish stable, tested versions on demand:
+Packages are **never** auto-published on push to `main`. Code lands on `main` directly; you publish tested versions on demand:
 
-1. Land feature PRs with Changesets (`pnpm changeset`).
-2. Merge to `main` after `ci.yml` is green.
-3. When ready to publish: **Actions → Release packages → Run workflow** (`workflow_dispatch`).
+1. Commit + `pnpm ship` (or push) to `main` after local build/test/typecheck.
+2. When ready: **Actions → Release packages → Run workflow**, or `pnpm release:publish`.
 
-`release.yml` then:
+`release.yml` (`workflow_dispatch` only) then:
 
 1. Runs `build`, `test`, `typecheck`, and `lint`
-2. Validates `NODE_AUTH_TOKEN` is a `ghp_…` or `github_pat_…` PAT (fails clearly if missing/malformed)
-3. Applies pending Changesets (`pnpm version-packages`) when `.changeset/*.md` exist
+2. Validates `NODE_AUTH_TOKEN` is raw `ghp_…` or `github_pat_…`
+3. Applies pending Changesets when present
 4. Re-runs build/test/typecheck after a version bump
-5. Publishes `@dechasaejara/*` to GitHub Packages
-6. Commits `chore: release packages` and pushes tags when versions changed
+5. Publishes `@dechasaejara/*` and commits `chore: release packages` + tags
 
-Author flow: [`CLOUD-DEVELOPMENT.md`](./CLOUD-DEVELOPMENT.md).
+## Author flow
 
-## Author flow (cloud agent or local Cursor)
-
-1. Create a feature branch from `main`.
-2. Make changes and tests.
-3. Add a Changeset for every publishable package affected (`pnpm changeset`).
-4. Push the branch and open a PR; `ci.yml` validates.
-5. Merge to `main`.
-6. **When ready:** Actions → **Release packages** → **Run workflow**.
+1. Work on `main` (or a short-lived branch that `pnpm ship` fast-forwards into `main`).
+2. Add a Changeset when publishable packages change (`pnpm changeset`).
+3. `pnpm ship` → validates and pushes `origin/main`.
+4. Publish when ready (Actions or `pnpm release:publish`).
 
 ## Commands
 
-| Goal                                           | Command                                              |
-| ---------------------------------------------- | ---------------------------------------------------- |
-| **Default** — push the PR branch               | `git push -u origin HEAD` (after Changeset + commit) |
-| **Publish from Actions (preferred)**           | Actions → Release packages → Run workflow            |
-| **Publish from machine (on `main`, after CI)** | `pnpm release:publish`                               |
-| **Validate + push branch (no publish)**        | `pnpm ship`                                          |
-| **Dashboard/docs only**                        | merge to `main` (Deploy sites workflow)              |
-| **Check registry**                             | `pnpm packages:status`                               |
+| Goal                                 | Command                                   |
+| ------------------------------------ | ----------------------------------------- |
+| **Land on main** (validate + push)   | `pnpm ship`                               |
+| **Publish from Actions (preferred)** | Actions → Release packages → Run workflow |
+| **Publish from machine (on `main`)** | `pnpm release:publish`                    |
+| **Check registry**                   | `pnpm packages:status`                    |
 
 ```bash
-pnpm changeset          # if you changed publishable packages
+pnpm changeset
 git add -A && git commit -m "feat: ..."
-git push -u origin HEAD # open / update the PR
-# after merge + green CI:
-# Actions → Release packages → Run workflow
-# or locally on main:
+pnpm ship
+# later, when ready to publish:
 pnpm release:publish
+# or Actions → Release packages → Run workflow
 ```
 
-`pnpm release:publish` runs: token shape check → `build` → `test` → `typecheck` → `version-packages` (if Changesets) → re-validate → `changeset publish` → `chore: release packages` commit → `git push` + tags. Requires `.env` `NODE_AUTH_TOKEN=ghp_…` (token only, no `KEY=` prefix).
+`pnpm release:publish` requires `.env` with `NODE_AUTH_TOKEN=ghp_…` (token only).
 
-## GitHub setup (required for Actions publish)
+## GitHub setup
 
-| Item                            | Purpose                                                                                                                                       |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Secret `NODE_AUTH_TOKEN`**    | Classic PAT (`ghp_…`) in **Settings → Secrets → Actions**. Scopes: `read:packages`, `write:packages`, `repo`. Paste **only** the token value. |
-| **Pages → GitHub Actions**      | One-time setting so `docs.yml` can deploy the dashboard.                                                                                      |
-| **Branch protection on `main`** | Recommended so local and cloud both use PRs.                                                                                                  |
-
-## Client apps
-
-Upgrade explicitly after a release; set `NODE_AUTH_TOKEN` and scoped `.npmrc` in CI.
+| Item                         | Purpose                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| **Direct pushes to `main`**  | Turn off required PRs so cloud/local can push tested commits to main    |
+| **Secret `NODE_AUTH_TOKEN`** | Raw `ghp_…` PAT (`read:packages`, `write:packages`, `repo`) for publish |
+| **Pages → GitHub Actions**   | Dashboard deploy via `docs.yml`                                         |

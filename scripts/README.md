@@ -2,9 +2,16 @@
 
 These scripts help agency developers initialize client apps, scaffold brands, validate packages, and diagnose workspace health.
 
-## Deploy a design-system release
+## Land code and publish packages
 
-From a feature branch, run `pnpm run deploy:design-system`. The script stages only Changesets, packages, dashboard/docs app source, docs, README, and scripts; excludes `.turbo` logs and unrelated files; pushes the branch; creates and merges the code PR after checks; merges the Changesets release PR; and waits for package publishing to finish. It requires GitHub CLI (`winget install --id GitHub.cli --exact`, then `gh auth login`) and asks for `DEPLOY` before pushing. After merge, `release.yml` publishes packages on `main` and `docs.yml` redeploys the dashboard to GitHub Pages.
+Preferred flow (no PRs):
+
+```bash
+pnpm ship              # build/test/typecheck + push origin/main
+pnpm release:publish   # optional local publish on main (or Actions → Release packages)
+```
+
+`pnpm run deploy:design-system` is a legacy Windows helper; prefer `pnpm ship` + manual **Release packages**. Publishing is never automatic on push to `main`.
 
 ## Requirements
 

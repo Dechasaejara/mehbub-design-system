@@ -2,10 +2,10 @@
 /**
  * Manual package release (local or after CI is green on main).
  *
- * Preferred cloud path: Actions → Release packages → Run workflow
+ * Preferred path after work is on main: Actions → Release packages → Run workflow
  * (workflow_dispatch only — never auto-publishes on push to main).
  *
- * This script mirrors that gate locally:
+ * Local mirror of that gate (run on main after pnpm ship):
  *   validate NODE_AUTH_TOKEN → build → test → typecheck → version → publish → push
  *
  * Requires root `.env` with NODE_AUTH_TOKEN (ghp_… or github_pat_…;

@@ -86,17 +86,17 @@ pnpm dlx @dechasaejara/cli create my-app --template next --brand client-alpha
 
 ## Cursor Cloud & agents
 
-**Primary development flow is cloud (or local) branch → PR → `main`.** Details: [`docs/CLOUD-DEVELOPMENT.md`](./docs/CLOUD-DEVELOPMENT.md).
+**Primary flow is direct-to-`main`** (no PR management). Details: [`docs/CLOUD-DEVELOPMENT.md`](./docs/CLOUD-DEVELOPMENT.md).
 
 ```bash
 pnpm install
 pnpm run dev          # dashboard studio
-pnpm test && pnpm build
 pnpm changeset        # when publishable packages change
-git push -u origin HEAD
+git add -A && git commit -m "feat: ..."
+pnpm ship             # build/test/typecheck + push origin/main
 ```
 
-After the PR merges to `main`, `ci.yml` validates and `docs.yml` deploys the studio. Package publish is **manual**: **Actions → Release packages → Run workflow**, or `pnpm release:publish` (needs `NODE_AUTH_TOKEN`).
+`ci.yml` / `docs.yml` run on `main` pushes. Package publish is **manual**: **Actions → Release packages → Run workflow**, or `pnpm release:publish`.
 
 Agent-oriented map: [`AGENTS.md`](./AGENTS.md).
 

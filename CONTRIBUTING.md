@@ -1,10 +1,18 @@
 # Contributing
 
-## Branches and pull requests
+## Direct-to-main
 
-**Cloud development is the primary flow:** work on a branch, open a PR into `main`, let CI validate, then merge. Packages publish from `main` via Actions (see [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md)).
+Work lands on **`main`** after local validation — no PR review/merge step for normal cloud or local development (see [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md)).
 
-Use `cursor/`, `feat/`, `fix/`, `docs/`, or `chore/` branch prefixes. Keep pull requests focused and include screenshots for visual changes. Prefer not to push package releases from a laptop; fix the Actions `NODE_AUTH_TOKEN` secret instead.
+```bash
+pnpm changeset   # when publishable packages change
+git add -A && git commit -m "feat: ..."
+pnpm ship        # build/test/typecheck + push origin/main
+```
+
+Package publish is separate and manual: **Actions → Release packages** or `pnpm release:publish`.
+
+Optional short-lived branches are fine; `pnpm ship` fast-forwards (or merges) them into `main` and pushes.
 
 ## Component checklist
 
