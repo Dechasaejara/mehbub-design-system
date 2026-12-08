@@ -24,6 +24,7 @@
     "publish:packages": "node scripts/release-publish.mjs",
     "dashboard:sync": "node scripts/sync-dashboard-data.mjs",
     "validate:packages": "node scripts/validate-packages.mjs",
+    "check:react-styles": "node scripts/check-react-styles.mjs",
     "packages:status": "node scripts/package-status.mjs",
     "build:report": "node scripts/build-report.mjs",
     "generate:component": "node scripts/generate-component.mjs",

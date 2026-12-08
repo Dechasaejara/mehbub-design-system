@@ -3,7 +3,9 @@ import path from "node:path";
 
 const egmsRoot = path.resolve("C:/Users/Decha/Desktop/dev/egms-admin");
 const outRoot = path.resolve("packages/react/src/data-grid");
-const cssOut = path.resolve("packages/react/data-grid.css");
+// Data-grid CSS is inlined into packages/react/styles.css (single bundle).
+// This path is a staging file for porting; merge into styles.css and delete.
+const cssOut = path.resolve("packages/react/data-grid.port.css");
 
 const cssStart =
   "/* Data grid — reusable table shell with toolbar, filters, and pagination. */";

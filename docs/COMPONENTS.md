@@ -1,5 +1,7 @@
 # Component usage and accessibility
 
+Styles: import once via `@import "@dechasaejara/react/styles.css"` (or `import "@dechasaejara/react/styles.css"`). Do not import per-feature CSS files — shell, data-grid, and admin-ui styles ship in that single bundle.
+
 ## Button
 
 Use a native `Button` for an action and keep its accessible name concise and descriptive. The default `type` is `button` so a button inside a form does not submit accidentally. Set `type="submit"` when submitting that form. Native keyboard activation and disabled semantics are preserved.

@@ -1,6 +1,6 @@
 {
   "name": "@dechasaejara/react",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Agency React Design System",
   "type": "module",
   "license": "MIT",
@@ -17,9 +17,7 @@
   "types": "./dist/esm/index.d.ts",
   "files": [
     "dist",
-    "styles.css",
-    "data-grid.css",
-    "admin-ui.css"
+    "styles.css"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -28,7 +26,8 @@
     "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/write-cjs-package.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:styles": "node ../../scripts/check-react-styles.mjs"
   },
   "exports": {
     ".": {
@@ -37,8 +36,6 @@
       "require": "./dist/cjs/index.js"
     },
     "./styles.css": "./styles.css",
-    "./data-grid.css": "./data-grid.css",
-    "./admin-ui.css": "./admin-ui.css",
     "./experimental": {
       "types": "./dist/esm/experimental.d.ts",
       "import": "./dist/esm/experimental.js",

@@ -2,6 +2,8 @@
 
 ## Next.js / React
 
+Import the single stylesheet once (components, shell/sidebar, data-grid, and admin-ui are bundled):
+
 ```tsx
 import { AgencyProvider, Button } from "@dechasaejara/react";
 import "@dechasaejara/react/styles.css";

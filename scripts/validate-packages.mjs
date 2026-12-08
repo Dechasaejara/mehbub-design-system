@@ -56,6 +56,19 @@ for (const dirEnt of fs
     continue;
   }
 
+  if (pkg.name === "@dechasaejara/react") {
+    const stylesCheck = spawnPnpm(
+      ["exec", "node", "scripts/check-react-styles.mjs"],
+      { cwd: root },
+    );
+    if (stylesCheck.status !== 0) {
+      console.error(
+        `react styles bundle check failed:\n${stylesCheck.stdout || stylesCheck.stderr}`,
+      );
+      failures++;
+    }
+  }
+
   const publint = runPnpm(["exec", "publint", pkgRoot]);
   if (publint.status !== 0) {
     console.error(

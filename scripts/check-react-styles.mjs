@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Guard: @dechasaejara/react ships a single bundled styles.css with no relative
+ * @import stubs, and includes expected component class prefixes.
+ */
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { loadConfig } from "./lib/config.mjs";
+
+const { root } = loadConfig();
+const reactRoot = join(root, "packages", "react");
+const stylesPath = join(reactRoot, "styles.css");
+
+const REQUIRED_PREFIXES = [
+  ".agency-button",
+  ".agency-sidebar",
+  ".agency-data-grid",
+];
+
+const BANNED_SPLIT_FILES = ["shell.css", "data-grid.css", "admin-ui.css"];
+
+function fail(message) {
+  console.error(`check-react-styles: ${message}`);
+  process.exit(1);
+}
+
+if (!existsSync(stylesPath)) {
+  fail(`missing ${stylesPath}`);
+}
+
+const css = readFileSync(stylesPath, "utf8");
+
+const relativeImports = [
+  ...css.matchAll(/@import\s+["'](\.\/[^"']+)["']/g),
+].map((m) => m[1]);
+if (relativeImports.length) {
+  fail(
+    `styles.css must not contain relative @import rules (found: ${relativeImports.join(", ")}). Inline CSS into styles.css instead.`,
+  );
+}
+
+for (const prefix of REQUIRED_PREFIXES) {
+  if (!css.includes(prefix)) {
+    fail(`styles.css is missing expected class prefix ${prefix}`);
+  }
+}
+
+for (const name of BANNED_SPLIT_FILES) {
+  if (existsSync(join(reactRoot, name))) {
+    fail(
+      `${name} must not exist beside styles.css — keep a single bundled stylesheet.`,
+    );
+  }
+}
+
+const pkg = JSON.parse(readFileSync(join(reactRoot, "package.json"), "utf8"));
+const files = pkg.files ?? [];
+if (!files.includes("styles.css") || !files.includes("dist")) {
+  fail(
+    'package.json "files" must include "dist" and "styles.css" only for CSS',
+  );
+}
+for (const banned of BANNED_SPLIT_FILES) {
+  if (files.includes(banned)) {
+    fail(`package.json "files" must not include ${banned}`);
+  }
+}
+if (!pkg.exports?.["./styles.css"]) {
+  fail('package.json exports must expose "./styles.css"');
+}
+for (const key of Object.keys(pkg.exports ?? {})) {
+  if (key.endsWith(".css") && key !== "./styles.css") {
+    fail(`package.json must not export extra CSS entry ${key}`);
+  }
+}
+if (pkg.style !== "./styles.css") {
+  fail('package.json "style" must be "./styles.css"');
+}
+
+// Pack would exclude undeclared files; also ensure no other root *.css sneak in.
+const extraCss = readdirSync(reactRoot).filter(
+  (name) => name.endsWith(".css") && name !== "styles.css",
+);
+if (extraCss.length) {
+  fail(`unexpected CSS files in package root: ${extraCss.join(", ")}`);
+}
+
+console.log(
+  "check-react-styles: OK (bundled styles.css, no relative @import, required prefixes present).",
+);

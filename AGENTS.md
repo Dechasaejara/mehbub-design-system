@@ -15,18 +15,18 @@ Secrets: never commit `.env` or tokens. Package publish requires Actions secret 
 
 ## Layout (high signal)
 
-| Path                                           | Role                                                              |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| `packages/react/src/components/`               | Web primitives (one file per component)                           |
-| `packages/react/src/layout/`                   | EGMS admin layout primitives (PageFrame, SectionPanel, …)         |
-| `packages/react/styles.css`                    | Global component CSS (tokens + variants)                          |
-| `apps/dashboard/`                              | Static studio (component docs, brands, golden pages)              |
-| `apps/dashboard/lib/golden-component-pages.ts` | Slugs using golden detail pages                                   |
-| `apps/dashboard/app/_components/golden/`       | Golden page shells                                                |
-| `apps/dashboard/app/_components/studio/`       | Interactive studios (Button today)                                |
-| `apps/dashboard/lib/component-examples/`       | Legacy example modules + `registry.ts`                            |
-| `scripts/sync-dashboard-data.mjs`              | Regenerates `apps/dashboard/data/catalog.json` on dashboard build |
-| `registry/components.json`                     | Component maturity registry                                       |
+| Path                                           | Role                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------ |
+| `packages/react/src/components/`               | Web primitives (one file per component)                            |
+| `packages/react/src/layout/`                   | EGMS admin layout primitives (PageFrame, SectionPanel, …)          |
+| `packages/react/styles.css`                    | Single bundled stylesheet (components, shell, data-grid, admin-ui) |
+| `apps/dashboard/`                              | Static studio (component docs, brands, golden pages)               |
+| `apps/dashboard/lib/golden-component-pages.ts` | Slugs using golden detail pages                                    |
+| `apps/dashboard/app/_components/golden/`       | Golden page shells                                                 |
+| `apps/dashboard/app/_components/studio/`       | Interactive studios (Button today)                                 |
+| `apps/dashboard/lib/component-examples/`       | Legacy example modules + `registry.ts`                             |
+| `scripts/sync-dashboard-data.mjs`              | Regenerates `apps/dashboard/data/catalog.json` on dashboard build  |
+| `registry/components.json`                     | Component maturity registry                                        |
 
 ## Golden component pattern
 

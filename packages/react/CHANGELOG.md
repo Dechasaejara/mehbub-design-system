@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.7.0
+
+### Minor Changes
+
+- Consolidate shell, data-grid, and admin-ui CSS into a single bundled `styles.css`. Remove separate CSS package exports; consumers should import only `@dechasaejara/react/styles.css`.
+
 ## 0.6.0
 
 ### Minor Changes
