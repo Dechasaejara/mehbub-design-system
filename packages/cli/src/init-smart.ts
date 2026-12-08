@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { collectDoctorIssues, INIT_OPERATOR_HINT } from "./doctor-checks.js";
 import { ensureEnvExample, loadInstallEnvironment } from "./env.js";
 import {
@@ -7,14 +7,11 @@ import {
   listPackagesToInstall,
   resolvePackageManager,
 } from "./install.js";
-import {
-  exampleNextRootLayout,
-  isSafeLayoutForPatch,
-  updateNextLayout,
-} from "./layout.js";
 import { ensureNpmrc } from "./npmrc.js";
+import { cleanScopedPatches } from "./patches.js";
 import { run } from "./run.js";
-import { exists, slugify, title, updateCssImport } from "./utils.js";
+import { slugify } from "./utils.js";
+import { ensureAppWiring } from "./wiring.js";
 
 export type InitFlags = {
   framework: string;
@@ -76,6 +73,15 @@ export async function initSmart(
   await ensureNpmrc(root, scope, registry, dryRun);
   await ensureEnvExample(root, dryRun);
 
+  if (flags.forceInstall) {
+    const patches = await cleanScopedPatches(root, scope, dryRun);
+    if (patches.removedKeys.length) {
+      console.log(
+        `${dryRun ? "Would remove" : "Removed"} patchedDependencies: ${patches.removedKeys.join(", ")}`,
+      );
+    }
+  }
+
   if (flags.skipInstall) {
     console.log("Skipping package installation (--skip-install).");
   } else {
@@ -107,79 +113,17 @@ export async function initSmart(
     }
   }
 
-  const brandName = brand.replace(/^client-/, "");
-  const themeName = `Client${title(brandName)}${native ? "Native" : ""}Theme`;
-  const uiPackage = native ? `${scope}/react-native` : `${scope}/react`;
-  const provider = native
-    ? `import React from "react";\nimport { AgencyNativeProvider } from "${uiPackage}";\nimport { ${themeName} } from "${scope}/brand-${brand}/native";\n\nexport function AppProviders({ children }: { children: React.ReactNode }) {\n  return <AgencyNativeProvider theme={${themeName}}>{children}</AgencyNativeProvider>;\n}\n`
-    : `${framework === "next" ? '"use client";\n\n' : ""}import React from "react";\nimport { AgencyProvider } from "${uiPackage}";\nimport { ${themeName} } from "${scope}/brand-${brand}";\n\nexport function AppProviders({ children }: { children: React.ReactNode }) {\n  return <AgencyProvider theme={${themeName}}>{children}</AgencyProvider>;\n}\n`;
-  const appDir = (await exists(join(root, "src/app"))) ? "src/app" : "app";
-  const providerPath =
-    framework === "next"
-      ? join(appDir, "providers.tsx")
-      : join("src", "theme", "AgencyProvider.tsx");
-  if (!(await exists(join(root, providerPath)))) {
-    if (!dryRun) {
-      await mkdir(dirname(join(root, providerPath)), { recursive: true });
-      await writeFile(join(root, providerPath), provider);
-    }
-    console.log(`${dryRun ? "Would create" : "Created"} ${providerPath}`);
-  } else console.log(`Preserved ${providerPath}`);
+  const wiring = await ensureAppWiring({
+    root,
+    scope,
+    brand,
+    framework,
+    native,
+    dryRun,
+  });
+  for (const message of wiring.messages) console.log(message);
 
-  let layoutNotice = "";
-  if (!native) {
-    const cssPath =
-      framework === "next"
-        ? join(appDir, "globals.css")
-        : (await exists(join(root, "src/index.css")))
-          ? "src/index.css"
-          : "src/mehbub.css";
-    const cssImport = `@import "${scope}/react/styles.css";\n`;
-    if (await exists(join(root, cssPath))) {
-      const current = await readFile(join(root, cssPath), "utf8");
-      const updated = updateCssImport(current, cssImport);
-      if (updated !== current) {
-        if (!dryRun) await writeFile(join(root, cssPath), updated);
-        console.log(`${dryRun ? "Would update" : "Updated"} ${cssPath}`);
-      }
-    } else if (!dryRun) {
-      await mkdir(dirname(join(root, cssPath)), { recursive: true });
-      await writeFile(join(root, cssPath), cssImport);
-      console.log(`Created ${cssPath}`);
-    }
-    if (framework === "next") {
-      const layoutPath = join(appDir, "layout.tsx");
-      if (await exists(join(root, layoutPath))) {
-        const current = await readFile(join(root, layoutPath), "utf8");
-        if (!isSafeLayoutForPatch(current)) {
-          const examplePath = join(appDir, "layout.mehbub.example.tsx");
-          if (!dryRun) {
-            await writeFile(join(root, examplePath), exampleNextRootLayout());
-          }
-          layoutNotice = `Non-standard ${layoutPath}. See layout.mehbub.example.tsx and merge AppProviders manually`;
-          console.log(
-            `${dryRun ? "Would create" : "Created"} ${examplePath} (layout left unchanged)`,
-          );
-        } else {
-          const updated = updateNextLayout(current);
-          layoutNotice = updated.reason;
-          if (updated.changed) {
-            if (!dryRun)
-              await writeFile(join(root, layoutPath), updated.source);
-            console.log(`${dryRun ? "Would update" : "Updated"} ${layoutPath}`);
-          }
-        }
-      } else {
-        layoutNotice = `No ${layoutPath} found; wrap the root layout children with AppProviders manually.`;
-      }
-    }
-  }
-
-  console.log(
-    dryRun
-      ? "Dry run complete."
-      : `Setup complete.${layoutNotice ? ` ${layoutNotice}.` : ""}`,
-  );
+  console.log(dryRun ? "Dry run complete." : "Setup complete.");
 
   if (!dryRun) {
     const problems = await collectDoctorIssues(root, scope, registry);

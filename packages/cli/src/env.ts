@@ -18,22 +18,33 @@ function parseTokenFromEnvFile(contents: string): string | undefined {
   return undefined;
 }
 
+/**
+ * Resolve NODE_AUTH_TOKEN for package-manager children (.npmrc ${NODE_AUTH_TOKEN}).
+ * Prefers process.env, then .env.local / .env. Maps GITHUB_TOKEN → NODE_AUTH_TOKEN.
+ */
 export async function loadInstallEnvironment(
   root: string,
 ): Promise<NodeJS.ProcessEnv> {
-  if (process.env.NODE_AUTH_TOKEN) return process.env;
-  for (const file of [".env.local", ".env"]) {
-    const path = join(root, file);
-    if (!(await exists(path))) continue;
-    const contents = await readFile(path, "utf8");
-    const token = parseTokenFromEnvFile(contents);
-    if (!token) continue;
-    console.log(
-      `Using NODE_AUTH_TOKEN from ${file} for package installation (value hidden).`,
-    );
-    return { ...process.env, NODE_AUTH_TOKEN: token };
+  let token = process.env.NODE_AUTH_TOKEN?.trim() || undefined;
+  if (!token && process.env.GITHUB_TOKEN?.trim()) {
+    token = process.env.GITHUB_TOKEN.trim();
   }
-  return process.env;
+  if (!token) {
+    for (const file of [".env.local", ".env"]) {
+      const path = join(root, file);
+      if (!(await exists(path))) continue;
+      const contents = await readFile(path, "utf8");
+      const fromFile = parseTokenFromEnvFile(contents);
+      if (!fromFile) continue;
+      token = fromFile;
+      console.log(
+        `Using NODE_AUTH_TOKEN from ${file} for package installation (value hidden).`,
+      );
+      break;
+    }
+  }
+  if (!token) return { ...process.env };
+  return { ...process.env, NODE_AUTH_TOKEN: token };
 }
 
 export async function ensureEnvExample(

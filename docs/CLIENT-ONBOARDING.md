@@ -7,17 +7,24 @@
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Set `NODE_AUTH_TOKEN` in `.env` (copy from `.env.example`) to a GitHub token with `read:packages`. Use `NODE_AUTH_TOKEN` in `.npmrc`, not `GITHUB_TOKEN`. For terminal `npm`/`pnpm` commands, export the token in your shell; `agency init` reads `.env` for installs.
+Put `NODE_AUTH_TOKEN` in `.env` (copy from `.env.example`) to a GitHub token with `read:packages`. Use `NODE_AUTH_TOKEN` in `.npmrc`, not `GITHUB_TOKEN`. `agency update` / `agency init` load `.env` and inject the token into package-manager installs.
 
 ## Integrate an existing app
 
 ```bash
-pnpm add -D @dechasaejara/cli@0.2.0
-pnpm exec agency init --framework next --brand client-alpha --version 0.2.0
+pnpm add -D @dechasaejara/cli@latest
+pnpm exec agency init --framework next --brand client-alpha --force-install
 pnpm exec agency doctor
 ```
 
-`init` upgrades stale semver ranges, adds themes, installs the CLI, and falls back to `layout.mehbub.example.tsx` when the root layout is not safe to patch automatically.
+## Upgrade later (only path you need)
+
+```bash
+pnpm exec agency update
+agency doctor
+```
+
+`update` installs each `@dechasaejara/*` package at its own `@latest`, clears stale pnpm patches, and ensures a single `@import "@dechasaejara/react/styles.css"` plus `AppProviders` when missing (without overwriting user pages).
 
 ## Create an app
 
@@ -43,10 +50,3 @@ pnpm --filter @dechasaejara/brand-client-greenfield build
 ```
 
 Brand packages stay lightweight: DTCG token overrides, assets, and a theme export. Do not copy component source into brand packages.
-
-## Upgrade safely
-
-1. Read the changelog / Changeset notes.
-2. Bump pinned versions deliberately.
-3. Run `agency doctor` to catch deprecated tokens, missing peers, and outdated theme schemas.
-4. Run the client app's test suite before deploying.

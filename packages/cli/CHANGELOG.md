@@ -1,5 +1,11 @@
 # @dechasaejara/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- Add `agency update` as the consumer upgrade path: per-package `@latest` installs with NODE_AUTH_TOKEN env injection, stale pnpm patch cleanup, safe CSS/AppProviders wiring, and `agency doctor --fix` for token/patch/version diagnostics.
+
 ## 0.2.1
 
 ### Patch Changes

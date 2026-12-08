@@ -3,8 +3,13 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCliConfig } from "./config.js";
-import { collectDoctorIssues } from "./doctor-checks.js";
+import {
+  applyDoctorFixes,
+  collectDoctorIssueDetails,
+  collectDoctorIssues,
+} from "./doctor-checks.js";
 import { initSmart } from "./init-smart.js";
+import { runUpdate } from "./update.js";
 import { exists, slugify, title } from "./utils.js";
 
 const { scope, registry, packageMetadata, packageRoot } = await loadCliConfig(
@@ -66,7 +71,8 @@ function help() {
 Commands:
   agency create <dir> --template next|react|expo [--brand client-alpha] [--dry-run] [--skip-install]
   agency init [--framework next|react|expo] [--brand client-alpha] [--version latest] [--dry-run] [--skip-install] [--force-install] [--no-cli]
-  agency doctor [--json]
+  agency update [--framework next|react|expo] [--brand client-alpha] [--dry-run] [--skip-install] [--no-cli]
+  agency doctor [--json] [--fix]
   agency components [--json]
   agency add <component> [--out path]
   agency create-client --name <slug> [--dir path] [--force]
@@ -76,6 +82,9 @@ Examples:
   agency create my-app --template next --brand client-alpha --dry-run
   agency init --framework next --brand client-alpha --version 0.2.0
   agency init --force-install
+  pnpm exec agency update
+  agency doctor
+  agency doctor --fix
   agency doctor --json`);
 }
 
@@ -151,10 +160,39 @@ async function createApp() {
 
 async function doctor() {
   const root = process.cwd();
-  const problems = await collectDoctorIssues(root, scope, registry);
+  const details = await collectDoctorIssueDetails(root, scope, registry);
+  const problems = details.map((item) => item.message);
+  if (enabled("fix") && !enabled("json")) {
+    const actions = await applyDoctorFixes(root, scope, registry, details);
+    if (actions.length) {
+      console.log("Applied safe fixes:");
+      actions.forEach((action, i) => console.log(`  ${i + 1}. ${action}`));
+    } else {
+      console.log("No safe auto-fixes available.");
+    }
+    const after = await collectDoctorIssues(root, scope, registry);
+    if (after.length) {
+      console.log(
+        `\nRemaining ${after.length} item${after.length === 1 ? "" : "s"}:`,
+      );
+      after.forEach((problem, i) => console.log(`  ${i + 1}. ${problem}`));
+      process.exitCode = 1;
+    } else {
+      console.log("\nAll integration checks passed.");
+    }
+    return;
+  }
   if (enabled("json")) {
     console.log(
-      JSON.stringify({ ok: problems.length === 0, problems }, null, 2),
+      JSON.stringify(
+        {
+          ok: details.length === 0,
+          problems,
+          issues: details,
+        },
+        null,
+        2,
+      ),
     );
   } else if (problems.length) {
     console.log(
@@ -305,6 +343,14 @@ try {
       packageMetadata.name,
       initFlags(),
     );
+  else if (command === "update")
+    await runUpdate(process.cwd(), scope, registry, packageMetadata.name, {
+      brand: flag("brand", ""),
+      dryRun: enabled("dry-run"),
+      skipInstall: enabled("skip-install"),
+      noCli: enabled("no-cli"),
+      framework: flag("framework", "").toLowerCase(),
+    });
   else if (command === "doctor") await doctor();
   else if (command === "components") {
     if (enabled("json")) console.log(JSON.stringify(componentCatalog, null, 2));

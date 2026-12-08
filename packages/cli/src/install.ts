@@ -73,6 +73,7 @@ export async function listPackagesToInstall(opts: {
         forceInstall: opts.forceInstall,
       })
     ) {
+      // Each package uses its own version tag — never pin one shared semver across packages.
       runtime.push(`${name}@${opts.version}`);
     }
   }
@@ -93,6 +94,37 @@ export async function listPackagesToInstall(opts: {
     }
   }
 
+  return { runtime, dev };
+}
+
+/** Always install each design-system package at its own @latest (update path). */
+export function listLatestUpgradeSpecs(opts: {
+  scope: string;
+  brand: string;
+  native: boolean;
+  includeCli: boolean;
+  cliPackageName: string;
+  /** Extra brand packages already declared in the consumer. */
+  extraBrands?: string[];
+}): { runtime: string[]; dev: string[] } {
+  const brands = new Set<string>([`brand-${opts.brand}`]);
+  for (const extra of opts.extraBrands ?? []) brands.add(extra);
+
+  const runtime: string[] = [];
+  if (opts.native) {
+    runtime.push(`${opts.scope}/react-native@latest`);
+  } else {
+    runtime.push(`${opts.scope}/react@latest`);
+    runtime.push(`${opts.scope}/themes@latest`);
+  }
+  for (const brandPkg of brands) {
+    runtime.push(`${opts.scope}/${brandPkg}@latest`);
+  }
+
+  const dev: string[] = [];
+  if (opts.includeCli) {
+    dev.push(`${opts.cliPackageName}@latest`);
+  }
   return { runtime, dev };
 }
 

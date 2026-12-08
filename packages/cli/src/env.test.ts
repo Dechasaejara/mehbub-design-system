@@ -35,4 +35,20 @@ describe("loadInstallEnvironment", () => {
     const env = await loadInstallEnvironment(root);
     expect(env.NODE_AUTH_TOKEN).toBe("alias-token");
   });
+
+  it("maps process.env GITHUB_TOKEN when NODE_AUTH_TOKEN is unset", async () => {
+    const root = join(tmpdir(), `agency-env-gho-${Date.now()}`);
+    dirs.push(root);
+    await mkdir(root);
+    const prevGithub = process.env.GITHUB_TOKEN;
+    delete process.env.NODE_AUTH_TOKEN;
+    process.env.GITHUB_TOKEN = "from-process";
+    try {
+      const env = await loadInstallEnvironment(root);
+      expect(env.NODE_AUTH_TOKEN).toBe("from-process");
+    } finally {
+      if (prevGithub === undefined) delete process.env.GITHUB_TOKEN;
+      else process.env.GITHUB_TOKEN = prevGithub;
+    }
+  });
 });
