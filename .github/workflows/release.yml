@@ -21,7 +21,7 @@ jobs:
       # Available to setup-node registry auth and all later steps.
       NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # Needed so the release commit can push back to main.
