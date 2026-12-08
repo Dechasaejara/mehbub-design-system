@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T07:46:41.291Z",
+  "generatedAt": "2026-12-08T11:50:21.851Z",
   "reactVersion": "0.6.0",
   "componentCount": 31,
   "packageCount": 10,
@@ -9,7 +9,10 @@
       "name": "Button",
       "category": "actions",
       "maturity": "stable",
-      "platforms": ["react", "react-native"],
+      "platforms": [
+        "react",
+        "react-native"
+      ],
       "since": "0.1.0",
       "description": "Primary, secondary, and tertiary action control",
       "slug": "button",
@@ -22,7 +25,10 @@
       "name": "Card",
       "category": "containers",
       "maturity": "stable",
-      "platforms": ["react", "react-native"],
+      "platforms": [
+        "react",
+        "react-native"
+      ],
       "since": "0.1.0",
       "description": "Scannable container for related content and actions",
       "slug": "card",
@@ -35,7 +41,10 @@
       "name": "Input",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react", "react-native"],
+      "platforms": [
+        "react",
+        "react-native"
+      ],
       "since": "0.1.0",
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
@@ -48,7 +57,9 @@
       "name": "Checkbox",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Multiple independent options",
       "slug": "checkbox",
@@ -61,7 +72,9 @@
       "name": "RadioGroup",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Single choice from mutually exclusive options",
       "slug": "radio-group",
@@ -74,7 +87,9 @@
       "name": "Switch",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Immediate on/off toggle",
       "slug": "switch",
@@ -87,7 +102,9 @@
       "name": "DropdownMenu",
       "category": "actions",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Choice or action list on click",
       "slug": "dropdown-menu",
@@ -100,7 +117,9 @@
       "name": "Dialog",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Modal focus for confirmation or critical tasks",
       "slug": "dialog",
@@ -113,7 +132,9 @@
       "name": "ProgressIndicator",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Task completion or loading status",
       "slug": "progress-indicator",
@@ -126,7 +147,9 @@
       "name": "Tooltip",
       "category": "overlays",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.3.0",
       "description": "Brief helper text on hover or focus",
       "slug": "tooltip",
@@ -139,7 +162,9 @@
       "name": "Avatar",
       "category": "identity",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "avatar",
       "package": "@dechasaejara/react",
@@ -151,7 +176,9 @@
       "name": "Badge",
       "category": "identity",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "badge",
       "package": "@dechasaejara/react",
@@ -163,7 +190,9 @@
       "name": "Tag",
       "category": "identity",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "tag",
       "package": "@dechasaejara/react",
@@ -175,7 +204,9 @@
       "name": "InlineMessage",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "inline-message",
       "package": "@dechasaejara/react",
@@ -187,7 +218,9 @@
       "name": "Stack",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "stack",
       "package": "@dechasaejara/react",
@@ -199,7 +232,9 @@
       "name": "Inline",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.1.0",
       "slug": "inline",
       "package": "@dechasaejara/react",
@@ -211,7 +246,9 @@
       "name": "PageFrame",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Standard admin page shell with title and actions",
       "slug": "page-frame",
@@ -224,7 +261,9 @@
       "name": "SectionPanel",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Card section with eyebrow, title, and actions",
       "slug": "section-panel",
@@ -237,7 +276,9 @@
       "name": "PageSection",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Grouped page block with optional stats",
       "slug": "page-section",
@@ -250,7 +291,9 @@
       "name": "FieldGroup",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Label, control, hint, and error grouping",
       "slug": "field-group",
@@ -263,7 +306,9 @@
       "name": "LayoutGrid",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "12-column responsive layout grid",
       "slug": "layout-grid",
@@ -276,7 +321,9 @@
       "name": "Accordion",
       "category": "containers",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Expandable sections for dense admin views",
       "slug": "accordion",
@@ -289,7 +336,9 @@
       "name": "FormErrors",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Validation summary for forms",
       "slug": "form-errors",
@@ -302,7 +351,9 @@
       "name": "SwitchField",
       "category": "form-controls",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Switch with label and description row",
       "slug": "switch-field",
@@ -315,7 +366,9 @@
       "name": "DataGrid",
       "category": "data-display",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Admin data table with search, filters, sorting, pagination, and export",
       "slug": "data-grid",
@@ -328,7 +381,9 @@
       "name": "AdminPageHeader",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "List and record page titles with status, meta, and actions",
       "slug": "admin-page-header",
@@ -341,7 +396,9 @@
       "name": "PageListShell",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Standard list page body with toolbar panel",
       "slug": "page-list-shell",
@@ -354,7 +411,9 @@
       "name": "DetailLayout",
       "category": "layout",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Record detail main/aside layout with panels",
       "slug": "detail-layout",
@@ -367,7 +426,9 @@
       "name": "AdminStatusBadge",
       "category": "identity",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Workflow status pill with tone mapping",
       "slug": "admin-status-badge",
@@ -380,7 +441,9 @@
       "name": "LoadingIndicator",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Inline and centered loading spinner with label",
       "slug": "loading-indicator",
@@ -393,7 +456,9 @@
       "name": "PageErrorState",
       "category": "feedback",
       "maturity": "stable",
-      "platforms": ["react"],
+      "platforms": [
+        "react"
+      ],
       "since": "0.4.0",
       "description": "Full-page and section error surfaces for query failures",
       "slug": "page-error-state",
@@ -415,7 +480,10 @@
           "name": "Button",
           "category": "actions",
           "maturity": "stable",
-          "platforms": ["react", "react-native"],
+          "platforms": [
+            "react",
+            "react-native"
+          ],
           "since": "0.1.0",
           "description": "Primary, secondary, and tertiary action control",
           "slug": "button",
@@ -428,7 +496,9 @@
           "name": "DropdownMenu",
           "category": "actions",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Choice or action list on click",
           "slug": "dropdown-menu",
@@ -450,7 +520,10 @@
           "name": "Input",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react", "react-native"],
+          "platforms": [
+            "react",
+            "react-native"
+          ],
           "since": "0.1.0",
           "description": "Captures text, numbers, passwords, search queries, or dates",
           "slug": "input",
@@ -463,7 +536,9 @@
           "name": "Checkbox",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Multiple independent options",
           "slug": "checkbox",
@@ -476,7 +551,9 @@
           "name": "RadioGroup",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Single choice from mutually exclusive options",
           "slug": "radio-group",
@@ -489,7 +566,9 @@
           "name": "Switch",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Immediate on/off toggle",
           "slug": "switch",
@@ -502,7 +581,9 @@
           "name": "FieldGroup",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Label, control, hint, and error grouping",
           "slug": "field-group",
@@ -515,7 +596,9 @@
           "name": "SwitchField",
           "category": "form-controls",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Switch with label and description row",
           "slug": "switch-field",
@@ -537,7 +620,9 @@
           "name": "Dialog",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Modal focus for confirmation or critical tasks",
           "slug": "dialog",
@@ -550,7 +635,9 @@
           "name": "Tooltip",
           "category": "overlays",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Brief helper text on hover or focus",
           "slug": "tooltip",
@@ -572,7 +659,10 @@
           "name": "Card",
           "category": "containers",
           "maturity": "stable",
-          "platforms": ["react", "react-native"],
+          "platforms": [
+            "react",
+            "react-native"
+          ],
           "since": "0.1.0",
           "description": "Scannable container for related content and actions",
           "slug": "card",
@@ -585,7 +675,9 @@
           "name": "Accordion",
           "category": "containers",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Expandable sections for dense admin views",
           "slug": "accordion",
@@ -607,7 +699,9 @@
           "name": "ProgressIndicator",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.3.0",
           "description": "Task completion or loading status",
           "slug": "progress-indicator",
@@ -620,7 +714,9 @@
           "name": "InlineMessage",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "inline-message",
           "package": "@dechasaejara/react",
@@ -632,7 +728,9 @@
           "name": "FormErrors",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Validation summary for forms",
           "slug": "form-errors",
@@ -645,7 +743,9 @@
           "name": "LoadingIndicator",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Inline and centered loading spinner with label",
           "slug": "loading-indicator",
@@ -658,7 +758,9 @@
           "name": "PageErrorState",
           "category": "feedback",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Full-page and section error surfaces for query failures",
           "slug": "page-error-state",
@@ -680,7 +782,9 @@
           "name": "Avatar",
           "category": "identity",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "avatar",
           "package": "@dechasaejara/react",
@@ -692,7 +796,9 @@
           "name": "Badge",
           "category": "identity",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "badge",
           "package": "@dechasaejara/react",
@@ -704,7 +810,9 @@
           "name": "Tag",
           "category": "identity",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "tag",
           "package": "@dechasaejara/react",
@@ -716,7 +824,9 @@
           "name": "AdminStatusBadge",
           "category": "identity",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Workflow status pill with tone mapping",
           "slug": "admin-status-badge",
@@ -738,7 +848,9 @@
           "name": "Stack",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "stack",
           "package": "@dechasaejara/react",
@@ -750,7 +862,9 @@
           "name": "Inline",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.1.0",
           "slug": "inline",
           "package": "@dechasaejara/react",
@@ -762,7 +876,9 @@
           "name": "PageFrame",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Standard admin page shell with title and actions",
           "slug": "page-frame",
@@ -775,7 +891,9 @@
           "name": "SectionPanel",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Card section with eyebrow, title, and actions",
           "slug": "section-panel",
@@ -788,7 +906,9 @@
           "name": "PageSection",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Grouped page block with optional stats",
           "slug": "page-section",
@@ -801,7 +921,9 @@
           "name": "LayoutGrid",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "12-column responsive layout grid",
           "slug": "layout-grid",
@@ -814,7 +936,9 @@
           "name": "AdminPageHeader",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "List and record page titles with status, meta, and actions",
           "slug": "admin-page-header",
@@ -827,7 +951,9 @@
           "name": "PageListShell",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Standard list page body with toolbar panel",
           "slug": "page-list-shell",
@@ -840,7 +966,9 @@
           "name": "DetailLayout",
           "category": "layout",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Record detail main/aside layout with panels",
           "slug": "detail-layout",
@@ -862,7 +990,9 @@
           "name": "DataGrid",
           "category": "data-display",
           "maturity": "stable",
-          "platforms": ["react"],
+          "platforms": [
+            "react"
+          ],
           "since": "0.4.0",
           "description": "Admin data table with search, filters, sorting, pagination, and export",
           "slug": "data-grid",
