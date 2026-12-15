@@ -58,6 +58,8 @@ export type {
   ButtonSize,
   ButtonVariant,
   InputProps,
+  InputVariant,
+  InputSize,
   AvatarProps,
   BadgeProps,
   TagProps,

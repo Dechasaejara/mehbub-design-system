@@ -5,7 +5,12 @@ export {
   type ButtonVariant,
 } from "./button.js";
 export { Card } from "./card.js";
-export { Input, type InputProps } from "./input.js";
+export {
+  Input,
+  type InputProps,
+  type InputVariant,
+  type InputSize,
+} from "./input.js";
 export { Avatar, type AvatarProps } from "./avatar.js";
 export { Badge, type BadgeProps } from "./badge.js";
 export { Tag, type TagProps } from "./tag.js";

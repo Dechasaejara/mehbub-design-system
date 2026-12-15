@@ -3127,6 +3127,57 @@
   padding: var(--agency-input-padding-y, 0.7rem)
     var(--agency-input-padding-x, 0.8rem);
   font: inherit;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.agency-input::placeholder {
+  color: var(--agency-color-muted);
+}
+.agency-input:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: color-mix(
+    in srgb,
+    var(--agency-color-primary) 45%,
+    var(--agency-color-border)
+  );
+}
+.agency-input:disabled,
+.agency-input[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--agency-color-surface, var(--agency-color-background));
+}
+.agency-input[aria-invalid="true"] {
+  border-color: var(--agency-color-danger, #dc2626);
+}
+.agency-input[aria-invalid="true"]:focus-visible {
+  outline: var(--agency-focus-ring-width, 3px) solid
+    color-mix(in srgb, var(--agency-color-danger, #dc2626) 40%, transparent);
+  outline-offset: var(--agency-focus-ring-offset, 2px);
+}
+.agency-input--filled {
+  background: var(--agency-color-surface, var(--agency-color-background));
+  border-color: transparent;
+}
+.agency-input--filled:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--agency-color-border);
+}
+.agency-input--subtle {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--agency-color-border) 65%, transparent);
+}
+.agency-input--sm {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.875rem;
+}
+.agency-input--lg {
+  padding: 0.85rem 1rem;
+  font-size: 1.05rem;
+}
+.agency-field-error {
+  color: var(--agency-color-danger, #dc2626);
+  font-size: 0.875rem;
 }
 .agency-field {
   display: grid;

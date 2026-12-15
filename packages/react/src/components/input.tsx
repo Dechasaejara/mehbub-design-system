@@ -4,7 +4,15 @@ import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cx } from "@dechasaejara/utils";
 
-export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
+export type InputVariant = "default" | "filled" | "subtle";
+export type InputSize = "sm" | "md" | "lg";
+
+export type InputProps = Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> & {
+  variant?: InputVariant;
+  size?: InputSize;
   label?: string;
   hint?: string;
   error?: string;
@@ -14,13 +22,17 @@ export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   function Input(
     {
+      variant = "default",
+      size = "md",
       label,
       hint,
       error,
       id,
       className,
+      disabled,
       "aria-describedby": describedBy,
       "aria-invalid": ariaInvalid,
+      "aria-disabled": ariaDisabled,
       asChild = false,
       ...props
     },
@@ -34,25 +46,36 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const ariaDescribedBy =
       [describedBy, messageId].filter(Boolean).join(" ") || undefined;
 
-    const inputClassName = cx("agency-input", className);
+    const isInvalid =
+      Boolean(error) || ariaInvalid === true || ariaInvalid === "true";
+    const isDisabled =
+      Boolean(disabled) || ariaDisabled === true || ariaDisabled === "true";
+
+    const inputClassName = cx(
+      "agency-input",
+      `agency-input--${variant}`,
+      `agency-input--${size}`,
+      className,
+    );
+
+    const sharedProps = {
+      id: inputId,
+      className: inputClassName,
+      disabled,
+      "aria-invalid": error ? true : ariaInvalid,
+      "aria-disabled": ariaDisabled,
+      "aria-describedby": ariaDescribedBy,
+      "data-variant": variant,
+      "data-size": size,
+      "data-invalid": isInvalid ? "true" : undefined,
+      "data-disabled": isDisabled ? "true" : undefined,
+      ...props,
+    };
+
     const inputElement = asChild ? (
-      <Slot
-        ref={ref}
-        id={inputId}
-        className={inputClassName}
-        aria-invalid={error ? true : ariaInvalid}
-        aria-describedby={ariaDescribedBy}
-        {...props}
-      />
+      <Slot ref={ref} {...sharedProps} />
     ) : (
-      <input
-        ref={ref}
-        id={inputId}
-        className={inputClassName}
-        aria-invalid={error ? true : ariaInvalid}
-        aria-describedby={ariaDescribedBy}
-        {...props}
-      />
+      <input ref={ref} {...sharedProps} />
     );
 
     return (
@@ -64,7 +87,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ) : null}
         {inputElement}
         {error ? (
-          <span id={errorId} role="alert">
+          <span id={errorId} className="agency-field-error" role="alert">
             {error}
           </span>
         ) : hint ? (
