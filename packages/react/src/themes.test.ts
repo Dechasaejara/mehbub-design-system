@@ -28,9 +28,13 @@ describe("theme resolution", () => {
     expect(brand.colors.background).toBe(defaultTheme.colors.background);
   });
 
-  it("exports scoped CSS variables for spacing, shadows, and mode colors", () => {
-    const variables = themeToCssVariables(brand, "dark");
-    expect(variables["--agency-color-background"]).toBe("#101010");
+  it("exports scoped CSS variables for spacing, shadows, and cohesive shell colors", () => {
+    const variables = themeToCssVariables(brand, "dark", {
+      designStyle: "flat",
+    });
+    // Shell surfaces are cohesive semantic tokens; brand still owns spacing/shadows/accent.
+    expect(variables["--agency-color-background"]).toBe("#22223d");
+    expect(variables["--agency-color-action-primary"]).toBe("#123456");
     expect(variables["--agency-space-2"]).toBe("9px");
     expect(variables["--agency-shadow-sm"]).toContain("rgba(0, 0, 0, 0.2)");
   });
