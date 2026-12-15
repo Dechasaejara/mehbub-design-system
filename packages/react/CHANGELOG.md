@@ -1,5 +1,56 @@
 # @dechasaejara/react
 
+## 0.8.0
+
+### Minor Changes
+
+- 38ce97e: Add Phase 3 components with zero new runtime dependencies, token-driven UI, and `AgencyIntl` (English + Amharic) support:
+
+  - `ToastProvider`, `Toaster`, `useToast` (5 tones, 6 positions, auto-dismiss with pause-on-hover, action button).
+  - `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` (`underline`/`pills`/`enclosed`, `sm`/`md`/`lg`, horizontal/vertical roving keyboard nav).
+  - `FormModal` (modal form wrapper over `Dialog` with localized Save/Cancel, loading state, and error alert; also fixed `DialogContent` panel element from nested `<form>` to `<div>`).
+  - `Select` & `Combobox` (accessible listbox + searchable combobox, variants/sizes, descriptions, clearable, full keyboard navigation).
+  - `DateField` (styled date input with calendar icon, clear action, variants/sizes, validation states).
+
+- 996026f: Add `TextArea` form primitive with `variant` (`default`, `filled`, `subtle`), `size` (`sm`, `md`, `lg`), `resize` (`vertical`, `none`, `both`), label/hint/error handling, `asChild`, and token-driven states.
+- eb3a17b: - Add chart primitives `BarChart` (vertical and horizontal), `DonutChart`, and `Sparkline`. They use theme tokens and expose `role="img"` with an accessible label.
+  - Add `neumorphism` and `neobrutalism` and `bento` design style presets. Every style preset now has explicit light and dark rules for cards, buttons, inputs, tabs, and badges.
+  - Fix `Inline` / `Stack` named gaps (`xs`, `sm`, `md`, `lg`, `xl`). Previously `gap="sm"` resolved to an invalid CSS value and collapsed to zero.
+  - Restyle the studio sidebar: independent scroll with a sticky rail, deeper navy surface, and clearer active and hover states.
+  - Card headers stack title over description. Outlined cards use the surface color so they separate from the page canvas.
+  - Button: disabled buttons now read as clearly disabled, and loading buttons keep their label next to the spinner.
+  - Dark palette: the `dark` mode defaults move to a deeper canvas (`#090D16`), a higher-contrast surface (`#111827`), and brighter semantic accents.
+- 03a806d: - Add a `designStyle` axis to `AgencyProvider` (`modern` default, `minimalist`, `flat`, `glassmorphism`). Non-modern styles own geometry; brand colors and fonts are never changed by a style.
+  - Add opt-in style presets: `@dechasaejara/react/styles/presets/{flat,minimalist,glassmorphism}.css`.
+  - Add `DesignStyle` and `themeToCssVariables(theme, mode, { designStyle })` in `@dechasaejara/themes`.
+  - Add Button `outline` variant. Default loading text now comes from `AgencyIntl` (`common.loading`).
+  - Add `Breadcrumb` (navigation, localized accessible name) and `BentoGrid` / `BentoItem` layouts.
+  - Remove stale `data-grid.css` and `admin-ui.css` entries from the package manifest.
+- 2a4546b: Harden `Badge` with `variant` (`subtle`, `solid`, `outline`) and `size` (`sm`, `md`). Dot badges are now `role="img"` with an accessible name, and count badges expose their label without hiding the visible count. `asChild` now wraps the caller-provided element. Warning colors read optional `--agency-color-warning-subtle`, `--agency-color-warning-on-subtle`, and `--agency-color-warning-solid` tokens.
+- a3a5839: Harden `Card` with `variant` (`default`, `outlined`, `elevated`, `filled`), `padding` (`none`, `sm`, `md`, `lg`), and `interactive` (hover and focus-within affordance). `CardTitle` accepts `as` for heading level (`h2`–`h6`, default `h3`). `CardFooter` accepts `align` (`start`, `end`, `between`). The default render is unchanged.
+- b12ba89: Harden `Input` primitive with `variant` (`default`, `filled`, `subtle`), `size` (`sm`, `md`, `lg`), `data-*` state attributes, and full hover/focus/disabled/invalid token-driven styles.
+- 0de3d2d: Complete Phase 2 visual and API hardening across `Tag`, `Checkbox`, `Radio`/`RadioGroup`, `Switch`, `Dialog`, `Tooltip`, and `Accordion`:
+
+  - `Tag`: `variant` (`subtle`/`solid`/`outline`), `size` (`sm`/`md`), `leading` slot, removable button (`onRemove` + localized `common.removeTag`).
+  - `Checkbox`: SVG checkmark + `indeterminate` dash, `size` (`sm`/`md`/`lg`), `description`, invalid styling.
+  - `Radio`/`RadioGroup`: `size` (`sm`/`md`/`lg`), `variant` (`default`/`card`), option `description`, group `hint`/`error`/`disabled`.
+  - `Switch`: `size` (`sm`/`md`/`lg`), `description`, `labelPosition` (`end`/`start`), elevated thumb & smooth transition.
+  - `Dialog`: `size` (`sm`/`md`/`lg`), `footer` slot, `asChild` trigger, backdrop blur & entry animation, localized `common.closeDialog`.
+  - `Tooltip`: all 4 `side` positions (`top`/`bottom`/`left`/`right`), `tone` (`dark`/`light`), smooth opacity/transform reveal.
+  - `Accordion`: `variant` (`card`/`bordered`/`flush`), per-item `disabled`, controlled `value`/`onValueChange`, hover & focus-visible states.
+
+- 38ce97e: Enable first-class Tailwind CSS customization across all components (zero Tailwind dependency in `@dechasaejara/react`):
+
+  - Wrap `styles.css` in `@layer agency.components` and presets in `@layer agency.presets` so Tailwind utilities (`@layer utilities`) and unlayered app CSS override component defaults cleanly without `!important`.
+  - Add opt-in Tailwind v4 token bridge at `@dechasaejara/react/tailwind.css` (`bg-agency-primary`, `bg-agency-surface`, `text-agency-muted`, `border-agency-border`, `rounded-agency-md`, `shadow-agency-sm`, etc.).
+  - Add typed `classNames` slot prop to compound components (`Input`, `TextArea`, `Select`/`Combobox`, `DateField`, `Checkbox`, `Radio`/`RadioGroup`, `Switch`, `DialogContent`, `FormModal`, `Tabs`, `Accordion`, `ToastProvider`/`Toaster`).
+
+### Patch Changes
+
+- Updated dependencies [eb3a17b]
+- Updated dependencies [03a806d]
+  - @dechasaejara/themes@0.3.0
+
 ## 0.7.1
 
 ### Patch Changes

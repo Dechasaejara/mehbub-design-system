@@ -1,5 +1,13 @@
 # @dechasaejara/brand-egms
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [eb3a17b]
+- Updated dependencies [03a806d]
+  - @dechasaejara/themes@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
