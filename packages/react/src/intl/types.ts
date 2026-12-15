@@ -3,6 +3,8 @@ export type AgencyMessages = {
     loading: string;
     status: string;
     breadcrumb: string;
+    closeDialog: string;
+    removeTag: string;
   };
   grid: {
     search: string;

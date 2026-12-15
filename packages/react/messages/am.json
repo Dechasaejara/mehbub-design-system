@@ -1,7 +1,9 @@
 {
   "common": {
     "loading": "እየተጫነ ነው…",
-    "status": "ሁኔታ"
+    "status": "ሁኔታ",
+    "closeDialog": "መስኮቱን ዝጋ",
+    "removeTag": "አስወግድ"
   },
   "grid": {
     "search": "ሁሉንም መዝገቦች ፈልግ",

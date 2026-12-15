@@ -1,11 +1,13 @@
-export { Checkbox, type CheckboxProps } from "./checkbox.js";
+export { Checkbox, type CheckboxProps, type CheckboxSize } from "./checkbox.js";
 export {
   RadioGroup,
   Radio,
   type RadioGroupProps,
   type RadioProps,
+  type RadioSize,
+  type RadioGroupVariant,
 } from "./radio-group.js";
-export { Switch, type SwitchProps } from "./switch.js";
+export { Switch, type SwitchProps, type SwitchSize } from "./switch.js";
 export {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -23,12 +25,18 @@ export {
   type DialogProps,
   type DialogTriggerProps,
   type DialogContentProps,
+  type DialogSize,
 } from "./dialog.js";
 export {
   ProgressIndicator,
   type ProgressIndicatorProps,
 } from "./progress-indicator.js";
-export { Tooltip, type TooltipProps } from "./tooltip.js";
+export {
+  Tooltip,
+  type TooltipProps,
+  type TooltipSide,
+  type TooltipTone,
+} from "./tooltip.js";
 export {
   CardHeader,
   CardTitle,

@@ -5,50 +5,82 @@ import { cx } from "@dechasaejara/utils";
 import { DropdownChevron } from "../shell/DropdownChevron.js";
 import { Card } from "../components/card.js";
 
+export type AccordionVariant = "card" | "bordered" | "flush";
+
 export type AccordionItem = {
   id: string;
   title: ReactNode;
   meta?: ReactNode;
+  disabled?: boolean;
   children: ReactNode;
 };
+
+export type AccordionProps = {
+  items: AccordionItem[];
+  type?: "single" | "multiple";
+  variant?: AccordionVariant;
+  value?: string | string[];
+  defaultValue?: string | string[];
+  onValueChange?: (openIds: string[]) => void;
+  className?: string;
+};
+
+function normalizeValue(val?: string | string[]): string[] {
+  if (val === undefined) return [];
+  return Array.isArray(val) ? val : [val];
+}
 
 export function Accordion({
   items,
   type = "single",
+  variant = "card",
+  value,
   defaultValue,
+  onValueChange,
   className,
-}: {
-  items: AccordionItem[];
-  type?: "single" | "multiple";
-  defaultValue?: string | string[];
-  className?: string;
-}) {
+}: AccordionProps) {
   const groupId = useId();
-  const [openIds, setOpenIds] = useState<string[]>(() => {
+  const [uncontrolled, setUncontrolled] = useState<string[]>(() => {
     if (defaultValue === undefined) {
-      return type === "single" && items[0] ? [items[0].id] : [];
+      const firstEnabled = items.find((item) => !item.disabled);
+      return type === "single" && firstEnabled ? [firstEnabled.id] : [];
     }
-    return Array.isArray(defaultValue) ? defaultValue : [defaultValue];
+    return normalizeValue(defaultValue);
   });
 
+  const openIds = value !== undefined ? normalizeValue(value) : uncontrolled;
+
   function toggle(id: string) {
-    setOpenIds((current) => {
-      const isOpen = current.includes(id);
-      if (type === "single") return isOpen ? [] : [id];
-      return isOpen ? current.filter((item) => item !== id) : [...current, id];
-    });
+    const isOpen = openIds.includes(id);
+    const next =
+      type === "single"
+        ? isOpen
+          ? []
+          : [id]
+        : isOpen
+          ? openIds.filter((item) => item !== id)
+          : [...openIds, id];
+    if (value === undefined) setUncontrolled(next);
+    onValueChange?.(next);
   }
 
   return (
-    <div className={cx("agency-accordion", className)}>
+    <div
+      className={cx(
+        "agency-accordion",
+        `agency-accordion--${variant}`,
+        className,
+      )}
+      data-variant={variant}
+    >
       {items.map((item) => {
         const open = openIds.includes(item.id);
         const panelId = `${groupId}-${item.id}-panel`;
-
         const triggerId = `${groupId}-${item.id}-trigger`;
+        const state = open ? "open" : "closed";
 
-        return (
-          <Card key={item.id} className="agency-accordion-item">
+        const content = (
+          <>
             <h2 className="agency-accordion-heading">
               <button
                 id={triggerId}
@@ -56,7 +88,9 @@ export function Accordion({
                 className="agency-accordion-trigger"
                 aria-expanded={open}
                 aria-controls={panelId}
-                onClick={() => toggle(item.id)}
+                disabled={item.disabled}
+                data-state={state}
+                onClick={() => !item.disabled && toggle(item.id)}
               >
                 <span className="agency-accordion-title">
                   {item.title}
@@ -73,11 +107,43 @@ export function Accordion({
                 className="agency-accordion-panel"
                 role="region"
                 aria-labelledby={triggerId}
+                data-state={state}
               >
                 {item.children}
               </div>
             ) : null}
-          </Card>
+          </>
+        );
+
+        if (variant === "card") {
+          return (
+            <Card
+              key={item.id}
+              padding="none"
+              className={cx(
+                "agency-accordion-item",
+                item.disabled && "agency-accordion-item--disabled",
+              )}
+              data-state={state}
+              data-disabled={item.disabled ? "true" : undefined}
+            >
+              {content}
+            </Card>
+          );
+        }
+
+        return (
+          <div
+            key={item.id}
+            className={cx(
+              "agency-accordion-item",
+              item.disabled && "agency-accordion-item--disabled",
+            )}
+            data-state={state}
+            data-disabled={item.disabled ? "true" : undefined}
+          >
+            {content}
+          </div>
         );
       })}
     </div>

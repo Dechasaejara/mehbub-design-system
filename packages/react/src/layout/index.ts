@@ -13,5 +13,10 @@ export { LayoutGrid, GridCol } from "./layout-grid.js";
 export { PageSection, PageStatGrid, PageStat } from "./page-section.js";
 export { FormErrors } from "./form-errors.js";
 export { SwitchField, type SwitchFieldProps } from "./switch-field.js";
-export { Accordion, type AccordionItem } from "./accordion.js";
+export {
+  Accordion,
+  type AccordionItem,
+  type AccordionProps,
+  type AccordionVariant,
+} from "./accordion.js";
 export { PrimaryActions } from "./primary-actions.js";

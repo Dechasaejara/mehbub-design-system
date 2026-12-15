@@ -74,6 +74,9 @@ export type {
   BadgeVariant,
   BadgeSize,
   TagProps,
+  TagTone,
+  TagVariant,
+  TagSize,
   InlineMessageProps,
   LayoutPrimitiveProps,
   InlineProps,
@@ -100,9 +103,13 @@ export {
 } from "./interactive/index.js";
 export type {
   CheckboxProps,
+  CheckboxSize,
   RadioGroupProps,
   RadioProps,
+  RadioSize,
+  RadioGroupVariant,
   SwitchProps,
+  SwitchSize,
   DropdownMenuProps,
   DropdownMenuTriggerProps,
   DropdownMenuContentProps,
@@ -110,8 +117,11 @@ export type {
   DialogProps,
   DialogTriggerProps,
   DialogContentProps,
+  DialogSize,
   ProgressIndicatorProps,
   TooltipProps,
+  TooltipSide,
+  TooltipTone,
   CardHeaderProps,
   CardTitleProps,
   CardDescriptionProps,
@@ -177,7 +187,12 @@ export {
   Accordion,
   PrimaryActions,
 } from "./layout/index.js";
-export type { SwitchFieldProps, AccordionItem } from "./layout/index.js";
+export type {
+  SwitchFieldProps,
+  AccordionItem,
+  AccordionProps,
+  AccordionVariant,
+} from "./layout/index.js";
 
 /**
  * @stable Feature-rich data table (ported from egms-admin DataGrid).

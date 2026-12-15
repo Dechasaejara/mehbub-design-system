@@ -2,7 +2,9 @@
   "common": {
     "loading": "Loading…",
     "status": "Status",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "closeDialog": "Close dialog",
+    "removeTag": "Remove"
   },
   "grid": {
     "search": "Search all records",

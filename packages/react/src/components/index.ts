@@ -31,7 +31,13 @@ export {
   type BadgeVariant,
   type BadgeSize,
 } from "./badge.js";
-export { Tag, type TagProps } from "./tag.js";
+export {
+  Tag,
+  type TagProps,
+  type TagTone,
+  type TagVariant,
+  type TagSize,
+} from "./tag.js";
 export { InlineMessage, type InlineMessageProps } from "./inline-message.js";
 export { Stack, type LayoutPrimitiveProps } from "./stack.js";
 export { Inline, type InlineProps } from "./inline.js";

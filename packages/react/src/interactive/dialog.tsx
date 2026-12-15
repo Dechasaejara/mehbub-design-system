@@ -1,13 +1,18 @@
 "use client";
 
 import React from "react";
+import { Slot } from "@radix-ui/react-slot";
 import { cx } from "@dechasaejara/utils";
+import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
+
 type DialogContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
 };
 
 const DialogContext = React.createContext<DialogContextValue | null>(null);
+
+export type DialogSize = "sm" | "md" | "lg";
 
 export type DialogProps = {
   open?: boolean;
@@ -36,19 +41,23 @@ export function Dialog({
   );
 }
 
-export type DialogTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+export type DialogTriggerProps =
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    asChild?: boolean;
+  };
 
 export const DialogTrigger = React.forwardRef<
   HTMLButtonElement,
   DialogTriggerProps
->(function DialogTrigger({ onClick, ...props }, ref) {
+>(function DialogTrigger({ asChild = false, onClick, ...props }, ref) {
   const ctx = React.useContext(DialogContext);
   if (!ctx) throw new Error("DialogTrigger requires Dialog.");
+  const Comp = asChild ? Slot : "button";
   return (
-    <button
+    <Comp
       ref={ref}
-      type="button"
-      onClick={(event) => {
+      {...(!asChild ? { type: "button" as const } : {})}
+      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
         ctx.setOpen(true);
         onClick?.(event);
       }}
@@ -59,8 +68,10 @@ export const DialogTrigger = React.forwardRef<
 
 export type DialogContentProps =
   React.DialogHTMLAttributes<HTMLDialogElement> & {
+    size?: DialogSize;
     title?: string;
     description?: string;
+    footer?: React.ReactNode;
     closeLabel?: string;
   };
 
@@ -69,18 +80,24 @@ export const DialogContent = React.forwardRef<
   DialogContentProps
 >(function DialogContent(
   {
+    size = "md",
     className,
     children,
     title,
     description,
-    closeLabel = "Close dialog",
+    footer,
+    closeLabel,
     onCancel,
     ...props
   },
   ref,
 ) {
+  const intl = useAgencyIntl();
   const ctx = React.useContext(DialogContext);
   const dialogRef = React.useRef<HTMLDialogElement | null>(null);
+  const titleId = React.useId();
+  const descId = React.useId();
+  const resolvedCloseLabel = closeLabel ?? intl.t("common.closeDialog");
 
   React.useImperativeHandle(ref, () => dialogRef.current as HTMLDialogElement);
 
@@ -102,7 +119,11 @@ export const DialogContent = React.forwardRef<
   return (
     <dialog
       ref={dialogRef}
-      className={cx("agency-dialog", className)}
+      className={cx("agency-dialog", `agency-dialog--${size}`, className)}
+      aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descId : undefined}
+      data-size={size}
+      data-state={ctx.open ? "open" : "closed"}
       onCancel={(event) => {
         ctx.setOpen(false);
         onCancel?.(event);
@@ -112,19 +133,41 @@ export const DialogContent = React.forwardRef<
     >
       <form method="dialog" className="agency-dialog-panel">
         <header className="agency-dialog-header">
-          {title ? <h2 className="agency-dialog-title">{title}</h2> : null}
+          <div className="agency-dialog-heading">
+            {title ? (
+              <h2 id={titleId} className="agency-dialog-title">
+                {title}
+              </h2>
+            ) : null}
+            {description ? (
+              <p id={descId} className="agency-dialog-description">
+                {description}
+              </p>
+            ) : null}
+          </div>
           <button
             type="submit"
             className="agency-dialog-close"
-            aria-label={closeLabel}
+            aria-label={resolvedCloseLabel}
           >
-            ×
+            <svg
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
           </button>
         </header>
-        {description ? (
-          <p className="agency-dialog-description">{description}</p>
-        ) : null}
         <div className="agency-dialog-body">{children}</div>
+        {footer ? (
+          <footer className="agency-dialog-footer">{footer}</footer>
+        ) : null}
       </form>
     </dialog>
   );
