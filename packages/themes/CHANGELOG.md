@@ -1,5 +1,16 @@
 # @dechasaejara/themes
 
+## 0.4.0
+
+### Minor Changes
+
+- bb651d0: Volgh modern admin shell: cohesive surfaces, shell chrome for all design styles, Sidebar/Topbar, and Elements studios (Form Select, Navs & Tabs, Breadcrumb).
+
+### Patch Changes
+
+- Updated dependencies [bb651d0]
+  - @dechasaejara/tokens@0.3.0
+
 ## 0.3.0
 
 ### Minor Changes

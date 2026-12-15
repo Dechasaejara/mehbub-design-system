@@ -1,5 +1,11 @@
 # @dechasaejara/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- bb651d0: Volgh modern admin shell: cohesive surfaces, shell chrome for all design styles, Sidebar/Topbar, and Elements studios (Form Select, Navs & Tabs, Breadcrumb).
+
 ## 0.2.0
 
 ### Minor Changes
