@@ -3386,8 +3386,8 @@
   color: var(--agency-color-success, #16805d);
 }
 .agency-badge--warning {
-  background: #fff1d6;
-  color: #754600;
+  background: var(--agency-color-warning-subtle, #fff1d6);
+  color: var(--agency-color-warning-on-subtle, #754600);
 }
 .agency-badge--danger {
   background: color-mix(
@@ -3396,6 +3396,39 @@
     var(--agency-color-background)
   );
   color: var(--agency-color-danger, #b42318);
+}
+.agency-badge--solid.agency-badge--neutral {
+  background: var(--agency-color-text);
+  color: var(--agency-color-background);
+}
+.agency-badge--solid.agency-badge--info {
+  background: var(--agency-color-primary);
+  color: var(--agency-color-on-primary);
+}
+.agency-badge--solid.agency-badge--success {
+  background: var(--agency-color-success, #16805d);
+  color: #ffffff;
+}
+.agency-badge--solid.agency-badge--warning {
+  background: var(--agency-color-warning-solid, #b76c12);
+  color: #ffffff;
+}
+.agency-badge--solid.agency-badge--danger {
+  background: var(--agency-color-danger, #b42318);
+  color: #ffffff;
+}
+.agency-badge--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.agency-badge--outline.agency-badge--neutral {
+  color: var(--agency-color-muted);
+}
+.agency-badge--sm {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 1px 5px;
+  font-size: 10px;
 }
 .agency-badge--dot {
   min-width: 10px;

@@ -24,7 +24,13 @@ export {
   type TextAreaResize,
 } from "./textarea.js";
 export { Avatar, type AvatarProps } from "./avatar.js";
-export { Badge, type BadgeProps } from "./badge.js";
+export {
+  Badge,
+  type BadgeProps,
+  type BadgeTone,
+  type BadgeVariant,
+  type BadgeSize,
+} from "./badge.js";
 export { Tag, type TagProps } from "./tag.js";
 export { InlineMessage, type InlineMessageProps } from "./inline-message.js";
 export { Stack, type LayoutPrimitiveProps } from "./stack.js";
