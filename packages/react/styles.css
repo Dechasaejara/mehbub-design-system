@@ -3117,6 +3117,64 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--agency-color-border);
 }
+.agency-card-footer--start {
+  justify-content: flex-start;
+}
+.agency-card-footer--end {
+  justify-content: flex-end;
+}
+.agency-card-footer--between {
+  justify-content: space-between;
+}
+.agency-card--outlined {
+  background: transparent;
+}
+.agency-card--filled {
+  background: color-mix(
+    in srgb,
+    var(--agency-color-surface) 94%,
+    var(--agency-color-text) 6%
+  );
+}
+.agency-card--elevated {
+  border-color: transparent;
+  box-shadow: var(--agency-shadow-md, var(--agency-shadow-sm, none));
+}
+.agency-card--pad-none {
+  padding: 0;
+}
+.agency-card--pad-sm {
+  padding: 0.75rem;
+}
+.agency-card--pad-md {
+  padding: var(--agency-card-padding, 1rem);
+}
+.agency-card--pad-lg {
+  padding: var(--agency-card-padding-lg, 1.5rem);
+}
+.agency-card--interactive {
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.agency-card--interactive:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--agency-color-primary) 40%,
+    var(--agency-color-border)
+  );
+  box-shadow: var(--agency-shadow-md, var(--agency-shadow-sm, none));
+}
+.agency-card--interactive:focus-within {
+  outline: var(--agency-focus-ring-width, 3px) solid
+    color-mix(in srgb, var(--agency-color-primary) 35%, transparent);
+  outline-offset: var(--agency-focus-ring-offset, 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .agency-card--interactive {
+    transition: none;
+  }
+}
 .agency-input {
   width: 100%;
   box-sizing: border-box;

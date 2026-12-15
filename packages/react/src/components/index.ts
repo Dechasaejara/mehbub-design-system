@@ -4,7 +4,12 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from "./button.js";
-export { Card } from "./card.js";
+export {
+  Card,
+  type CardProps,
+  type CardVariant,
+  type CardPadding,
+} from "./card.js";
 export {
   Input,
   type InputProps,

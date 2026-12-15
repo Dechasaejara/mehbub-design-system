@@ -65,6 +65,9 @@ export type {
   TextAreaVariant,
   TextAreaSize,
   TextAreaResize,
+  CardProps,
+  CardVariant,
+  CardPadding,
   AvatarProps,
   BadgeProps,
   TagProps,
@@ -110,6 +113,8 @@ export type {
   CardTitleProps,
   CardDescriptionProps,
   CardFooterProps,
+  CardFooterAlign,
+  CardTitleLevel,
 } from "./interactive/index.js";
 
 /**

@@ -38,4 +38,6 @@ export {
   type CardTitleProps,
   type CardDescriptionProps,
   type CardFooterProps,
+  type CardFooterAlign,
+  type CardTitleLevel,
 } from "./card-parts.js";
