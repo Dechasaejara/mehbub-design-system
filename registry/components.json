@@ -26,6 +26,14 @@
       "description": "Captures text, numbers, passwords, search queries, or dates"
     },
     {
+      "name": "TextArea",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Multi-line text input with variants, sizes, resize control, and validation states"
+    },
+    {
       "name": "Checkbox",
       "category": "form-controls",
       "maturity": "stable",

@@ -11,6 +11,13 @@ export {
   type InputVariant,
   type InputSize,
 } from "./input.js";
+export {
+  TextArea,
+  type TextAreaProps,
+  type TextAreaVariant,
+  type TextAreaSize,
+  type TextAreaResize,
+} from "./textarea.js";
 export { Avatar, type AvatarProps } from "./avatar.js";
 export { Badge, type BadgeProps } from "./badge.js";
 export { Tag, type TagProps } from "./tag.js";
