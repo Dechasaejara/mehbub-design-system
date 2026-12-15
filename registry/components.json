@@ -274,6 +274,46 @@
       "platforms": ["react"],
       "since": "0.8.0",
       "description": "Asymmetric 3-column tile layout that collapses to one column on small screens"
+    },
+    {
+      "name": "Toast",
+      "category": "feedback",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Transient status and alert notifications via ToastProvider and useToast"
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Accessible tabbed navigation with underline, pills, and enclosed variants"
+    },
+    {
+      "name": "FormModal",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Modal dialog wired for form submission, loading state, and error banners"
+    },
+    {
+      "name": "Select",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Accessible listbox dropdown with searchable Combobox mode and keyboard navigation"
+    },
+    {
+      "name": "DateField",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Token-styled date input with calendar icon, clear action, and validation states"
     }
   ]
 }

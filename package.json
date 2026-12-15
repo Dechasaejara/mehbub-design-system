@@ -27,6 +27,7 @@
     "check:react-styles": "node scripts/check-react-styles.mjs",
     "packages:status": "node scripts/package-status.mjs",
     "build:report": "node scripts/build-report.mjs",
+    "size:report": "node scripts/bundle-size-report.mjs",
     "generate:component": "node scripts/generate-component.mjs",
     "create-component": "node scripts/generate-component.mjs",
     "generate:theme": "node scripts/generate-theme.mjs",

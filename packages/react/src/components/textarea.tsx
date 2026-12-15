@@ -8,6 +8,14 @@ export type TextAreaVariant = "default" | "filled" | "subtle";
 export type TextAreaSize = "sm" | "md" | "lg";
 export type TextAreaResize = "vertical" | "none" | "both";
 
+export type TextAreaClassNames = {
+  root?: string;
+  label?: string;
+  textarea?: string;
+  hint?: string;
+  error?: string;
+};
+
 export type TextAreaProps = Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   "size"
@@ -18,6 +26,7 @@ export type TextAreaProps = Omit<
   label?: string;
   hint?: string;
   error?: string;
+  classNames?: TextAreaClassNames;
   asChild?: boolean;
 };
 
@@ -33,6 +42,7 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
       error,
       id,
       className,
+      classNames,
       disabled,
       "aria-describedby": describedBy,
       "aria-invalid": ariaInvalid,
@@ -61,6 +71,7 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
       `agency-textarea--${size}`,
       `agency-textarea--resize-${resize}`,
       className,
+      classNames?.textarea,
     );
 
     const sharedProps = {
@@ -85,19 +96,26 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
     );
 
     return (
-      <div className="agency-field">
+      <div className={cx("agency-field", classNames?.root)}>
         {label ? (
-          <label className="agency-label" htmlFor={textareaId}>
+          <label
+            className={cx("agency-label", classNames?.label)}
+            htmlFor={textareaId}
+          >
             {label}
           </label>
         ) : null}
         {textareaElement}
         {error ? (
-          <span id={errorId} className="agency-field-error" role="alert">
+          <span
+            id={errorId}
+            className={cx("agency-field-error", classNames?.error)}
+            role="alert"
+          >
             {error}
           </span>
         ) : hint ? (
-          <span id={hintId} className="agency-muted">
+          <span id={hintId} className={cx("agency-muted", classNames?.hint)}>
             {hint}
           </span>
         ) : null}

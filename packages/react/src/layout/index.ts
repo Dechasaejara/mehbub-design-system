@@ -18,5 +18,6 @@ export {
   type AccordionItem,
   type AccordionProps,
   type AccordionVariant,
+  type AccordionClassNames,
 } from "./accordion.js";
 export { PrimaryActions } from "./primary-actions.js";

@@ -15,6 +15,14 @@ export type AccordionItem = {
   children: ReactNode;
 };
 
+export type AccordionClassNames = {
+  root?: string;
+  item?: string;
+  trigger?: string;
+  title?: string;
+  panel?: string;
+};
+
 export type AccordionProps = {
   items: AccordionItem[];
   type?: "single" | "multiple";
@@ -23,6 +31,7 @@ export type AccordionProps = {
   defaultValue?: string | string[];
   onValueChange?: (openIds: string[]) => void;
   className?: string;
+  classNames?: AccordionClassNames;
 };
 
 function normalizeValue(val?: string | string[]): string[] {
@@ -38,6 +47,7 @@ export function Accordion({
   defaultValue,
   onValueChange,
   className,
+  classNames,
 }: AccordionProps) {
   const groupId = useId();
   const [uncontrolled, setUncontrolled] = useState<string[]>(() => {
@@ -70,6 +80,7 @@ export function Accordion({
         "agency-accordion",
         `agency-accordion--${variant}`,
         className,
+        classNames?.root,
       )}
       data-variant={variant}
     >
@@ -85,14 +96,16 @@ export function Accordion({
               <button
                 id={triggerId}
                 type="button"
-                className="agency-accordion-trigger"
+                className={cx("agency-accordion-trigger", classNames?.trigger)}
                 aria-expanded={open}
                 aria-controls={panelId}
                 disabled={item.disabled}
                 data-state={state}
                 onClick={() => !item.disabled && toggle(item.id)}
               >
-                <span className="agency-accordion-title">
+                <span
+                  className={cx("agency-accordion-title", classNames?.title)}
+                >
                   {item.title}
                   {item.meta ? (
                     <span className="agency-accordion-meta">{item.meta}</span>
@@ -104,7 +117,7 @@ export function Accordion({
             {open ? (
               <div
                 id={panelId}
-                className="agency-accordion-panel"
+                className={cx("agency-accordion-panel", classNames?.panel)}
                 role="region"
                 aria-labelledby={triggerId}
                 data-state={state}
@@ -123,6 +136,7 @@ export function Accordion({
               className={cx(
                 "agency-accordion-item",
                 item.disabled && "agency-accordion-item--disabled",
+                classNames?.item,
               )}
               data-state={state}
               data-disabled={item.disabled ? "true" : undefined}
@@ -138,6 +152,7 @@ export function Accordion({
             className={cx(
               "agency-accordion-item",
               item.disabled && "agency-accordion-item--disabled",
+              classNames?.item,
             )}
             data-state={state}
             data-disabled={item.disabled ? "true" : undefined}

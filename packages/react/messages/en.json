@@ -4,7 +4,14 @@
     "status": "Status",
     "breadcrumb": "Breadcrumb",
     "closeDialog": "Close dialog",
-    "removeTag": "Remove"
+    "removeTag": "Remove",
+    "dismiss": "Dismiss",
+    "save": "Save",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "selectOption": "Select an option…",
+    "searchOptions": "Search options…",
+    "noOptions": "No options found"
   },
   "grid": {
     "search": "Search all records",

@@ -19,7 +19,7 @@
     "dist",
     "messages",
     "styles.css",
-    "styles/presets"
+    "styles"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -38,6 +38,7 @@
       "require": "./dist/cjs/index.js"
     },
     "./styles.css": "./styles.css",
+    "./tailwind.css": "./styles/tailwind.css",
     "./styles/presets/*": "./styles/presets/*",
     "./messages/en.json": "./messages/en.json",
     "./messages/am.json": "./messages/am.json",

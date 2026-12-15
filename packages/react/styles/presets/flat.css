@@ -4,12 +4,16 @@
  * Usage: import "@dechasaejara/react/styles/presets/flat.css";
  * and render <AgencyProvider designStyle="flat">.
  */
-.agency-root[data-design-style="flat"] {
-  --agency-radius-sm: 2px;
-  --agency-radius-md: 3px;
-  --agency-radius-lg: 4px;
-  --agency-radius-pill: 4px;
-  --agency-shadow-sm: none;
-  --agency-shadow-md: none;
-  --agency-button-border-width: 2px;
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="flat"] {
+    --agency-radius-sm: 2px;
+    --agency-radius-md: 3px;
+    --agency-radius-lg: 4px;
+    --agency-radius-pill: 4px;
+    --agency-shadow-sm: none;
+    --agency-shadow-md: none;
+    --agency-button-border-width: 2px;
+  }
 }

@@ -9,6 +9,7 @@ import {
   collectDoctorIssues,
 } from "./doctor-checks.js";
 import { initSmart } from "./init-smart.js";
+import { runHandover } from "./handover.js";
 import { runUpdate } from "./update.js";
 import { exists, slugify, title } from "./utils.js";
 
@@ -20,11 +21,21 @@ const componentCatalog = [
   "Button",
   "Card",
   "Input",
+  "TextArea",
+  "Select",
+  "Combobox",
+  "DateField",
   "Checkbox",
   "RadioGroup",
   "Switch",
   "DropdownMenu",
   "Dialog",
+  "FormModal",
+  "ToastProvider",
+  "Tabs",
+  "Accordion",
+  "Breadcrumb",
+  "BentoGrid",
   "ProgressIndicator",
   "Tooltip",
   "Avatar",
@@ -75,6 +86,7 @@ Commands:
   agency doctor [--json] [--fix]
   agency components [--json]
   agency add <component> [--out path]
+  agency handover [--out vendor/design-system] [--no-source] [--dry-run]
   agency create-client --name <slug> [--dir path] [--force]
   agency --version
 
@@ -359,7 +371,31 @@ try {
         `Available components:\n${componentCatalog.map((name) => `  ${name}`).join("\n")}`,
       );
   } else if (command === "add") await addComponent();
-  else if (command === "create-client") await createClient();
+  else if (command === "handover") {
+    const dryRun = enabled("dry-run");
+    const result = await runHandover(process.cwd(), scope, {
+      outDir: flag("out", "vendor/design-system"),
+      includeSource: !enabled("no-source"),
+      dryRun,
+    });
+    console.log(
+      `${dryRun ? "Dry run — would vendor" : "Vendored"} ${result.vendored.length} package(s):`,
+    );
+    for (const item of result.vendored) {
+      console.log(`  - ${item.name}@${item.version} -> ${item.tarball}`);
+    }
+    if (result.sourceCopied.length > 0) {
+      console.log(
+        `${dryRun ? "Would snapshot" : "Snapshotted"} MIT source for ${result.sourceCopied.length} package(s).`,
+      );
+    }
+    if (result.npmrcCleaned) {
+      console.log(
+        `${dryRun ? "Would remove" : "Removed"} private registry token entries from .npmrc.`,
+      );
+    }
+    if (!dryRun) console.log(`Wrote ${result.handoverDocPath}`);
+  } else if (command === "create-client") await createClient();
   else
     throw new Error(
       `Unknown command "${command}". Run agency --help for usage.`,

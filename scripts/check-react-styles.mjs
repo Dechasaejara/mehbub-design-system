@@ -68,10 +68,20 @@ for (const banned of BANNED_SPLIT_FILES) {
 if (!pkg.exports?.["./styles.css"]) {
   fail('package.json exports must expose "./styles.css"');
 }
+const ALLOWED_CSS_EXPORTS = new Set(["./styles.css", "./tailwind.css"]);
 for (const key of Object.keys(pkg.exports ?? {})) {
-  if (key.endsWith(".css") && key !== "./styles.css") {
+  if (key.endsWith(".css") && !ALLOWED_CSS_EXPORTS.has(key)) {
     fail(`package.json must not export extra CSS entry ${key}`);
   }
+}
+if (!css.includes("@layer agency.components")) {
+  fail(
+    "styles.css must wrap component rules in @layer agency.components for Tailwind override compatibility",
+  );
+}
+const tailwindBridgePath = join(reactRoot, "styles", "tailwind.css");
+if (!existsSync(tailwindBridgePath)) {
+  fail(`missing Tailwind token bridge ${tailwindBridgePath}`);
 }
 if (pkg.style !== "./styles.css") {
   fail('package.json "style" must be "./styles.css"');

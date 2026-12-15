@@ -3,7 +3,14 @@
     "loading": "እየተጫነ ነው…",
     "status": "ሁኔታ",
     "closeDialog": "መስኮቱን ዝጋ",
-    "removeTag": "አስወግድ"
+    "removeTag": "አስወግድ",
+    "dismiss": "ዝጋ",
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "clear": "አጽዳ",
+    "selectOption": "አማራጭ ይምረጡ…",
+    "searchOptions": "አማራጮችን ፈልግ…",
+    "noOptions": "ምንም አማራጭ አልተገኘም"
   },
   "grid": {
     "search": "ሁሉንም መዝገቦች ፈልግ",

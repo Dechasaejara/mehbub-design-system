@@ -15,6 +15,7 @@ export {
   type InputProps,
   type InputVariant,
   type InputSize,
+  type InputClassNames,
 } from "./input.js";
 export {
   TextArea,
@@ -22,7 +23,25 @@ export {
   type TextAreaVariant,
   type TextAreaSize,
   type TextAreaResize,
+  type TextAreaClassNames,
 } from "./textarea.js";
+export {
+  Select,
+  Combobox,
+  type SelectProps,
+  type ComboboxProps,
+  type SelectOption,
+  type SelectVariant,
+  type SelectSize,
+  type SelectClassNames,
+} from "./select.js";
+export {
+  DateField,
+  type DateFieldProps,
+  type DateFieldVariant,
+  type DateFieldSize,
+  type DateFieldClassNames,
+} from "./date-field.js";
 export { Avatar, type AvatarProps } from "./avatar.js";
 export {
   Badge,

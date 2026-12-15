@@ -5,13 +5,17 @@
  * Usage: import "@dechasaejara/react/styles/presets/glassmorphism.css";
  * and render <AgencyProvider designStyle="glassmorphism">.
  */
-.agency-root[data-design-style="glassmorphism"] {
-  --agency-radius-sm: 12px;
-  --agency-radius-md: 16px;
-  --agency-radius-lg: 20px;
-  --agency-radius-pill: 999px;
-  --agency-shadow-sm: var(--agency-glass-shadow-rest);
-  --agency-shadow-md: var(--agency-glass-shadow-hover);
-  --agency-glass-regular-blur: blur(20px) saturate(180%);
-  --agency-glass-clear-blur: blur(12px) saturate(160%);
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="glassmorphism"] {
+    --agency-radius-sm: 12px;
+    --agency-radius-md: 16px;
+    --agency-radius-lg: 20px;
+    --agency-radius-pill: 999px;
+    --agency-shadow-sm: var(--agency-glass-shadow-rest);
+    --agency-shadow-md: var(--agency-glass-shadow-hover);
+    --agency-glass-regular-blur: blur(20px) saturate(180%);
+    --agency-glass-clear-blur: blur(12px) saturate(160%);
+  }
 }

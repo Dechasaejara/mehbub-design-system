@@ -5,6 +5,14 @@ import { cx } from "@dechasaejara/utils";
 
 export type SwitchSize = "sm" | "md" | "lg";
 
+export type SwitchClassNames = {
+  root?: string;
+  track?: string;
+  thumb?: string;
+  label?: string;
+  description?: string;
+};
+
 export type SwitchProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
   "role" | "type" | "onChange"
@@ -16,6 +24,7 @@ export type SwitchProps = Omit<
   label?: string;
   description?: string;
   labelPosition?: "end" | "start";
+  classNames?: SwitchClassNames;
 };
 
 export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
@@ -30,6 +39,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       labelPosition = "end",
       disabled,
       className,
+      classNames,
       id,
       "aria-describedby": describedBy,
       ...props
@@ -62,6 +72,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           `agency-switch-field--${labelPosition}`,
           disabled && "agency-switch-field--disabled",
           className,
+          classNames?.root,
         )}
         data-size={size}
         data-state={isOn ? "checked" : "unchecked"}
@@ -79,23 +90,36 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             "agency-switch",
             `agency-switch--${size}`,
             isOn && "agency-switch--on",
+            classNames?.track,
           )}
           data-state={isOn ? "checked" : "unchecked"}
           data-size={size}
           onClick={toggle}
           {...props}
         >
-          <span className="agency-switch-thumb" aria-hidden="true" />
+          <span
+            className={cx("agency-switch-thumb", classNames?.thumb)}
+            aria-hidden="true"
+          />
         </button>
         {label || description ? (
           <div className="agency-switch-copy">
             {label ? (
-              <label className="agency-switch-label" htmlFor={switchId}>
+              <label
+                className={cx("agency-switch-label", classNames?.label)}
+                htmlFor={switchId}
+              >
                 {label}
               </label>
             ) : null}
             {description ? (
-              <span id={descId} className="agency-switch-description">
+              <span
+                id={descId}
+                className={cx(
+                  "agency-switch-description",
+                  classNames?.description,
+                )}
+              >
                 {description}
               </span>
             ) : null}

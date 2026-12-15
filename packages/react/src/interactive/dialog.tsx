@@ -66,6 +66,17 @@ export const DialogTrigger = React.forwardRef<
   );
 });
 
+export type DialogClassNames = {
+  dialog?: string;
+  panel?: string;
+  header?: string;
+  title?: string;
+  description?: string;
+  body?: string;
+  footer?: string;
+  close?: string;
+};
+
 export type DialogContentProps =
   React.DialogHTMLAttributes<HTMLDialogElement> & {
     size?: DialogSize;
@@ -73,6 +84,7 @@ export type DialogContentProps =
     description?: string;
     footer?: React.ReactNode;
     closeLabel?: string;
+    classNames?: DialogClassNames;
   };
 
 export const DialogContent = React.forwardRef<
@@ -82,6 +94,7 @@ export const DialogContent = React.forwardRef<
   {
     size = "md",
     className,
+    classNames,
     children,
     title,
     description,
@@ -119,7 +132,12 @@ export const DialogContent = React.forwardRef<
   return (
     <dialog
       ref={dialogRef}
-      className={cx("agency-dialog", `agency-dialog--${size}`, className)}
+      className={cx(
+        "agency-dialog",
+        `agency-dialog--${size}`,
+        className,
+        classNames?.dialog,
+      )}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descId : undefined}
       data-size={size}
@@ -131,24 +149,34 @@ export const DialogContent = React.forwardRef<
       onClose={() => ctx.setOpen(false)}
       {...props}
     >
-      <form method="dialog" className="agency-dialog-panel">
-        <header className="agency-dialog-header">
+      <div className={cx("agency-dialog-panel", classNames?.panel)}>
+        <header className={cx("agency-dialog-header", classNames?.header)}>
           <div className="agency-dialog-heading">
             {title ? (
-              <h2 id={titleId} className="agency-dialog-title">
+              <h2
+                id={titleId}
+                className={cx("agency-dialog-title", classNames?.title)}
+              >
                 {title}
               </h2>
             ) : null}
             {description ? (
-              <p id={descId} className="agency-dialog-description">
+              <p
+                id={descId}
+                className={cx(
+                  "agency-dialog-description",
+                  classNames?.description,
+                )}
+              >
                 {description}
               </p>
             ) : null}
           </div>
           <button
-            type="submit"
-            className="agency-dialog-close"
+            type="button"
+            className={cx("agency-dialog-close", classNames?.close)}
             aria-label={resolvedCloseLabel}
+            onClick={() => ctx.setOpen(false)}
           >
             <svg
               viewBox="0 0 16 16"
@@ -164,11 +192,15 @@ export const DialogContent = React.forwardRef<
             </svg>
           </button>
         </header>
-        <div className="agency-dialog-body">{children}</div>
+        <div className={cx("agency-dialog-body", classNames?.body)}>
+          {children}
+        </div>
         {footer ? (
-          <footer className="agency-dialog-footer">{footer}</footer>
+          <footer className={cx("agency-dialog-footer", classNames?.footer)}>
+            {footer}
+          </footer>
         ) : null}
-      </form>
+      </div>
     </dialog>
   );
 });

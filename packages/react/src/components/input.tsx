@@ -7,6 +7,14 @@ import { cx } from "@dechasaejara/utils";
 export type InputVariant = "default" | "filled" | "subtle";
 export type InputSize = "sm" | "md" | "lg";
 
+export type InputClassNames = {
+  root?: string;
+  label?: string;
+  input?: string;
+  hint?: string;
+  error?: string;
+};
+
 export type InputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "size"
@@ -16,6 +24,7 @@ export type InputProps = Omit<
   label?: string;
   hint?: string;
   error?: string;
+  classNames?: InputClassNames;
   asChild?: boolean;
 };
 
@@ -29,6 +38,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       error,
       id,
       className,
+      classNames,
       disabled,
       "aria-describedby": describedBy,
       "aria-invalid": ariaInvalid,
@@ -56,6 +66,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       `agency-input--${variant}`,
       `agency-input--${size}`,
       className,
+      classNames?.input,
     );
 
     const sharedProps = {
@@ -79,19 +90,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     );
 
     return (
-      <div className="agency-field">
+      <div className={cx("agency-field", classNames?.root)}>
         {label ? (
-          <label className="agency-label" htmlFor={inputId}>
+          <label
+            className={cx("agency-label", classNames?.label)}
+            htmlFor={inputId}
+          >
             {label}
           </label>
         ) : null}
         {inputElement}
         {error ? (
-          <span id={errorId} className="agency-field-error" role="alert">
+          <span
+            id={errorId}
+            className={cx("agency-field-error", classNames?.error)}
+            role="alert"
+          >
             {error}
           </span>
         ) : hint ? (
-          <span id={hintId} className="agency-muted">
+          <span id={hintId} className={cx("agency-muted", classNames?.hint)}>
             {hint}
           </span>
         ) : null}

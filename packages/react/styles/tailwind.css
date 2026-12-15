@@ -1,0 +1,36 @@
+/*
+ * Optional Tailwind CSS v4 token bridge for @dechasaejara/react.
+ * Maps live --agency-* CSS variables (brand theme + dark mode + designStyle)
+ * to Tailwind utility classes: bg-agency-primary, text-agency-muted,
+ * border-agency-border, rounded-agency-md, shadow-agency-sm, etc.
+ *
+ * Usage in your app CSS:
+ *   @import "@dechasaejara/react/styles.css";
+ *   @import "@dechasaejara/react/tailwind.css";
+ *   @import "tailwindcss";
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@theme inline {
+  --color-agency-primary: var(--agency-color-primary);
+  --color-agency-on-primary: var(--agency-color-on-primary);
+  --color-agency-background: var(--agency-color-background);
+  --color-agency-surface: var(--agency-color-surface);
+  --color-agency-text: var(--agency-color-text);
+  --color-agency-muted: var(--agency-color-muted);
+  --color-agency-border: var(--agency-color-border);
+  --color-agency-success: var(--agency-color-success, #16805d);
+  --color-agency-warning: var(--agency-color-warning-solid, #b76c12);
+  --color-agency-danger: var(--agency-color-danger, #b42318);
+
+  --radius-agency-sm: var(--agency-radius-sm, 6px);
+  --radius-agency-md: var(--agency-radius-md, 8px);
+  --radius-agency-lg: var(--agency-radius-lg, 12px);
+  --radius-agency-pill: var(--agency-radius-pill, 9999px);
+
+  --shadow-agency-sm: var(--agency-shadow-sm, none);
+  --shadow-agency-md: var(--agency-shadow-md, none);
+  --shadow-agency-lg: var(--agency-shadow-lg, none);
+
+  --font-agency-sans: var(--agency-font-family, Inter, system-ui, sans-serif);
+}

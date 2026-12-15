@@ -5,6 +5,16 @@ import { cx } from "@dechasaejara/utils";
 
 export type CheckboxSize = "sm" | "md" | "lg";
 
+export type CheckboxClassNames = {
+  root?: string;
+  control?: string;
+  indicator?: string;
+  label?: string;
+  description?: string;
+  hint?: string;
+  error?: string;
+};
+
 export type CheckboxProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "type" | "size"
@@ -15,6 +25,7 @@ export type CheckboxProps = Omit<
   description?: string;
   hint?: string;
   error?: string;
+  classNames?: CheckboxClassNames;
 };
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
@@ -28,6 +39,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       error,
       id,
       className,
+      classNames,
       disabled,
       "aria-describedby": describedBy,
       "aria-invalid": ariaInvalid,
@@ -63,7 +75,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 
     return (
       <div
-        className="agency-checkbox-field"
+        className={cx("agency-checkbox-field", classNames?.root)}
         data-size={size}
         data-invalid={isInvalid ? "true" : undefined}
         data-disabled={disabled ? "true" : undefined}
@@ -75,6 +87,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             disabled && "agency-checkbox--disabled",
             isInvalid && "agency-checkbox--invalid",
             className,
+            classNames?.control,
           )}
           htmlFor={inputId}
         >
@@ -89,7 +102,10 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             data-indeterminate={indeterminate ? "true" : undefined}
             {...props}
           />
-          <span className="agency-checkbox-indicator" aria-hidden="true">
+          <span
+            className={cx("agency-checkbox-indicator", classNames?.indicator)}
+            aria-hidden="true"
+          >
             <svg
               className="agency-checkbox-check"
               viewBox="0 0 12 12"
@@ -115,10 +131,20 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           {label || description ? (
             <span className="agency-checkbox-copy">
               {label ? (
-                <span className="agency-checkbox-label">{label}</span>
+                <span
+                  className={cx("agency-checkbox-label", classNames?.label)}
+                >
+                  {label}
+                </span>
               ) : null}
               {description ? (
-                <span id={descId} className="agency-checkbox-description">
+                <span
+                  id={descId}
+                  className={cx(
+                    "agency-checkbox-description",
+                    classNames?.description,
+                  )}
+                >
                   {description}
                 </span>
               ) : null}
@@ -126,11 +152,15 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           ) : null}
         </label>
         {error ? (
-          <span id={errorId} role="alert" className="agency-field-error">
+          <span
+            id={errorId}
+            role="alert"
+            className={cx("agency-field-error", classNames?.error)}
+          >
             {error}
           </span>
         ) : hint ? (
-          <span id={hintId} className="agency-muted">
+          <span id={hintId} className={cx("agency-muted", classNames?.hint)}>
             {hint}
           </span>
         ) : null}

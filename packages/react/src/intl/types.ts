@@ -5,6 +5,13 @@ export type AgencyMessages = {
     breadcrumb: string;
     closeDialog: string;
     removeTag: string;
+    dismiss: string;
+    save: string;
+    cancel: string;
+    clear: string;
+    selectOption: string;
+    searchOptions: string;
+    noOptions: string;
   };
   grid: {
     search: string;
