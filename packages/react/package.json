@@ -19,8 +19,7 @@
     "dist",
     "messages",
     "styles.css",
-    "data-grid.css",
-    "admin-ui.css"
+    "styles/presets"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -39,8 +38,7 @@
       "require": "./dist/cjs/index.js"
     },
     "./styles.css": "./styles.css",
-    "./data-grid.css": "./data-grid.css",
-    "./admin-ui.css": "./admin-ui.css",
+    "./styles/presets/*": "./styles/presets/*",
     "./messages/en.json": "./messages/en.json",
     "./messages/am.json": "./messages/am.json",
     "./messages/manifest.json": "./messages/manifest.json",

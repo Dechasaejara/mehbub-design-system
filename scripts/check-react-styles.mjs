@@ -85,6 +85,23 @@ if (extraCss.length) {
   fail(`unexpected CSS files in package root: ${extraCss.join(", ")}`);
 }
 
+// Opt-in design style presets: geometry and material only, scoped to the
+// data-design-style attribute, never brand colors or fonts.
+const DESIGN_STYLE_PRESETS = ["flat", "minimalist", "glassmorphism"];
+for (const preset of DESIGN_STYLE_PRESETS) {
+  const presetPath = join(reactRoot, "styles", "presets", `${preset}.css`);
+  if (!existsSync(presetPath)) {
+    fail(`missing design style preset ${presetPath}`);
+  }
+  const presetCss = readFileSync(presetPath, "utf8");
+  if (!presetCss.includes(`[data-design-style="${preset}"]`)) {
+    fail(`${preset}.css must be scoped to [data-design-style="${preset}"]`);
+  }
+  if (/--agency-(color|font)-/.test(presetCss)) {
+    fail(`${preset}.css must not set brand colors or fonts`);
+  }
+}
+
 console.log(
-  "check-react-styles: OK (bundled styles.css, no relative @import, required prefixes present).",
+  "check-react-styles: OK (bundled styles.css, no relative @import, required prefixes present, design style presets valid).",
 );

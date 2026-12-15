@@ -1,0 +1,15 @@
+/*
+ * Design style: minimalist (clean SaaS, hairline depth).
+ * Geometry only. Brand colors and fonts are never set here.
+ * Usage: import "@dechasaejara/react/styles/presets/minimalist.css";
+ * and render <AgencyProvider designStyle="minimalist">.
+ */
+.agency-root[data-design-style="minimalist"] {
+  --agency-radius-sm: 6px;
+  --agency-radius-md: 8px;
+  --agency-radius-lg: 10px;
+  --agency-radius-pill: 999px;
+  --agency-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
+  --agency-shadow-md: 0 2px 6px rgb(15 23 42 / 6%);
+  --agency-button-border-width: 1px;
+}

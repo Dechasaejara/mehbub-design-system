@@ -2,6 +2,18 @@
  * @stable Theme provider for Agency web components.
  */
 export { AgencyProvider, useAgencyTheme } from "./provider.js";
+export type { DesignStyle } from "@dechasaejara/themes";
+
+export {
+  Breadcrumb,
+  type BreadcrumbItem,
+  type BreadcrumbProps,
+} from "./components/breadcrumb.js";
+export {
+  BentoGrid,
+  BentoItem,
+  type BentoItemProps,
+} from "./layout/bento-grid.js";
 
 /**
  * @stable Intl for shared UI chrome (grid, admin, loading).

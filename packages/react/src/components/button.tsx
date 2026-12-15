@@ -4,12 +4,14 @@ import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cx } from "@dechasaejara/utils";
 import { VisuallyHidden } from "../visually-hidden.js";
+import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 
 export type ButtonVariant =
   | "primary"
   | "secondary"
   | "tertiary"
   | "ghost"
+  | "outline"
   | "glass"
   | "clear"
   | "tinted"
@@ -69,7 +71,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "md",
       loading = false,
-      loadingText = "Loading",
+      loadingText,
       iconOnly = false,
       fullWidth = false,
       leadingIcon,
@@ -84,6 +86,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) {
     const isDisabled = Boolean(disabled || loading);
+    const intl = useAgencyIntl();
+    const resolvedLoadingText = loadingText ?? intl.t("common.loading");
     const Comp = asChild ? Slot : "button";
     const isMaterial = MATERIAL_VARIANTS.has(variant);
 
@@ -116,7 +120,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {loading ? (
             <>
               <ButtonSpinner />
-              <VisuallyHidden>{loadingText}</VisuallyHidden>
+              <VisuallyHidden>{resolvedLoadingText}</VisuallyHidden>
             </>
           ) : null}
         </Comp>
@@ -141,7 +145,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {loading ? (
           <>
             <ButtonSpinner />
-            <VisuallyHidden>{loadingText}</VisuallyHidden>
+            <VisuallyHidden>{resolvedLoadingText}</VisuallyHidden>
           </>
         ) : null}
       </Comp>

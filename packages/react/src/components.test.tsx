@@ -37,7 +37,7 @@ describe("Button accessibility and states", () => {
     expect(loadingButton).toBeDisabled();
     expect(loadingButton).toHaveTextContent("Submit order");
     expect(
-      screen.getByText("Loading", { selector: ".agency-visually-hidden" }),
+      screen.getByText("Loading…", { selector: ".agency-visually-hidden" }),
     ).toBeInTheDocument();
   });
 

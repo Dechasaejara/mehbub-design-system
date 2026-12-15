@@ -1,0 +1,15 @@
+/*
+ * Design style: flat (enterprise / admin density).
+ * Geometry only. Brand colors and fonts are never set here.
+ * Usage: import "@dechasaejara/react/styles/presets/flat.css";
+ * and render <AgencyProvider designStyle="flat">.
+ */
+.agency-root[data-design-style="flat"] {
+  --agency-radius-sm: 2px;
+  --agency-radius-md: 3px;
+  --agency-radius-lg: 4px;
+  --agency-radius-pill: 4px;
+  --agency-shadow-sm: none;
+  --agency-shadow-md: none;
+  --agency-button-border-width: 2px;
+}

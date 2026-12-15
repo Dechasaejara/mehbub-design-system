@@ -2,6 +2,7 @@ export type AgencyMessages = {
   common: {
     loading: string;
     status: string;
+    breadcrumb: string;
   };
   grid: {
     search: string;

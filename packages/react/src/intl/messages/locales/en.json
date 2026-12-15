@@ -1,7 +1,8 @@
 {
   "common": {
     "loading": "Loading…",
-    "status": "Status"
+    "status": "Status",
+    "breadcrumb": "Breadcrumb"
   },
   "grid": {
     "search": "Search all records",

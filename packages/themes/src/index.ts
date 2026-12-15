@@ -200,9 +200,30 @@ function shadowToCss(shadow: ThemeShadow): string {
   return `${shadow.offsetX}px ${shadow.offsetY}px ${shadow.blur}px ${shadow.spread ?? 0}px ${color}`;
 }
 
+/**
+ * Design styles control geometry and material (radius, shadow, glass).
+ * Brand themes control palette and typography only. `modern` keeps the brand's
+ * geometry; every other style owns geometry via its CSS preset file.
+ */
+export const DESIGN_STYLES = [
+  "modern",
+  "minimalist",
+  "flat",
+  "glassmorphism",
+] as const;
+export type DesignStyle = (typeof DESIGN_STYLES)[number];
+
+export type ThemeCssVariableOptions = {
+  designStyle?: DesignStyle;
+};
+
+const GEOMETRY_VARIABLE =
+  /^--agency-(radius-|shadow-)|-(radius|shadow|border-width)$/;
+
 export function themeToCssVariables(
   theme: AgencyTheme,
   mode: ThemeMode = "light",
+  options: ThemeCssVariableOptions = {},
 ): Record<string, string> {
   const resolved = resolveTheme(theme, mode);
   const variables: Record<string, string> = {
@@ -247,6 +268,12 @@ export function themeToCssVariables(
         (letter) => `-${letter.toLowerCase()}`,
       );
       variables[`--agency-${name}-${cssKey}`] = String(token);
+    }
+  }
+  const designStyle = options.designStyle ?? "modern";
+  if (designStyle !== "modern") {
+    for (const name of Object.keys(variables)) {
+      if (GEOMETRY_VARIABLE.test(name)) delete variables[name];
     }
   }
   return variables;

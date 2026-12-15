@@ -56,6 +56,13 @@
       "icon": "record",
       "order": 8,
       "description": "Tables, lists, and dense record views"
+    },
+    {
+      "id": "navigation",
+      "label": "Navigation",
+      "icon": "line",
+      "order": 9,
+      "description": "Wayfinding between pages and sections"
     }
   ]
 }

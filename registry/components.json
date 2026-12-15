@@ -250,6 +250,22 @@
       "platforms": ["react"],
       "since": "0.1.0",
       "description": "Alpha-only banner exported from @dechasaejara/react/experimental"
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Accessible trail of links showing the current location in a hierarchy"
+    },
+    {
+      "name": "BentoGrid",
+      "category": "layout",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Asymmetric 3-column tile layout that collapses to one column on small screens"
     }
   ]
 }

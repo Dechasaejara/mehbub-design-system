@@ -1,0 +1,25 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const reactRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const presetsDir = join(reactRoot, "styles", "presets");
+const PRESETS = ["flat", "minimalist", "glassmorphism"] as const;
+
+describe("design style presets", () => {
+  for (const preset of PRESETS) {
+    it(`${preset}.css is scoped to data-design-style and sets no brand tokens`, () => {
+      const path = join(presetsDir, `${preset}.css`);
+      expect(existsSync(path)).toBe(true);
+      const css = readFileSync(path, "utf8");
+      expect(css).toContain(`.agency-root[data-design-style="${preset}"]`);
+      expect(css).not.toMatch(/--agency-(color|font)-/);
+    });
+  }
+
+  it("is excluded from the core styles.css bundle", () => {
+    const core = readFileSync(join(reactRoot, "styles.css"), "utf8");
+    expect(core).not.toContain('data-design-style="flat"');
+  });
+});
