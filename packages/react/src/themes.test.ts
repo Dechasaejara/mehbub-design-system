@@ -28,14 +28,16 @@ describe("theme resolution", () => {
     expect(brand.colors.background).toBe(defaultTheme.colors.background);
   });
 
-  it("exports scoped CSS variables for spacing, shadows, and cohesive shell colors", () => {
-    const variables = themeToCssVariables(brand, "dark", {
-      designStyle: "flat",
-    });
-    // Shell surfaces are cohesive semantic tokens; brand still owns spacing/shadows/accent.
-    expect(variables["--agency-color-background"]).toBe("#22223d");
-    expect(variables["--agency-color-action-primary"]).toBe("#123456");
-    expect(variables["--agency-space-2"]).toBe("9px");
-    expect(variables["--agency-shadow-sm"]).toContain("rgba(0, 0, 0, 0.2)");
+  it("exports scoped CSS variables for spacing and cohesive shell colors", () => {
+    const dark = themeToCssVariables(brand, "dark", { designStyle: "flat" });
+    const light = themeToCssVariables(brand, "light", { designStyle: "flat" });
+    // Shell surfaces are cohesive semantic tokens for every design style.
+    expect(dark["--agency-color-background"]).toBe("#22223d");
+    expect(light["--agency-color-background"]).toBe("#f3f3f9");
+    // Non-modern styles keep brand accent (light); spacing stays brand-owned.
+    // Geometry/shadows are owned by design-style presets, not theme CSS vars.
+    expect(light["--agency-color-action-primary"]).toBe("#123456");
+    expect(dark["--agency-space-2"]).toBe("9px");
+    expect(dark["--agency-shadow-sm"]).toBeUndefined();
   });
 });
