@@ -1,38 +1,19 @@
-import type { ShellNavNode } from "@dechasaejara/react";
+import { VOLGH_SIDEBAR_SECTIONS, type SidebarSection } from "@dechasaejara/react";
 import type { getDashboardCatalog } from "./catalog";
 
 type Catalog = ReturnType<typeof getDashboardCatalog>;
 
-export function buildDashboardNav(catalog: Catalog): ShellNavNode[] {
-  const categoryBranches: ShellNavNode[] = (
-    catalog.designElementCategories ?? []
-  ).map((category) => ({
-    id: `category-${category.id}`,
-    label: category.label,
-    icon: category.icon,
-    defaultOpen: true,
-    children: category.components.map((component) => ({
-      id: component.slug,
-      label: component.name,
-      href: `/components/${component.slug}`,
-      icon: "record",
-    })),
-  }));
+/**
+ * Modern (Volgh) sidebar for the dashboard studio.
+ * Uses the shared VOLGH_SIDEBAR_SECTIONS preset from @dechasaejara/react.
+ */
+export function buildDashboardNavSections(
+  _catalog?: Catalog,
+): SidebarSection[] {
+  return VOLGH_SIDEBAR_SECTIONS;
+}
 
-  return [
-    {
-      id: "brands",
-      label: "Brand library",
-      href: "/",
-      icon: "users",
-    },
-    {
-      id: "components",
-      label: "Components",
-      href: "/components",
-      icon: "product",
-      defaultOpen: true,
-      children: categoryBranches,
-    },
-  ];
+/** @deprecated Prefer `buildDashboardNavSections`. */
+export function buildDashboardNav(catalog?: Catalog) {
+  return buildDashboardNavSections(catalog).flatMap((section) => section.items);
 }

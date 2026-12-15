@@ -1,0 +1,251 @@
+/*
+ * Shared shell chrome for every design style — Volgh-parity layout structure.
+ * Geometry/material still live in each style preset. Brand colors/fonts never set here.
+ * Import once alongside the active style preset.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style] .agency-sidebar-rail-toggle {
+    display: none;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-foot {
+    display: none;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-brand-title {
+    display: none;
+  }
+
+  .agency-root[data-design-style] .agency-nav-item-child .agency-nav-item-icon {
+    display: none;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar {
+    width: 16rem;
+    background: var(--surface-sidebar);
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-collapsed {
+    width: 4.5rem;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-brand {
+    min-height: 3.5rem;
+    height: 3.5rem;
+    padding: 0 1rem;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-brand-mark,
+  .agency-root[data-design-style] .agency-sidebar-mark-fallback {
+    width: 2rem;
+    height: 2rem;
+    flex-basis: 2rem;
+    font-size: 0.95rem;
+    border-radius: var(--agency-radius-md);
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-brand-product {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-nav {
+    padding: 0.35rem 0.55rem 1rem 0.45rem;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text-muted) 45%, transparent)
+      transparent;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-nav::-webkit-scrollbar {
+    width: 0.35rem;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-nav::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-section + .agency-sidebar-section {
+    margin-top: 0.55rem;
+  }
+
+  .agency-root[data-design-style] .agency-sidebar-section-label {
+    margin: 0.85rem 0 0.35rem;
+    padding: 0 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .agency-root[data-design-style] .agency-nav-item {
+    min-height: 2.35rem;
+    border-radius: var(--agency-radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .agency-root[data-design-style] .agency-nav-item-child {
+    padding-inline-start: 1.15rem;
+    min-height: 2.1rem;
+    font-size: 0.8125rem;
+  }
+
+  .agency-root[data-design-style] .agency-nav-item-idle {
+    color: var(--text-muted);
+  }
+
+  .agency-root[data-design-style] .agency-nav-subtree {
+    margin-inline-start: 1.35rem;
+    margin-top: 0.1rem;
+    margin-bottom: 0.25rem;
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid var(--border-subtle);
+  }
+
+  .agency-root[data-design-style] .agency-topbar {
+    min-height: 3.5rem;
+    height: 3.5rem;
+    padding: 0 1.25rem;
+    gap: 0.75rem;
+    background: var(--surface-topbar);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style] .agency-topbar-icon-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+    border: 0;
+    background: transparent;
+    border-radius: var(--agency-radius-md);
+    color: var(--text-muted);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style] .agency-topbar-icon-btn:hover {
+    background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+    color: var(--accent-primary);
+  }
+
+  .agency-root[data-design-style] .agency-topbar-search-input,
+  .agency-root[data-design-style] .agency-topbar-select {
+    height: 2.15rem;
+    background: var(--surface-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--agency-radius-md);
+    color: var(--text-primary);
+  }
+
+  .agency-root[data-design-style] .agency-topbar-search-input {
+    font-size: 0.8125rem;
+  }
+
+  .agency-root[data-design-style] .agency-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1.15rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--agency-radius-md);
+    color: var(--text-primary);
+  }
+
+  .agency-root[data-design-style] .agency-page-header-copy {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .agency-root[data-design-style] .agency-page-header-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .agency-root[data-design-style] .agency-page-header-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .agency-root[data-design-style] .agency-page-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .agency-root[data-design-style] .agency-app-shell-main,
+  .agency-root[data-design-style] .content-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.25rem 1.5rem 2rem;
+    box-sizing: border-box;
+  }
+
+  .agency-root[data-design-style] .route-content,
+  .agency-root[data-design-style] .content-wrap-docs {
+    padding-top: 0;
+  }
+
+  .agency-root[data-design-style] .route-content > .agency-stack,
+  .agency-root[data-design-style] .volgh-elements,
+  .agency-root[data-design-style] .volgh-element-card,
+  .agency-root[data-design-style] .detail-card,
+  .agency-root[data-design-style] .agency-page-header {
+    width: 100%;
+    max-width: none;
+  }
+
+  .agency-root[data-design-style] .dashboard-main {
+    background: var(--surface-canvas);
+  }
+
+  .agency-root[data-design-style] .volgh-kpi-icon {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--agency-radius-md);
+    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .agency-root[data-design-style] .volgh-kpi-icon--success {
+    background: color-mix(in srgb, var(--agency-color-success) 14%, transparent);
+    color: var(--agency-color-success);
+  }
+
+  .agency-root[data-design-style] .volgh-kpi-icon--warning {
+    background: color-mix(in srgb, var(--agency-color-warning) 14%, transparent);
+    color: var(--agency-color-warning);
+  }
+
+  .agency-root[data-design-style] .volgh-kpi-icon--danger {
+    background: color-mix(in srgb, var(--agency-color-danger) 14%, transparent);
+    color: var(--agency-color-danger);
+  }
+}

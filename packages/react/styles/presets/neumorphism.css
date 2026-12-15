@@ -12,10 +12,10 @@
     --agency-radius-md: 16px;
     --agency-radius-lg: 22px;
     --agency-radius-pill: 999px;
-    --agency-neu-surface: color-mix(in srgb, var(--agency-color-surface) 94%, var(--agency-color-text) 4%);
-    --agency-neu-dark: color-mix(in srgb, var(--agency-color-text) 14%, transparent);
-    --agency-neu-light: rgb(255 255 255 / 92%);
-    --agency-neu-edge: color-mix(in srgb, var(--agency-color-border) 65%, transparent);
+    --agency-neu-surface: var(--surface-card);
+    --agency-neu-dark: color-mix(in srgb, var(--text-primary) 14%, transparent);
+    --agency-neu-light: var(--agency-highlight);
+    --agency-neu-edge: var(--border-subtle);
     --agency-shadow-sm:
       4px 4px 10px var(--agency-neu-dark),
       -4px -4px 10px var(--agency-neu-light);
@@ -24,11 +24,10 @@
       -7px -7px 16px var(--agency-neu-light);
   }
 
-  .agency-root[data-design-style="neumorphism"][data-color-mode="dark"] {
-    --agency-neu-surface: color-mix(in srgb, var(--agency-color-surface) 94%, white 4%);
-    --agency-neu-dark: rgb(0 0 0 / 58%);
-    --agency-neu-light: rgb(255 255 255 / 6%);
-    --agency-neu-edge: rgb(255 255 255 / 8%);
+  .agency-root[data-design-style="neumorphism"][data-color-mode="dark"],
+  .agency-root[data-design-style="neumorphism"][data-theme="dark"],
+  .dark .agency-root[data-design-style="neumorphism"] {
+    --agency-neu-dark: var(--agency-scrim);
   }
 
   .agency-root[data-design-style="neumorphism"] .agency-button {
@@ -43,13 +42,13 @@
   .agency-root[data-design-style="neumorphism"] .agency-button--tertiary,
   .agency-root[data-design-style="neumorphism"] .agency-button--outline {
     background: var(--agency-neu-surface);
-    color: var(--agency-color-text);
+    color: var(--text-primary);
   }
 
   .agency-root[data-design-style="neumorphism"] .agency-button--primary {
     border-color: transparent;
     box-shadow:
-      4px 4px 12px color-mix(in srgb, var(--agency-color-primary) 34%, var(--agency-neu-dark)),
+      4px 4px 12px color-mix(in srgb, var(--accent-primary) 34%, var(--agency-neu-dark)),
       -3px -3px 8px var(--agency-neu-light);
   }
 
@@ -74,8 +73,8 @@
   .agency-root[data-design-style="neumorphism"] .agency-date-input {
     border-radius: 14px;
     border: 1px solid var(--agency-neu-edge);
-    background: var(--agency-color-background);
-    color: var(--agency-color-text);
+    background: var(--surface-canvas);
+    color: var(--text-primary);
     box-shadow:
       inset 3px 3px 7px var(--agency-neu-dark),
       inset -3px -3px 7px var(--agency-neu-light);
@@ -84,7 +83,7 @@
   .agency-root[data-design-style="neumorphism"] .agency-tabs--pills .agency-tabs-list {
     border-radius: 16px;
     border: 1px solid var(--agency-neu-edge);
-    background: var(--agency-color-background);
+    background: var(--surface-canvas);
     box-shadow:
       inset 3px 3px 6px var(--agency-neu-dark),
       inset -3px -3px 6px var(--agency-neu-light);
@@ -93,9 +92,66 @@
   .agency-root[data-design-style="neumorphism"] .agency-tabs--pills .agency-tabs-trigger--active {
     border-radius: 12px;
     background: var(--agency-neu-surface);
-    color: var(--agency-color-text);
+    color: var(--text-primary);
     box-shadow:
       3px 3px 7px var(--agency-neu-dark),
       -3px -3px 7px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-sidebar,
+  .agency-root[data-design-style="neumorphism"] .agency-topbar {
+    background: var(--agency-neu-surface);
+    border-color: var(--agency-neu-edge);
+    box-shadow:
+      4px 0 12px var(--agency-neu-dark),
+      -2px 0 8px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-topbar {
+    box-shadow:
+      0 4px 12px var(--agency-neu-dark),
+      0 -2px 8px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-nav-item {
+    border-radius: 14px;
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-nav-item-idle:hover {
+    background: var(--agency-neu-surface);
+    box-shadow:
+      3px 3px 8px var(--agency-neu-dark),
+      -3px -3px 8px var(--agency-neu-light);
+    color: var(--text-primary);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-nav-item-current,
+  .agency-root[data-design-style="neumorphism"] .agency-nav-item-current-sub {
+    background: var(--agency-neu-surface);
+    color: var(--accent-primary);
+    border-color: var(--agency-neu-edge);
+    box-shadow:
+      inset 3px 3px 7px var(--agency-neu-dark),
+      inset -3px -3px 7px var(--agency-neu-light);
+    font-weight: 650;
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-page-header {
+    border-radius: 20px;
+    border-color: var(--agency-neu-edge);
+    background: var(--agency-neu-surface);
+    box-shadow:
+      6px 6px 14px var(--agency-neu-dark),
+      -6px -6px 14px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-topbar-search-input,
+  .agency-root[data-design-style="neumorphism"] .agency-topbar-select {
+    border-radius: 14px;
+    background: var(--surface-canvas);
+    border-color: var(--agency-neu-edge);
+    box-shadow:
+      inset 3px 3px 7px var(--agency-neu-dark),
+      inset -3px -3px 7px var(--agency-neu-light);
   }
 }

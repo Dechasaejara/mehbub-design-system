@@ -1,4 +1,4 @@
-import { primitiveTokens } from "@dechasaejara/tokens";
+import { primitiveTokens, semanticTokens } from "@dechasaejara/tokens";
 
 export type ColorTokens = {
   primary: string;
@@ -85,30 +85,32 @@ export const defaultTheme: AgencyTheme = {
   name: "Agency Default",
   schemaVersion: "1.0.0",
   colors: {
-    primary: primitiveTokens.color.blue600,
+    primary: semanticTokens.light.accentPrimary,
     onPrimary: primitiveTokens.color.white,
-    background: primitiveTokens.color.white,
-    surface: "#F8FAFC",
-    text: "#0F172A",
-    muted: primitiveTokens.color.slate500,
-    border: primitiveTokens.color.slate200,
+    background: semanticTokens.light.surfaceCanvas,
+    surface: semanticTokens.light.surfaceCard,
+    text: semanticTokens.light.textPrimary,
+    muted: semanticTokens.light.textMuted,
+    border: semanticTokens.light.borderSubtle,
     danger: primitiveTokens.color.red600,
     success: primitiveTokens.color.green600,
   },
   modes: {
     dark: {
-      primary: "#60A5FA",
-      onPrimary: "#090D16",
-      background: "#090D16",
-      surface: "#111827",
-      text: "#F8FAFC",
-      muted: "#94A3B8",
-      border: "#1F2937",
+      primary: semanticTokens.dark.accentPrimary,
+      onPrimary: semanticTokens.dark.surfaceCanvas,
+      background: semanticTokens.dark.surfaceCanvas,
+      surface: semanticTokens.dark.surfaceCard,
+      text: semanticTokens.dark.textPrimary,
+      muted: semanticTokens.dark.textMuted,
+      border: semanticTokens.dark.borderSubtle,
       danger: "#F87171",
       success: "#4ADE80",
     },
   },
-  typography: { fontFamily: primitiveTokens.typography.fontFamily },
+  typography: {
+    fontFamily: '"IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif',
+  },
   spacing: { ...primitiveTokens.spacing },
   radius: {
     sm: primitiveTokens.radius.sm,
@@ -202,8 +204,8 @@ function shadowToCss(shadow: ThemeShadow): string {
 
 /**
  * Design styles control geometry and material (radius, shadow, glass).
- * Brand themes control palette and typography only. `modern` keeps the brand's
- * geometry; every other style owns geometry via its CSS preset file.
+ * Brand themes control palette and typography only.
+ * `modern` is the Volgh admin-shell preset (owned by `styles/presets/modern.css`).
  */
 export const DESIGN_STYLES = [
   "modern",
@@ -229,25 +231,69 @@ export function themeToCssVariables(
   options: ThemeCssVariableOptions = {},
 ): Record<string, string> {
   const resolved = resolveTheme(theme, mode);
+  const modeSemantics = mode === "dark" ? semanticTokens.dark : semanticTokens.light;
+  const designStyle = options.designStyle ?? "modern";
+  // Every design style uses cohesive shell surfaces (sidebar/topbar/canvas stay in family).
+  // Modern (Volgh) also locks the purple accent; other styles keep the brand accent.
+  const shellSurfaces = {
+    canvas: modeSemantics.surfaceCanvas,
+    sidebar: modeSemantics.surfaceSidebar,
+    topbar: modeSemantics.surfaceTopbar,
+    card: modeSemantics.surfaceCard,
+    text: modeSemantics.textPrimary,
+    muted: modeSemantics.textMuted,
+    border: modeSemantics.borderSubtle,
+    accent:
+      designStyle === "modern"
+        ? modeSemantics.accentPrimary
+        : resolved.colors.primary,
+  };
   const variables: Record<string, string> = {
+    // Semantic mode tokens
+    "--surface-canvas": shellSurfaces.canvas,
+    "--surface-sidebar": shellSurfaces.sidebar,
+    "--surface-topbar": shellSurfaces.topbar,
+    "--surface-card": shellSurfaces.card,
+    "--text-primary": shellSurfaces.text,
+    "--text-muted": shellSurfaces.muted,
+    "--border-subtle": shellSurfaces.border,
+    "--accent-primary": shellSurfaces.accent,
+    "--glass-blur": semanticTokens.shared.glassBlur,
+    "--shadow-card": modeSemantics.shadowCard,
+    "--shadow-topbar": modeSemantics.shadowTopbar,
+    "--text-micro-label": semanticTokens.shared.textMicroLabel.shorthand,
+    "--text-micro-label-size": semanticTokens.shared.textMicroLabel.fontSize,
+    "--text-micro-label-tracking": semanticTokens.shared.textMicroLabel.letterSpacing,
+    "--text-micro-label-weight": semanticTokens.shared.textMicroLabel.fontWeight,
+    "--text-micro-label-transform": semanticTokens.shared.textMicroLabel.textTransform,
     // Semantic (preferred)
-    "--agency-color-bg-background": resolved.colors.background,
-    "--agency-color-bg-surface": resolved.colors.surface,
-    "--agency-color-text-primary": resolved.colors.text,
-    "--agency-color-text-muted": resolved.colors.muted,
-    "--agency-color-border-default": resolved.colors.border,
-    "--agency-color-action-primary": resolved.colors.primary,
-    "--agency-color-action-on-primary": resolved.colors.onPrimary,
+    "--agency-color-bg-background": shellSurfaces.canvas,
+    "--agency-color-bg-surface": shellSurfaces.card,
+    "--agency-color-text-primary": shellSurfaces.text,
+    "--agency-color-text-muted": shellSurfaces.muted,
+    "--agency-color-border-default": shellSurfaces.border,
+    "--agency-color-action-primary": shellSurfaces.accent,
+    "--agency-color-action-on-primary":
+      designStyle === "modern"
+        ? mode === "dark"
+          ? modeSemantics.surfaceCanvas
+          : "#ffffff"
+        : resolved.colors.onPrimary,
     "--agency-color-danger": resolved.colors.danger ?? "#DC2626",
     "--agency-color-success": resolved.colors.success ?? "#16A34A",
     // Deprecated aliases (0.x compatibility window)
-    "--agency-color-primary": resolved.colors.primary,
-    "--agency-color-on-primary": resolved.colors.onPrimary,
-    "--agency-color-background": resolved.colors.background,
-    "--agency-color-surface": resolved.colors.surface,
-    "--agency-color-text": resolved.colors.text,
-    "--agency-color-muted": resolved.colors.muted,
-    "--agency-color-border": resolved.colors.border,
+    "--agency-color-primary": shellSurfaces.accent,
+    "--agency-color-on-primary":
+      designStyle === "modern"
+        ? mode === "dark"
+          ? modeSemantics.surfaceCanvas
+          : "#ffffff"
+        : resolved.colors.onPrimary,
+    "--agency-color-background": shellSurfaces.canvas,
+    "--agency-color-surface": shellSurfaces.card,
+    "--agency-color-text": shellSurfaces.text,
+    "--agency-color-muted": shellSurfaces.muted,
+    "--agency-color-border": shellSurfaces.border,
     "--agency-font-family": resolved.typography.fontFamily,
     "--agency-font-heading-family":
       resolved.typography.headingFamily ?? resolved.typography.fontFamily,
@@ -273,11 +319,9 @@ export function themeToCssVariables(
       variables[`--agency-${name}-${cssKey}`] = String(token);
     }
   }
-  const designStyle = options.designStyle ?? "modern";
-  if (designStyle !== "modern") {
-    for (const name of Object.keys(variables)) {
-      if (GEOMETRY_VARIABLE.test(name)) delete variables[name];
-    }
+  // All styles (including modern/Volgh) own geometry via CSS presets.
+  for (const name of Object.keys(variables)) {
+    if (GEOMETRY_VARIABLE.test(name)) delete variables[name];
   }
   return variables;
 }

@@ -98,6 +98,7 @@ if (extraCss.length) {
 // Opt-in design style presets: geometry and material only, scoped to the
 // data-design-style attribute, never brand colors or fonts.
 const DESIGN_STYLE_PRESETS = [
+  "modern",
   "flat",
   "minimalist",
   "glassmorphism",
@@ -117,6 +118,18 @@ for (const preset of DESIGN_STYLE_PRESETS) {
   if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(presetCss)) {
     fail(`${preset}.css must not set brand colors or fonts`);
   }
+}
+
+const shellChromePath = join(reactRoot, "styles", "presets", "shell-chrome.css");
+if (!existsSync(shellChromePath)) {
+  fail(`missing shared shell chrome ${shellChromePath}`);
+}
+const shellChromeCss = readFileSync(shellChromePath, "utf8");
+if (!shellChromeCss.includes(".agency-root[data-design-style]")) {
+  fail("shell-chrome.css must target .agency-root[data-design-style]");
+}
+if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(shellChromeCss)) {
+  fail("shell-chrome.css must not set brand colors or fonts");
 }
 
 console.log(

@@ -37,6 +37,7 @@ export function AgencyProvider({
     <ThemeContext.Provider value={resolvedTheme}>
       <div
         className={cx("agency-root", className)}
+        data-theme={mode}
         data-color-mode={mode}
         data-design-style={designStyle}
         style={{ ...variables, ...style } as React.CSSProperties}

@@ -191,14 +191,24 @@ export { VisuallyHidden } from "./visually-hidden.js";
 export type { VisuallyHiddenProps } from "./visually-hidden.js";
 
 /**
- * @stable EGMS-style studio sidebar shell (ported from egms-admin).
+ * @stable Studio sidebar, topbar, and app shell layout primitives.
  */
 export {
   Sidebar,
   type SidebarBrand,
+  type SidebarProps,
+  type SidebarSection,
   type ShellLinkComponent,
   type ShellLinkProps,
 } from "./shell/Sidebar.js";
+export {
+  Topbar,
+  type TopbarProps,
+  type TopbarSearchProps,
+  type TopbarStyleOption,
+  type TopbarUtilitiesProps,
+} from "./shell/Topbar.js";
+export { AppShell, type AppShellProps } from "./shell/AppShell.js";
 export {
   SidebarNavMenu,
   SidebarNavMenu as StudioNavMenu,
@@ -207,6 +217,7 @@ export { ShellToggleButton } from "./shell/ShellToggleButton.js";
 export { NavIcon } from "./shell/NavIcon.js";
 export type { ShellNavNode } from "./shell/nav.js";
 export {
+  VOLGH_SIDEBAR_SECTIONS,
   ancestorIds,
   collectOpenIds,
   currentNavHref,

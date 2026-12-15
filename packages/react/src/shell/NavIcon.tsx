@@ -7,10 +7,25 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M6 10.5V20h4v-6h4v6h4v-9.5" />
     </>
   ),
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </>
+  ),
   product: (
     <>
       <path d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3z" />
       <path d="M12 3v18M4.5 7.5 12 12l7.5-4.5" />
+    </>
+  ),
+  box: (
+    <>
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
     </>
   ),
   inventory: (
@@ -20,6 +35,13 @@ const ICONS: Record<string, ReactNode> = {
     </>
   ),
   line: <path d="M4 16l5-5 4 3 7-8" />,
+  chart: <path d="M4 19V9M10 19V5M16 19v-7M22 19V11" />,
+  table: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 10h18M3 15h18M9 4v16" />
+    </>
+  ),
   record: (
     <>
       <rect x="4" y="4" width="16" height="16" rx="3" />
@@ -30,6 +52,46 @@ const ICONS: Record<string, ReactNode> = {
     <>
       <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
       <path d="M10 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3 3h-1.2a2 2 0 0 0-1.8 3 2.2 2.2 0 0 1-2 2Z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="11" cy="7.5" r="1" />
+      <circle cx="14.5" cy="9" r="1" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+      <path d="m6.5 6.5 2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 17 9 5 9-5" />
+    </>
+  ),
+  sliders: (
+    <>
+      <path d="M4 8h10M18 8h2M4 16h2M10 16h10" />
+      <circle cx="16" cy="8" r="2" />
+      <circle cx="8" cy="16" r="2" />
+    </>
+  ),
+  file: (
+    <>
+      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+    </>
+  ),
+  tag: (
+    <>
+      <path d="M12 2H3v9l9.5 9.5a2 2 0 0 0 2.8 0L20.5 15a2 2 0 0 0 0-2.8Z" />
+      <circle cx="7.5" cy="7.5" r="1" />
     </>
   ),
   shield: (

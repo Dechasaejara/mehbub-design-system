@@ -60,7 +60,7 @@
     box-shadow: none;
   }
 
-  .agency-root[data-design-style="minimalist"][data-color-mode="dark"] .agency-card {
+  :is(.agency-root[data-design-style="minimalist"][data-color-mode="dark"], .agency-root[data-design-style="minimalist"][data-theme="dark"], .dark .agency-root[data-design-style="minimalist"]) .agency-card {
     border-color: color-mix(in srgb, var(--agency-color-text) 14%, var(--agency-color-surface));
   }
 
@@ -91,5 +91,36 @@
   .agency-root[data-design-style="minimalist"] .agency-badge,
   .agency-root[data-design-style="minimalist"] .agency-tag {
     border-radius: 3px;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-sidebar,
+  .agency-root[data-design-style="minimalist"] .agency-topbar {
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-nav-item-idle:hover {
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    color: var(--text-primary);
+    border-color: transparent;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-nav-item-current,
+  .agency-root[data-design-style="minimalist"] .agency-nav-item-current-sub {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-primary);
+    box-shadow: inset 2px 0 0 var(--text-primary);
+    font-weight: 600;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-page-header {
+    box-shadow: none;
+    border-color: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-topbar-search-input,
+  .agency-root[data-design-style="minimalist"] .agency-topbar-select {
+    border-radius: 4px;
+    box-shadow: none;
   }
 }

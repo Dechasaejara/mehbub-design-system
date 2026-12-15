@@ -5,7 +5,7 @@ import { cx } from "@dechasaejara/utils";
 import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 
 export type BreadcrumbItem = {
-  label: string;
+  label: React.ReactNode;
   href?: string;
 };
 
@@ -35,7 +35,7 @@ export function Breadcrumb({
           const isLast = index === items.length - 1;
           return (
             <li
-              key={`${item.label}-${index}`}
+              key={`breadcrumb-item-${index}`}
               className="agency-breadcrumb-item"
             >
               {isLast || !item.href ? (

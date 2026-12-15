@@ -58,7 +58,7 @@ function NavLink({
   onNavigate?: () => void;
   linkAs?: ShellLinkComponent;
 }) {
-  const current = isCurrentNavItem(node.href, pathname, nodes);
+  const current = isCurrentNavItem(node.href, pathname, nodes, node.id);
   const state = current ? "current" : "idle";
   const href = node.href ?? "/";
   const className = itemClass(state, nested);
@@ -68,6 +68,9 @@ function NavLink({
         <NavIcon name={node.icon} />
       </span>
       <span className="agency-nav-item-label">{node.label}</span>
+      {node.badge && !collapsed ? (
+        <span className="agency-nav-item-badge">{node.badge}</span>
+      ) : null}
     </>
   );
 
@@ -194,6 +197,7 @@ function NavBranch({
 export function SidebarNavMenu({
   pathname,
   items,
+  allNodes,
   collapsed = false,
   onNavigate,
   onRequestExpand,
@@ -202,12 +206,15 @@ export function SidebarNavMenu({
 }: {
   pathname: string;
   items: ShellNavNode[];
+  /** Full nav tree across all sidebar sections for accurate active-item matching. */
+  allNodes?: ShellNavNode[];
   collapsed?: boolean;
   onNavigate?: () => void;
   onRequestExpand?: () => void;
   linkAs?: ShellLinkComponent;
   ariaLabel?: string;
 }) {
+  const matchNodes = allNodes ?? items;
   const [openIds, setOpenIds] = useState(
     () => new Set(collectOpenIds(items, pathname)),
   );
@@ -240,7 +247,7 @@ export function SidebarNavMenu({
             key={node.id}
             node={node}
             pathname={pathname}
-            nodes={items}
+            nodes={matchNodes}
             collapsed={collapsed}
             openIds={openIds}
             onToggle={toggle}

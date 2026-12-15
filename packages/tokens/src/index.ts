@@ -51,6 +51,49 @@ export const primitiveTokens = {
 
 export type PrimitiveTokens = typeof primitiveTokens;
 
+/**
+ * Light and Dark semantic tokens inspired by Volgh admin shell hierarchy:
+ * shared elevated surfaces for sidebar/topbar/cards, soft canvas, purple accent.
+ */
+export const semanticTokens = {
+  light: {
+    surfaceCanvas: "#f3f3f9",
+    surfaceSidebar: "#ffffff",
+    surfaceTopbar: "#ffffff",
+    surfaceCard: "#ffffff",
+    textPrimary: "#1a2638",
+    textMuted: "#61748f",
+    borderSubtle: "#eff2ff",
+    accentPrimary: "#5e2dd8",
+    shadowCard: "0 0.125rem 0.25rem rgba(26, 38, 56, 0.04), 0 0.5rem 1rem rgba(26, 38, 56, 0.05)",
+    shadowTopbar: "0 0.125rem 0.25rem rgba(26, 38, 56, 0.04)",
+  },
+  dark: {
+    surfaceCanvas: "#22223d",
+    surfaceSidebar: "#30304d",
+    surfaceTopbar: "#30304d",
+    surfaceCard: "#30304d",
+    textPrimary: "#e0e4f0",
+    textMuted: "#9aa0b8",
+    borderSubtle: "#3f3f5a",
+    accentPrimary: "#a78bfa",
+    shadowCard: "0 0.125rem 0.25rem rgba(0, 0, 0, 0.2), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28)",
+    shadowTopbar: "0 0.125rem 0.25rem rgba(0, 0, 0, 0.22)",
+  },
+  shared: {
+    glassBlur: "12px",
+    textMicroLabel: {
+      fontSize: "11px",
+      letterSpacing: "0.08em",
+      fontWeight: "600",
+      textTransform: "uppercase",
+      shorthand: "600 11px/1.2 Inter, ui-sans-serif, system-ui, sans-serif",
+    },
+  },
+} as const;
+
+export type SemanticTokens = typeof semanticTokens;
+
 // Node-oriented DTCG helpers are available from the resolve module for scripts.
 export type {
   DtcgLeaf,

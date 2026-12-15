@@ -13,20 +13,20 @@ export type ChartDatum = {
 };
 
 const TONE_COLOR: Record<ChartTone, string> = {
-  primary: "var(--agency-color-primary)",
-  success: "var(--agency-color-success, #16a34a)",
-  warning: "#d97706",
-  danger: "var(--agency-color-danger, #dc2626)",
-  neutral: "var(--agency-color-muted)",
+  primary: "var(--accent-primary, var(--agency-color-primary))",
+  success: "var(--agency-color-success)",
+  warning: "var(--agency-color-warning)",
+  danger: "var(--agency-color-danger)",
+  neutral: "var(--text-muted, var(--agency-color-muted))",
 };
 
 const PALETTE_FALLBACK = [
-  "var(--agency-color-primary)",
-  "color-mix(in srgb, var(--agency-color-primary) 72%, #06b6d4)",
-  "var(--agency-color-success, #16a34a)",
-  "#d97706",
-  "color-mix(in srgb, var(--agency-color-primary) 55%, #8b5cf6)",
-  "var(--agency-color-muted)",
+  "var(--accent-primary, var(--agency-color-primary))",
+  "color-mix(in srgb, var(--accent-primary, var(--agency-color-primary)) 72%, var(--agency-color-success))",
+  "var(--agency-color-success)",
+  "var(--agency-color-warning)",
+  "color-mix(in srgb, var(--accent-primary, var(--agency-color-primary)) 60%, var(--text-primary))",
+  "var(--text-muted, var(--agency-color-muted))",
 ];
 
 function resolveColor(datum: ChartDatum, index: number): string {

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const reactRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const presetsDir = join(reactRoot, "styles", "presets");
 const PRESETS = [
+  "modern",
   "flat",
   "minimalist",
   "glassmorphism",
@@ -24,6 +25,16 @@ describe("design style presets", () => {
       expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
     });
   }
+
+  it("shell-chrome.css provides shared layout for every design style", () => {
+    const path = join(presetsDir, "shell-chrome.css");
+    expect(existsSync(path)).toBe(true);
+    const css = readFileSync(path, "utf8");
+    expect(css).toContain(".agency-root[data-design-style]");
+    expect(css).toContain(".agency-sidebar-rail-toggle");
+    expect(css).toContain(".agency-page-header");
+    expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
+  });
 
   it("is excluded from the core styles.css bundle", () => {
     const core = readFileSync(join(reactRoot, "styles.css"), "utf8");

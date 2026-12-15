@@ -145,9 +145,8 @@ export function downloadDesignTokensZip({
   const styleCss = [
     `/* Active design style preset: ${designStyle} */`,
     `/* Apply data-design-style="${designStyle}" on your root container or pass designStyle="${designStyle}" to <AgencyProvider>. */`,
-    designStyle === "modern"
-      ? `/* "modern" is the built-in default in @dechasaejara/react/styles.css */`
-      : `@import "@dechasaejara/react/styles/presets/${designStyle}.css";`,
+    `@import "@dechasaejara/react/styles/presets/shell-chrome.css";`,
+    `@import "@dechasaejara/react/styles/presets/${designStyle}.css";`,
     "",
   ].join("\n");
 

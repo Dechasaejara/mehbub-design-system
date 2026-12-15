@@ -19,7 +19,7 @@
     --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 72%, var(--agency-color-text) 28%);
   }
 
-  .agency-root[data-design-style="flat"][data-color-mode="dark"] {
+  :is(.agency-root[data-design-style="flat"][data-color-mode="dark"], .agency-root[data-design-style="flat"][data-theme="dark"], .dark .agency-root[data-design-style="flat"]) {
     --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 55%, var(--agency-color-text) 30%);
   }
 
@@ -40,9 +40,9 @@
   }
 
   .agency-root[data-design-style="flat"] .agency-button--destructive {
-    background: var(--agency-color-danger, #dc2626);
-    border-color: var(--agency-color-danger, #dc2626);
-    color: #ffffff;
+    background: var(--agency-color-danger);
+    border-color: var(--agency-color-danger);
+    color: var(--agency-color-on-primary);
     box-shadow: none;
     background-image: none;
   }
@@ -113,5 +113,51 @@
 
   .agency-root[data-design-style="flat"] .agency-switch-thumb {
     border-radius: 1px;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-sidebar {
+    border-inline-end-width: 2px;
+    border-inline-end-color: var(--agency-flat-border);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-topbar {
+    border-bottom-width: 2px;
+    border-bottom-color: var(--agency-flat-border);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-nav-item {
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 650;
+    font-size: 0.75rem;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-nav-item-idle:hover {
+    background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+    color: var(--accent-primary);
+  }
+
+  .agency-root[data-design-style="flat"] .agency-nav-item-current,
+  .agency-root[data-design-style="flat"] .agency-nav-item-current-sub {
+    background: var(--accent-primary);
+    color: var(--agency-color-on-primary);
+    border-color: var(--accent-primary);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-page-header {
+    border: 2px solid var(--agency-flat-border);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-topbar-search-input,
+  .agency-root[data-design-style="flat"] .agency-topbar-select {
+    border-radius: 2px;
+    border-width: 2px;
+    border-color: var(--agency-flat-border);
   }
 }

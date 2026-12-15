@@ -55,11 +55,14 @@ function readStoredMode(): ThemeMode {
 }
 
 function readStoredDesignStyle(): DesignStyle {
+  // Modern (Volgh) is the product default. Persist it when unset/invalid.
   if (typeof window === "undefined") return "modern";
   const stored = window.localStorage.getItem(DESIGN_STYLE_STORAGE_KEY);
-  return DESIGN_STYLES.includes(stored as DesignStyle)
-    ? (stored as DesignStyle)
-    : "modern";
+  if (DESIGN_STYLES.includes(stored as DesignStyle)) {
+    return stored as DesignStyle;
+  }
+  window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, "modern");
+  return "modern";
 }
 
 function readStoredCustomBrands(): WorkspaceBrand[] {
@@ -94,7 +97,7 @@ function readStoredBrandId(allBrands: WorkspaceBrand[]): string {
   if (stored && allBrands.some((brand) => brand.id === stored)) {
     return stored;
   }
-  return allBrands[0]?.id ?? "egms";
+  return allBrands[0]?.id ?? "volgh";
 }
 
 export function DashboardThemeProvider({
@@ -109,7 +112,7 @@ export function DashboardThemeProvider({
     Record<string, WorkspaceBrand>
   >({});
   const [activeBrandId, setActiveBrandIdState] = useState(
-    workspaceBrands[0]?.id ?? "egms",
+    workspaceBrands[0]?.id ?? "volgh",
   );
 
   useEffect(() => {
@@ -142,8 +145,10 @@ export function DashboardThemeProvider({
   // (Dialog, FormModal, Select, Combobox, Tooltip) and body inherit all brand colors.
   useEffect(() => {
     const root = document.documentElement;
+    root.dataset.theme = mode;
     root.dataset.colorMode = mode;
     root.dataset.designStyle = designStyle;
+    root.classList.toggle("dark", mode === "dark");
     root.style.colorScheme = mode;
 
     const vars = themeToCssVariables(activeBrand.theme, mode, { designStyle });
@@ -250,7 +255,9 @@ export function DashboardThemeProvider({
   }, [activeBrand, mode]);
 
   const exportCssVariablesJson = useCallback(() => {
-    const variables = themeToCssVariables(activeBrand.theme, mode);
+    const variables = themeToCssVariables(activeBrand.theme, mode, {
+      designStyle,
+    });
     downloadJson(`${slugify(activeBrand.name)}-css-variables-${mode}.json`, {
       schemaVersion: "1.0.0",
       exportedAt: new Date().toISOString(),
@@ -259,7 +266,7 @@ export function DashboardThemeProvider({
       brandId: activeBrand.id,
       cssVariables: variables,
     });
-  }, [activeBrand, mode]);
+  }, [activeBrand, mode, designStyle]);
 
   const exportDesignTokensJson = useCallback(() => {
     downloadJson("design-tokens.json", designTokens);

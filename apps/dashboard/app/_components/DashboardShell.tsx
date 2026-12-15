@@ -1,22 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  Badge,
-  Button,
-  CaptionText,
-  Card,
-  Inline,
   Sidebar,
-  Stack,
-  Tag,
+  Topbar,
   type ShellLinkComponent,
   type ShellLinkProps,
 } from "@dechasaejara/react";
 import { getDashboardCatalog } from "../../lib/catalog";
-import { buildDashboardNav } from "../../lib/dashboard-nav";
+import { buildDashboardNavSections } from "../../lib/dashboard-nav";
+import {
+  DesignStyleSelect,
+  ModeToggle,
+  TopbarAvatar,
+  TopbarSearch,
+  TopbarTokensAction,
+} from "./TopbarControls";
 
 const NextShellLink: ShellLinkComponent = ({
   href,
@@ -39,17 +40,18 @@ const NextShellLink: ShellLinkComponent = ({
 
 export function DashboardShell({
   children,
-  platformVersion,
 }: {
   children: ReactNode;
   platformVersion?: string;
 }) {
-  const router = useRouter();
   const catalog = getDashboardCatalog();
   const pathname = usePathname() ?? "/";
-  const navItems = useMemo(() => buildDashboardNav(catalog), [catalog]);
-  const version = platformVersion ?? catalog.reactVersion;
+  const navSections = useMemo(
+    () => buildDashboardNavSections(catalog),
+    [catalog],
+  );
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("agency_sidebar_collapsed");
@@ -68,6 +70,14 @@ export function DashboardShell({
     });
   }
 
+  function handleTopbarSidebarToggle() {
+    if (window.matchMedia("(max-width: 960px)").matches) {
+      setMobileOpen((open) => !open);
+      return;
+    }
+    toggleCollapsed();
+  }
+
   function expandSidebar() {
     window.localStorage.setItem("agency_sidebar_collapsed", "0");
     setCollapsed(false);
@@ -77,51 +87,38 @@ export function DashboardShell({
     <div className="dashboard-shell agency-studio-shell">
       <Sidebar
         pathname={pathname}
-        items={navItems}
+        sections={navSections}
         collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onMobileClose={() => setMobileOpen(false)}
         onToggleCollapse={toggleCollapsed}
         onRequestExpand={expandSidebar}
         linkAs={NextShellLink}
         navAriaLabel="Studio navigation"
         brand={{
-          product: "Mehbub",
-          title: "Design System",
+          product: "Volgh",
+          title: "Volgh",
           href: "/",
-          mark: <span aria-hidden>M</span>,
+          mark: <span aria-hidden>V</span>,
         }}
-        footer={
-          <Stack gap="sm" className="dashboard-sidebar-foot">
-            <Inline gap="xs" align="center" justify="between">
-              <Inline gap="xs" align="center">
-                <Badge dot tone="success" label="Latest release" />
-                <Tag size="sm" tone="neutral">
-                  v{version}
-                </Tag>
-              </Inline>
-              <Tag size="sm" tone="green">
-                Latest
-              </Tag>
-            </Inline>
-            <Card variant="outlined" padding="sm">
-              <Stack gap="xs">
-                <CaptionText>
-                  Build token-driven interfaces faster with{" "}
-                  {catalog.componentCount} components.
-                </CaptionText>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  fullWidth
-                  onClick={() => router.push("/components/button")}
-                >
-                  Get Started →
-                </Button>
-              </Stack>
-            </Card>
-          </Stack>
-        }
       />
-      <div className="agency-studio-frame dashboard-main">{children}</div>
+      <div className="agency-studio-frame dashboard-main">
+        <Topbar
+          onToggleSidebar={handleTopbarSidebarToggle}
+          sidebarExpanded={!collapsed}
+          sidebarToggleLabel="Toggle sidebar navigation"
+          left={<TopbarSearch />}
+          actions={
+            <div className="topbar-actions">
+              <DesignStyleSelect />
+              <ModeToggle />
+              <TopbarTokensAction />
+              <TopbarAvatar />
+            </div>
+          }
+        />
+        {children}
+      </div>
     </div>
   );
 }

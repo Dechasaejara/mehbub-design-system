@@ -29,7 +29,7 @@ export function DocsExample({
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Hide code" : "Show code"}
+          {open ? "Hide Code" : "Show Code"}
         </button>
       </div>
       {open ? (

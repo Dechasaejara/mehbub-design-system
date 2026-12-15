@@ -12,7 +12,7 @@ export function DocsPage({
   since,
   importSnippet,
   toc,
-  breadcrumbParent = { href: "/components", label: "Components" },
+  breadcrumbParent = { href: "/components", label: "Elements" },
   tabLabel = "Examples",
   eyebrow,
   children,
@@ -31,16 +31,19 @@ export function DocsPage({
   children: ReactNode;
 }) {
   return (
-    <div className="docs-page">
-      <header className="docs-page-header">
-        <nav className="docs-breadcrumb" aria-label="Breadcrumb">
-          <Link href={breadcrumbParent.href}>{breadcrumbParent.label}</Link>
-          <span aria-hidden="true">/</span>
-          <span>{title}</span>
-        </nav>
-        {eyebrow ? <p className="docs-page-eyebrow">{eyebrow}</p> : null}
-        <div className="docs-page-title-row">
-          <h1>{title}</h1>
+    <div className="docs-page volgh-docs-page">
+      <header className="docs-page-header volgh-docs-header agency-page-header">
+        <div className="agency-page-header-copy">
+          {eyebrow ? <p className="docs-page-eyebrow">{eyebrow}</p> : null}
+          <h1 className="agency-page-header-title">{title}</h1>
+          <p className="agency-page-header-desc">{description}</p>
+        </div>
+        <div className="agency-page-header-meta">
+          <nav className="docs-breadcrumb route-breadcrumb" aria-label="Breadcrumb">
+            <Link href={breadcrumbParent.href}>{breadcrumbParent.label}</Link>
+            <span aria-hidden="true"> / </span>
+            <span>{title}</span>
+          </nav>
           {maturity ? (
             <Tag
               tone={
@@ -55,25 +58,26 @@ export function DocsPage({
             </Tag>
           ) : null}
         </div>
-        <p className="docs-page-description">{description}</p>
-        <div className="docs-page-meta">
-          {packageName ? (
-            <span>
-              <strong>Package</strong> {packageName}
-              {packageVersion ? ` · v${packageVersion}` : null}
-            </span>
-          ) : null}
-          {since ? (
-            <span>
-              <strong>Since</strong> {since}
-            </span>
-          ) : null}
-        </div>
-        {importSnippet ? (
-          <pre className="docs-import-snippet">
-            <code>{importSnippet}</code>
-          </pre>
-        ) : null}
+        {(packageName || since || importSnippet) && (
+          <div className="docs-page-meta">
+            {packageName ? (
+              <span>
+                <strong>Package</strong> {packageName}
+                {packageVersion ? ` · v${packageVersion}` : null}
+              </span>
+            ) : null}
+            {since ? (
+              <span>
+                <strong>Since</strong> {since}
+              </span>
+            ) : null}
+            {importSnippet ? (
+              <pre className="docs-import-snippet">
+                <code>{importSnippet}</code>
+              </pre>
+            ) : null}
+          </div>
+        )}
         <div className="docs-tabs" role="tablist" aria-label="Documentation">
           <span className="docs-tab docs-tab-active" role="tab" aria-selected>
             {tabLabel}

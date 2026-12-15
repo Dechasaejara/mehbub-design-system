@@ -33,14 +33,17 @@ describe("design styles", () => {
     ]);
   });
 
-  it("keeps brand geometry for modern (default)", () => {
-    const variables = themeToCssVariables(defaultTheme, "light");
-    expect(variables["--agency-radius-md"]).toBeDefined();
-    expect(variables["--agency-shadow-sm"]).toBeDefined();
+  it("drops brand geometry for modern (Volgh) so the preset owns it", () => {
+    const variables = themeToCssVariables(defaultTheme, "light", {
+      designStyle: "modern",
+    });
+    expect(variables["--agency-radius-md"]).toBeUndefined();
+    expect(variables["--agency-shadow-sm"]).toBeUndefined();
   });
 
-  it("drops brand geometry for non-modern styles so presets can own it", () => {
+  it("drops brand geometry for all styles so presets can own it", () => {
     for (const designStyle of [
+      "modern",
       "minimalist",
       "flat",
       "glassmorphism",
@@ -54,13 +57,32 @@ describe("design styles", () => {
     }
   });
 
-  it("never drops brand colors or fonts for any style", () => {
+  it("never drops brand colors or fonts for non-modern styles", () => {
     const variables = themeToCssVariables(defaultTheme, "dark", {
       designStyle: "flat",
     });
     expect(variables["--agency-color-action-primary"]).toBeDefined();
     expect(variables["--agency-color-bg-background"]).toBeDefined();
     expect(variables["--agency-font-family"]).toBeDefined();
+  });
+
+  it("modern keeps fonts while locking Volgh shell accent", () => {
+    const variables = themeToCssVariables(defaultTheme, "light", {
+      designStyle: "modern",
+    });
+    expect(variables["--agency-font-family"]).toBeDefined();
+    expect(variables["--accent-primary"]).toBe("#5e2dd8");
+    expect(variables["--surface-topbar"]).toBe(variables["--surface-sidebar"]);
+  });
+
+  it("every style keeps cohesive sidebar/topbar surfaces", () => {
+    for (const designStyle of DESIGN_STYLES) {
+      const variables = themeToCssVariables(defaultTheme, "dark", {
+        designStyle,
+      });
+      expect(variables["--surface-topbar"]).toBe(variables["--surface-sidebar"]);
+      expect(variables["--surface-canvas"]).toBe("#22223d");
+    }
   });
 });
 
