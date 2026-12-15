@@ -1,16 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
+  Badge,
+  Button,
+  CaptionText,
+  Card,
+  Inline,
   Sidebar,
+  Stack,
+  Tag,
   type ShellLinkComponent,
   type ShellLinkProps,
 } from "@dechasaejara/react";
 import { getDashboardCatalog } from "../../lib/catalog";
 import { buildDashboardNav } from "../../lib/dashboard-nav";
-import { ColorModeSwitcher } from "./ColorModeSwitcher";
 
 const NextShellLink: ShellLinkComponent = ({
   href,
@@ -38,6 +44,7 @@ export function DashboardShell({
   children: ReactNode;
   platformVersion?: string;
 }) {
+  const router = useRouter();
   const catalog = getDashboardCatalog();
   const pathname = usePathname() ?? "/";
   const navItems = useMemo(() => buildDashboardNav(catalog), [catalog]);
@@ -77,25 +84,41 @@ export function DashboardShell({
         linkAs={NextShellLink}
         navAriaLabel="Studio navigation"
         brand={{
-          product: "MEHBUB",
-          title: "Design studio",
+          product: "Mehbub",
+          title: "Design System",
           href: "/",
-          mark: <span aria-hidden>m</span>,
+          mark: <span aria-hidden>M</span>,
         }}
         footer={
-          <div className="dashboard-sidebar-foot">
-            <div className="dashboard-sidebar-workspace">
-              <span className="dashboard-sidebar-workspace-avatar">M</span>
-              <span>
-                <strong>Mehbub Studio</strong>
-                <small>Agency workspace</small>
-              </span>
-            </div>
-            <ColorModeSwitcher compact />
-            <p className="dashboard-sidebar-version">
-              @dechasaejara/react <span>v{version}</span>
-            </p>
-          </div>
+          <Stack gap="sm" className="dashboard-sidebar-foot">
+            <Inline gap="xs" align="center" justify="between">
+              <Inline gap="xs" align="center">
+                <Badge dot tone="success" label="Latest release" />
+                <Tag size="sm" tone="neutral">
+                  v{version}
+                </Tag>
+              </Inline>
+              <Tag size="sm" tone="green">
+                Latest
+              </Tag>
+            </Inline>
+            <Card variant="outlined" padding="sm">
+              <Stack gap="xs">
+                <CaptionText>
+                  Build token-driven interfaces faster with{" "}
+                  {catalog.componentCount} components.
+                </CaptionText>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  fullWidth
+                  onClick={() => router.push("/components/button")}
+                >
+                  Get Started →
+                </Button>
+              </Stack>
+            </Card>
+          </Stack>
         }
       />
       <div className="agency-studio-frame dashboard-main">{children}</div>

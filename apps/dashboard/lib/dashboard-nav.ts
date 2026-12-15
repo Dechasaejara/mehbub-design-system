@@ -21,15 +21,9 @@ export function buildDashboardNav(catalog: Catalog): ShellNavNode[] {
 
   return [
     {
-      id: "overview",
-      label: "Overview",
-      href: "/",
-      icon: "overview",
-    },
-    {
       id: "brands",
       label: "Brand library",
-      href: "/#brands",
+      href: "/",
       icon: "users",
     },
     {
@@ -39,12 +33,6 @@ export function buildDashboardNav(catalog: Catalog): ShellNavNode[] {
       icon: "product",
       defaultOpen: true,
       children: categoryBranches,
-    },
-    {
-      id: "tokens",
-      label: "Design tokens",
-      href: "/#tokens",
-      icon: "settings",
     },
   ];
 }

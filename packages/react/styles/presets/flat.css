@@ -1,6 +1,6 @@
 /*
- * Design style: flat (enterprise / admin density).
- * Geometry only. Brand colors and fonts are never set here.
+ * Design style: flat (crisp 2px corners, bold 2px solid borders, zero shadows or gradients).
+ * Geometry and material only. Brand colors and fonts are never set here.
  * Usage: import "@dechasaejara/react/styles/presets/flat.css";
  * and render <AgencyProvider designStyle="flat">.
  */
@@ -9,11 +9,109 @@
 @layer agency.presets {
   .agency-root[data-design-style="flat"] {
     --agency-radius-sm: 2px;
-    --agency-radius-md: 3px;
+    --agency-radius-md: 2px;
     --agency-radius-lg: 4px;
-    --agency-radius-pill: 4px;
+    --agency-radius-pill: 2px;
     --agency-shadow-sm: none;
     --agency-shadow-md: none;
     --agency-button-border-width: 2px;
+    --agency-button-primary-shadow: none;
+    --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 72%, var(--agency-color-text) 28%);
+  }
+
+  .agency-root[data-design-style="flat"][data-color-mode="dark"] {
+    --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 55%, var(--agency-color-text) 30%);
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button {
+    border-radius: 2px;
+    border-width: 2px;
+    box-shadow: none;
+    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button--primary {
+    border-color: var(--agency-color-primary);
+    box-shadow: none;
+    background-image: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button--destructive {
+    background: var(--agency-color-danger, #dc2626);
+    border-color: var(--agency-color-danger, #dc2626);
+    color: #ffffff;
+    box-shadow: none;
+    background-image: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button--secondary {
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+    border-color: var(--agency-flat-border);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button--outline {
+    background: transparent;
+    color: var(--agency-color-text);
+    border-color: var(--agency-flat-border);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-button--glass,
+  .agency-root[data-design-style="flat"] .agency-button--clear,
+  .agency-root[data-design-style="flat"] .agency-button--tinted {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border-color: var(--agency-flat-border);
+  }
+
+  .agency-root[data-design-style="flat"] .agency-card {
+    border-radius: 4px;
+    border: 2px solid var(--agency-flat-border);
+    background: var(--agency-color-surface);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-input,
+  .agency-root[data-design-style="flat"] .agency-textarea,
+  .agency-root[data-design-style="flat"] .agency-select-trigger,
+  .agency-root[data-design-style="flat"] .agency-date-input {
+    border-radius: 2px;
+    border-width: 2px;
+    border-color: var(--agency-flat-border);
+    background: var(--agency-color-background);
+    color: var(--agency-color-text);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 2px;
+    border: 2px solid var(--agency-flat-border);
+  }
+
+  .agency-root[data-design-style="flat"] .agency-tabs--pills .agency-tabs-trigger--active {
+    border-radius: 1px;
+    background: var(--agency-color-primary);
+    color: var(--agency-color-on-primary);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-badge,
+  .agency-root[data-design-style="flat"] .agency-tag {
+    border-radius: 2px;
+    border-width: 2px;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-switch-track {
+    border-radius: 2px;
+  }
+
+  .agency-root[data-design-style="flat"] .agency-switch-thumb {
+    border-radius: 1px;
   }
 }

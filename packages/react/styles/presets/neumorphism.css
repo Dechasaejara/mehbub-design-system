@@ -1,0 +1,101 @@
+/*
+ * Design style: neumorphism (soft extruded tactile surfaces, carved inset inputs).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ * Usage: import "@dechasaejara/react/styles/presets/neumorphism.css";
+ * and render <AgencyProvider designStyle="neumorphism">.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="neumorphism"] {
+    --agency-radius-sm: 12px;
+    --agency-radius-md: 16px;
+    --agency-radius-lg: 22px;
+    --agency-radius-pill: 999px;
+    --agency-neu-surface: color-mix(in srgb, var(--agency-color-surface) 94%, var(--agency-color-text) 4%);
+    --agency-neu-dark: color-mix(in srgb, var(--agency-color-text) 14%, transparent);
+    --agency-neu-light: rgb(255 255 255 / 92%);
+    --agency-neu-edge: color-mix(in srgb, var(--agency-color-border) 65%, transparent);
+    --agency-shadow-sm:
+      4px 4px 10px var(--agency-neu-dark),
+      -4px -4px 10px var(--agency-neu-light);
+    --agency-shadow-md:
+      7px 7px 16px var(--agency-neu-dark),
+      -7px -7px 16px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"][data-color-mode="dark"] {
+    --agency-neu-surface: color-mix(in srgb, var(--agency-color-surface) 94%, white 4%);
+    --agency-neu-dark: rgb(0 0 0 / 58%);
+    --agency-neu-light: rgb(255 255 255 / 6%);
+    --agency-neu-edge: rgb(255 255 255 / 8%);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-button {
+    border-radius: 14px;
+    border: 1px solid var(--agency-neu-edge);
+    box-shadow:
+      4px 4px 10px var(--agency-neu-dark),
+      -4px -4px 10px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-button--secondary,
+  .agency-root[data-design-style="neumorphism"] .agency-button--tertiary,
+  .agency-root[data-design-style="neumorphism"] .agency-button--outline {
+    background: var(--agency-neu-surface);
+    color: var(--agency-color-text);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-button--primary {
+    border-color: transparent;
+    box-shadow:
+      4px 4px 12px color-mix(in srgb, var(--agency-color-primary) 34%, var(--agency-neu-dark)),
+      -3px -3px 8px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-button:not(:disabled):active {
+    box-shadow:
+      inset 4px 4px 8px var(--agency-neu-dark),
+      inset -4px -4px 8px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-card {
+    border-radius: 20px;
+    border: 1px solid var(--agency-neu-edge);
+    background: var(--agency-neu-surface);
+    box-shadow:
+      6px 6px 14px var(--agency-neu-dark),
+      -6px -6px 14px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-input,
+  .agency-root[data-design-style="neumorphism"] .agency-textarea,
+  .agency-root[data-design-style="neumorphism"] .agency-select-trigger,
+  .agency-root[data-design-style="neumorphism"] .agency-date-input {
+    border-radius: 14px;
+    border: 1px solid var(--agency-neu-edge);
+    background: var(--agency-color-background);
+    color: var(--agency-color-text);
+    box-shadow:
+      inset 3px 3px 7px var(--agency-neu-dark),
+      inset -3px -3px 7px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 16px;
+    border: 1px solid var(--agency-neu-edge);
+    background: var(--agency-color-background);
+    box-shadow:
+      inset 3px 3px 6px var(--agency-neu-dark),
+      inset -3px -3px 6px var(--agency-neu-light);
+  }
+
+  .agency-root[data-design-style="neumorphism"] .agency-tabs--pills .agency-tabs-trigger--active {
+    border-radius: 12px;
+    background: var(--agency-neu-surface);
+    color: var(--agency-color-text);
+    box-shadow:
+      3px 3px 7px var(--agency-neu-dark),
+      -3px -3px 7px var(--agency-neu-light);
+  }
+}

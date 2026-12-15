@@ -56,6 +56,9 @@ export {
   InlineMessage,
   Stack,
   Inline,
+  BarChart,
+  DonutChart,
+  Sparkline,
 } from "./components/index.js";
 export type {
   ButtonProps,
@@ -95,6 +98,11 @@ export type {
   InlineMessageProps,
   LayoutPrimitiveProps,
   InlineProps,
+  ChartDatum,
+  ChartTone,
+  BarChartProps,
+  DonutChartProps,
+  SparklineProps,
 } from "./components/index.js";
 
 export {

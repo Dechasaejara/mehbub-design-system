@@ -1,0 +1,105 @@
+/*
+ * Design style: neobrutalism (raw corners, thick high-contrast borders, hard offset shadows).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ * Usage: import "@dechasaejara/react/styles/presets/neobrutalism.css";
+ * and render <AgencyProvider designStyle="neobrutalism">.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="neobrutalism"] {
+    --agency-radius-sm: 0px;
+    --agency-radius-md: 2px;
+    --agency-radius-lg: 2px;
+    --agency-radius-pill: 2px;
+    --agency-brutal-border: var(--agency-color-text);
+    --agency-brutal-shadow: var(--agency-color-text);
+    --agency-shadow-sm: 3px 3px 0 var(--agency-brutal-shadow);
+    --agency-shadow-md: 5px 5px 0 var(--agency-brutal-shadow);
+    --agency-button-border-width: 2px;
+    --agency-button-primary-shadow: 3px 3px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"][data-color-mode="dark"] {
+    --agency-brutal-border: color-mix(in srgb, var(--agency-color-text) 55%, var(--agency-color-primary) 25%);
+    --agency-brutal-shadow: #000000;
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button {
+    border-radius: 2px;
+    border: 2px solid var(--agency-brutal-border);
+    box-shadow: 3px 3px 0 var(--agency-brutal-shadow);
+    font-weight: 700;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button--secondary {
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button--ghost {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button--ghost:not(:disabled):hover {
+    border-color: var(--agency-brutal-border);
+    box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button:not(:disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-button:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-card {
+    border-radius: 2px;
+    border: 2px solid var(--agency-brutal-border);
+    background: var(--agency-color-surface);
+    box-shadow: 4px 4px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-input,
+  .agency-root[data-design-style="neobrutalism"] .agency-textarea,
+  .agency-root[data-design-style="neobrutalism"] .agency-select-trigger,
+  .agency-root[data-design-style="neobrutalism"] .agency-date-input {
+    border-radius: 2px;
+    border: 2px solid var(--agency-brutal-border);
+    background: var(--agency-color-background);
+    color: var(--agency-color-text);
+    box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 2px;
+    border: 2px solid var(--agency-brutal-border);
+    box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-tabs--pills .agency-tabs-trigger--active {
+    border-radius: 0;
+    background: var(--agency-color-primary);
+    color: var(--agency-color-on-primary);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-badge,
+  .agency-root[data-design-style="neobrutalism"] .agency-tag {
+    border-radius: 0;
+    border: 2px solid var(--agency-brutal-border);
+    font-weight: 700;
+  }
+
+  .agency-root[data-design-style="neobrutalism"] .agency-select-popover,
+  .agency-root[data-design-style="neobrutalism"] .agency-dialog-panel {
+    border-radius: 2px;
+    border: 2px solid var(--agency-brutal-border);
+    box-shadow: 5px 5px 0 var(--agency-brutal-shadow);
+  }
+}

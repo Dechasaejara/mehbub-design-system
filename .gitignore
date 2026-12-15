@@ -14,3 +14,7 @@ artifacts
 .env.*
 !.env.example
 .DS_Store
+
+# Local-only artifacts (not part of the repo)
+Button Design System Dashboard.png
+mehbub-design-system-studio.html

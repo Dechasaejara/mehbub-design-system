@@ -17,6 +17,18 @@ import { tagSections } from "./modules/tag";
 import { inlineMessageSections } from "./modules/inline-message";
 import { stackSections } from "./modules/stack";
 import { inlineSections } from "./modules/inline";
+import { textAreaSections } from "./modules/text-area";
+import { selectSections } from "./modules/select";
+import { dateFieldSections } from "./modules/date-field";
+import { tabsSections } from "./modules/tabs";
+import { toastSections } from "./modules/toast";
+import { formModalSections } from "./modules/form-modal";
+import { accordionSections } from "./modules/accordion";
+import { breadcrumbSections } from "./modules/breadcrumb";
+import { bentoGridSections } from "./modules/bento-grid";
+import { barChartSections } from "./modules/bar-chart";
+import { donutChartSections } from "./modules/donut-chart";
+import { sparklineSections } from "./modules/sparkline";
 
 import type { ComponentExampleSection } from "./types";
 
@@ -26,6 +38,18 @@ export const componentExampleRegistry: Record<
 > = {
   Button: buttonSections,
   Input: inputSections,
+  TextArea: textAreaSections,
+  Select: selectSections,
+  DateField: dateFieldSections,
+  Tabs: tabsSections,
+  Toast: toastSections,
+  FormModal: formModalSections,
+  Accordion: accordionSections,
+  Breadcrumb: breadcrumbSections,
+  BentoGrid: bentoGridSections,
+  BarChart: barChartSections,
+  DonutChart: donutChartSections,
+  Sparkline: sparklineSections,
   Checkbox: checkboxSections,
   Switch: switchSections,
   Card: cardSections,

@@ -53,6 +53,7 @@ const VARIANT_HINTS: Record<ButtonVariant, string> = {
   secondary: "Supporting or alternative action",
   tertiary: "Quiet action on dense chrome",
   ghost: "Low-emphasis link-like action",
+  outline: "Bordered action for secondary emphasis",
   glass: "Frosted material on colorful stages",
   clear: "Near-transparent glass control",
   tinted: "Tinted glass with brand wash",

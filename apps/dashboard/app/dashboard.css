@@ -42,24 +42,37 @@
   color: var(--agency-sidebar-fg);
 }
 .eyebrow,
-.demo-label {
-  font-size: 10px;
+.demo-label,
+.agency-eyebrow-text {
+  font-size: 11px;
   line-height: 1.4;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  color: #7d94a9;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--agency-color-primary);
 }
 .dashboard-main {
   min-width: 0;
+  background:
+    radial-gradient(
+      680px 260px at 92% 0%,
+      color-mix(in srgb, var(--agency-color-primary) 7%, transparent),
+      transparent 72%
+    ),
+    var(--agency-color-background);
 }
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 66px;
+  height: 64px;
   padding: 0 clamp(22px, 4vw, 58px);
   border-bottom: 1px solid var(--agency-color-border);
-  background: var(--agency-color-background);
+  background: color-mix(in srgb, var(--agency-color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
 }
 .breadcrumb,
 .topbar-actions {
@@ -2078,5 +2091,171 @@ td {
   }
   .docs-example-stage {
     padding: 20px 16px;
+  }
+}
+
+/* Topbar layout for design system controls */
+.topbar-actions {
+  min-width: 0;
+  gap: 10px;
+}
+.topbar-search {
+  width: min(240px, 24vw);
+}
+.topbar-style {
+  width: 148px;
+}
+
+/* Component detail alignment helpers (layout handled by BentoGrid, Card, Stack, Inline) */
+.detail-meta {
+  color: var(--agency-color-muted);
+  font-size: 12px;
+}
+.detail-meta strong {
+  margin-right: 6px;
+  color: var(--agency-color-text);
+  font-weight: 650;
+}
+.detail-card {
+  height: 100%;
+  box-sizing: border-box;
+}
+.detail-card-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.detail-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+.detail-subexample {
+  padding-top: 12px;
+  border-top: 1px solid var(--agency-color-border);
+}
+.detail-subexample:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.detail-sub-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+.detail-sub-desc {
+  margin: 2px 0 0;
+  color: var(--agency-color-muted);
+  font-size: 12px;
+}
+.detail-example-code {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: var(--agency-radius-md, 8px);
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.detail-demo-field {
+  width: min(100%, 340px);
+}
+.detail-demo-block {
+  width: 100%;
+}
+.detail-tip-row {
+  justify-content: space-between;
+  width: 100%;
+}
+.route-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.route-header-copy {
+  flex: 1 1 360px;
+  max-width: 62ch;
+}
+
+/* Brand library helpers */
+.brand-swatch-chip {
+  padding: 6px 10px;
+  border: 1px solid var(--agency-color-border);
+  border-radius: var(--agency-radius-md, 8px);
+  background: var(--agency-color-background);
+  font-size: 12px;
+}
+.brand-field-grow {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.color-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.color-picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.color-picker-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--agency-color-text);
+}
+.color-picker-swatch {
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--agency-color-border);
+  border-radius: var(--agency-radius-sm, 6px);
+  background: var(--agency-color-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.brand-live-preview {
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: var(--agency-radius-md, 10px);
+}
+.brand-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--agency-radius-pill, 9999px);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Design style page chrome */
+.agency-root[data-design-style="glassmorphism"] .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--agency-color-background) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.agency-root[data-design-style="glassmorphism"] .dashboard-main {
+  background:
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--agency-color-primary) 16%, transparent), transparent 40%),
+    var(--agency-color-background);
+}
+
+@media (max-width: 900px) {
+  .topbar-style {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .topbar-search {
+    display: none;
   }
 }

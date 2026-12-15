@@ -314,6 +314,30 @@
       "platforms": ["react"],
       "since": "0.8.0",
       "description": "Token-styled date input with calendar icon, clear action, and validation states"
+    },
+    {
+      "name": "BarChart",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Token-driven vertical and horizontal bar chart for category comparisons and system metrics"
+    },
+    {
+      "name": "DonutChart",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Token-driven donut ring breakdown chart with center summary metric and legend"
+    },
+    {
+      "name": "Sparkline",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.8.0",
+      "description": "Compact trend line and area chart for release velocity and token coverage"
     }
   ]
 }

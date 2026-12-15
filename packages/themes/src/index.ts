@@ -97,15 +97,15 @@ export const defaultTheme: AgencyTheme = {
   },
   modes: {
     dark: {
-      primary: "#93C5FD",
-      onPrimary: "#0F172A",
-      background: "#0F172A",
-      surface: "#1E293B",
+      primary: "#60A5FA",
+      onPrimary: "#090D16",
+      background: "#090D16",
+      surface: "#111827",
       text: "#F8FAFC",
-      muted: "#CBD5E1",
-      border: "#334155",
-      danger: "#FCA5A5",
-      success: "#86EFAC",
+      muted: "#94A3B8",
+      border: "#1F2937",
+      danger: "#F87171",
+      success: "#4ADE80",
     },
   },
   typography: { fontFamily: primitiveTokens.typography.fontFamily },
@@ -210,6 +210,9 @@ export const DESIGN_STYLES = [
   "minimalist",
   "flat",
   "glassmorphism",
+  "neumorphism",
+  "neobrutalism",
+  "bento",
 ] as const;
 export type DesignStyle = (typeof DESIGN_STYLES)[number];
 

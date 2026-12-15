@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@dechasaejara/react";
+import { Button, CaptionText, Inline, Stack } from "@dechasaejara/react";
 import { useDashboardTheme } from "../../lib/dashboard-theme-context";
 
 export function TokenExportToolbar() {
@@ -13,11 +13,11 @@ export function TokenExportToolbar() {
   } = useDashboardTheme();
 
   return (
-    <div className="token-export-toolbar">
-      <p className="token-export-label">
+    <Stack gap="xs" className="token-export-toolbar">
+      <CaptionText>
         Export JSON for <strong>{activeBrand.name}</strong> ({mode} mode)
-      </p>
-      <div className="token-export-actions">
+      </CaptionText>
+      <Inline gap="xs" align="center">
         <Button
           type="button"
           size="sm"
@@ -37,12 +37,12 @@ export function TokenExportToolbar() {
         <Button
           type="button"
           size="sm"
-          variant="tertiary"
+          variant="outline"
           onClick={exportCssVariablesJson}
         >
           CSS variables
         </Button>
-      </div>
-    </div>
+      </Inline>
+    </Stack>
   );
 }

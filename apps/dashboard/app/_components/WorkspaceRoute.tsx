@@ -1,8 +1,21 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import {
+  Breadcrumb,
+  EyebrowText,
+  Inline,
+  LeadText,
+  PageTitle,
+  Stack,
+} from "@dechasaejara/react";
 import { getDashboardCatalog } from "../../lib/catalog";
 import { DashboardShell } from "./DashboardShell";
-import { ColorModeSwitcher } from "./ColorModeSwitcher";
+import {
+  DesignStyleSelect,
+  ModeToggle,
+  TopbarAvatar,
+  TopbarSearch,
+  TopbarTokensAction,
+} from "./TopbarControls";
 
 export function WorkspaceRoute({
   title,
@@ -25,28 +38,27 @@ export function WorkspaceRoute({
   const version = platformVersion ?? catalog.reactVersion;
   const isDocs = variant === "docs";
 
+  const breadcrumbItems = isDocs
+    ? [
+        { label: "Workspace", href: "/" },
+        { label: "Components", href: "/components" },
+        { label: title },
+      ]
+    : [{ label: "Workspace", href: "/" }, { label: title }];
+
   return (
     <DashboardShell platformVersion={version}>
       <header className="topbar">
-        <div className="breadcrumb">
-          <Link href="/">Workspace</Link>
-          <span aria-hidden="true">/</span>
-          {isDocs ? (
-            <>
-              <Link href="/components">Components</Link>
-              <span aria-hidden="true">/</span>
-              <strong>{title}</strong>
-            </>
-          ) : (
-            <strong>{title}</strong>
-          )}
-        </div>
-        <div className="topbar-actions">
-          <ColorModeSwitcher compact />
-          <span className="status-dot" aria-hidden="true" />
-          <span className="sync-label">Preview workspace</span>
-          <span className="avatar-button">D</span>
-        </div>
+        <Inline gap="md" align="center">
+          <Breadcrumb items={breadcrumbItems} />
+        </Inline>
+        <Inline gap="sm" align="center" className="topbar-actions">
+          <TopbarSearch />
+          <DesignStyleSelect />
+          <ModeToggle />
+          <TopbarTokensAction />
+          <TopbarAvatar />
+        </Inline>
       </header>
       <div
         className={
@@ -55,19 +67,23 @@ export function WorkspaceRoute({
             : "content-wrap route-content"
         }
       >
-        {!isDocs ? (
-          <header className="route-header">
-            <div>
-              {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-              <h1>{title}</h1>
-              {description ? (
-                <p className="page-subtitle">{description}</p>
+        <Stack gap="lg">
+          {!isDocs ? (
+            <div className="route-header">
+              <Stack gap="xs" className="route-header-copy">
+                {eyebrow ? <EyebrowText>{eyebrow}</EyebrowText> : null}
+                <PageTitle>{title}</PageTitle>
+                {description ? <LeadText>{description}</LeadText> : null}
+              </Stack>
+              {actions ? (
+                <Inline gap="sm" wrap={false}>
+                  {actions}
+                </Inline>
               ) : null}
             </div>
-            {actions}
-          </header>
-        ) : null}
-        {children}
+          ) : null}
+          {children}
+        </Stack>
       </div>
     </DashboardShell>
   );

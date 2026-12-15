@@ -1,6 +1,6 @@
 /*
- * Design style: minimalist (clean SaaS, hairline depth).
- * Geometry only. Brand colors and fonts are never set here.
+ * Design style: minimalist (clean editorial SaaS, hairline borders, zero drop shadows).
+ * Geometry and material only. Brand colors and fonts are never set here.
  * Usage: import "@dechasaejara/react/styles/presets/minimalist.css";
  * and render <AgencyProvider designStyle="minimalist">.
  */
@@ -8,12 +8,88 @@
 
 @layer agency.presets {
   .agency-root[data-design-style="minimalist"] {
-    --agency-radius-sm: 6px;
-    --agency-radius-md: 8px;
-    --agency-radius-lg: 10px;
-    --agency-radius-pill: 999px;
-    --agency-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
-    --agency-shadow-md: 0 2px 6px rgb(15 23 42 / 6%);
+    --agency-radius-sm: 3px;
+    --agency-radius-md: 4px;
+    --agency-radius-lg: 6px;
+    --agency-radius-pill: 4px;
+    --agency-shadow-sm: none;
+    --agency-shadow-md: none;
     --agency-button-border-width: 1px;
+    --agency-button-primary-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button {
+    border-radius: 4px;
+    box-shadow: none;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button--primary {
+    background: var(--agency-color-text);
+    color: var(--agency-color-background);
+    border-color: var(--agency-color-text);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button--primary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--agency-color-text) 84%, var(--agency-color-background));
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button--secondary {
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+    border-color: color-mix(in srgb, var(--agency-color-text) 20%, transparent);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button--secondary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--agency-color-text) 6%, var(--agency-color-surface));
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-button--outline {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--agency-color-text) 32%, transparent);
+    color: var(--agency-color-text);
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-card {
+    border-radius: 6px;
+    border: 1px solid var(--agency-color-border);
+    background: var(--agency-color-surface);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"][data-color-mode="dark"] .agency-card {
+    border-color: color-mix(in srgb, var(--agency-color-text) 14%, var(--agency-color-surface));
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-input,
+  .agency-root[data-design-style="minimalist"] .agency-textarea,
+  .agency-root[data-design-style="minimalist"] .agency-select-trigger,
+  .agency-root[data-design-style="minimalist"] .agency-date-input {
+    border-radius: 4px;
+    background: var(--agency-color-background);
+    color: var(--agency-color-text);
+    border-color: color-mix(in srgb, var(--agency-color-text) 20%, transparent);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 4px;
+    background: var(--agency-color-background);
+    border-color: var(--agency-color-border);
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-tabs--pills .agency-tabs-trigger--active {
+    border-radius: 3px;
+    background: var(--agency-color-text);
+    color: var(--agency-color-background);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="minimalist"] .agency-badge,
+  .agency-root[data-design-style="minimalist"] .agency-tag {
+    border-radius: 3px;
   }
 }

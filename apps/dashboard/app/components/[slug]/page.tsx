@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 import { ComponentDocsView } from "../../_components/ComponentDocsView";
-import { ButtonGoldenView } from "../../_components/golden/ButtonGoldenView";
 import { WorkspaceRoute } from "../../_components/WorkspaceRoute";
 import { getComponentBySlug, getDashboardCatalog } from "../../../lib/catalog";
-import { isGoldenComponentSlug } from "../../../lib/golden-component-pages";
 
 export const dynamicParams = false;
 
@@ -33,24 +31,15 @@ export default async function ComponentDetailPage({
       platformVersion={catalog.reactVersion}
       variant="docs"
     >
-      {isGoldenComponentSlug(slug) ? (
-        <ButtonGoldenView
-          description={description}
-          maturity={component.maturity}
-          packageName={component.package}
-          packageVersion={component.packageVersion}
-          since={component.since}
-        />
-      ) : (
-        <ComponentDocsView
-          name={component.name}
-          description={description}
-          maturity={component.maturity}
-          packageName={component.package}
-          packageVersion={component.packageVersion}
-          since={component.since}
-        />
-      )}
+      <ComponentDocsView
+        name={component.name}
+        eyebrow={component.categoryLabel}
+        description={description}
+        maturity={component.maturity}
+        packageName={component.package}
+        packageVersion={component.packageVersion}
+        since={component.since}
+      />
     </WorkspaceRoute>
   );
 }

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T13:32:10.183Z",
+  "generatedAt": "2026-12-15T16:55:19.487Z",
   "reactVersion": "0.7.1",
-  "componentCount": 31,
+  "componentCount": 42,
   "packageCount": 10,
   "components": [
     {
@@ -48,6 +48,21 @@
       "since": "0.1.0",
       "description": "Captures text, numbers, passwords, search queries, or dates",
       "slug": "input",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "TextArea",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Multi-line text input with variants, sizes, resize control, and validation states",
+      "slug": "text-area",
       "package": "@dechasaejara/react",
       "packageVersion": "0.7.1",
       "categoryLabel": "Form controls",
@@ -466,6 +481,156 @@
       "packageVersion": "0.7.1",
       "categoryLabel": "Status & feedback",
       "categoryIcon": "alert"
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Accessible trail of links showing the current location in a hierarchy",
+      "slug": "breadcrumb",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Navigation",
+      "categoryIcon": "line"
+    },
+    {
+      "name": "BentoGrid",
+      "category": "layout",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Asymmetric 3-column tile layout that collapses to one column on small screens",
+      "slug": "bento-grid",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
+    },
+    {
+      "name": "Toast",
+      "category": "feedback",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Transient status and alert notifications via ToastProvider and useToast",
+      "slug": "toast",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Accessible tabbed navigation with underline, pills, and enclosed variants",
+      "slug": "tabs",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Navigation",
+      "categoryIcon": "line"
+    },
+    {
+      "name": "FormModal",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Modal dialog wired for form submission, loading state, and error banners",
+      "slug": "form-modal",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Overlays",
+      "categoryIcon": "shield"
+    },
+    {
+      "name": "Select",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Accessible listbox dropdown with searchable Combobox mode and keyboard navigation",
+      "slug": "select",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "DateField",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Token-styled date input with calendar icon, clear action, and validation states",
+      "slug": "date-field",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "BarChart",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Token-driven vertical and horizontal bar chart for category comparisons and system metrics",
+      "slug": "bar-chart",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Data display",
+      "categoryIcon": "record"
+    },
+    {
+      "name": "DonutChart",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Token-driven donut ring breakdown chart with center summary metric and legend",
+      "slug": "donut-chart",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Data display",
+      "categoryIcon": "record"
+    },
+    {
+      "name": "Sparkline",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.8.0",
+      "description": "Compact trend line and area chart for release velocity and token coverage",
+      "slug": "sparkline",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.7.1",
+      "categoryLabel": "Data display",
+      "categoryIcon": "record"
     }
   ],
   "designElementCategories": [
@@ -527,6 +692,21 @@
           "since": "0.1.0",
           "description": "Captures text, numbers, passwords, search queries, or dates",
           "slug": "input",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "TextArea",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Multi-line text input with variants, sizes, resize control, and validation states",
+          "slug": "text-area",
           "package": "@dechasaejara/react",
           "packageVersion": "0.7.1",
           "categoryLabel": "Form controls",
@@ -606,6 +786,36 @@
           "packageVersion": "0.7.1",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
+        },
+        {
+          "name": "Select",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Accessible listbox dropdown with searchable Combobox mode and keyboard navigation",
+          "slug": "select",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "DateField",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Token-styled date input with calendar icon, clear action, and validation states",
+          "slug": "date-field",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
         }
       ]
     },
@@ -641,6 +851,21 @@
           "since": "0.3.0",
           "description": "Brief helper text on hover or focus",
           "slug": "tooltip",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Overlays",
+          "categoryIcon": "shield"
+        },
+        {
+          "name": "FormModal",
+          "category": "overlays",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Modal dialog wired for form submission, loading state, and error banners",
+          "slug": "form-modal",
           "package": "@dechasaejara/react",
           "packageVersion": "0.7.1",
           "categoryLabel": "Overlays",
@@ -764,6 +989,21 @@
           "since": "0.4.0",
           "description": "Full-page and section error surfaces for query failures",
           "slug": "page-error-state",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "Toast",
+          "category": "feedback",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Transient status and alert notifications via ToastProvider and useToast",
+          "slug": "toast",
           "package": "@dechasaejara/react",
           "packageVersion": "0.7.1",
           "categoryLabel": "Status & feedback",
@@ -976,6 +1216,21 @@
           "packageVersion": "0.7.1",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
+        },
+        {
+          "name": "BentoGrid",
+          "category": "layout",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Asymmetric 3-column tile layout that collapses to one column on small screens",
+          "slug": "bento-grid",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
         }
       ]
     },
@@ -1000,6 +1255,90 @@
           "packageVersion": "0.7.1",
           "categoryLabel": "Data display",
           "categoryIcon": "record"
+        },
+        {
+          "name": "BarChart",
+          "category": "data-display",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Token-driven vertical and horizontal bar chart for category comparisons and system metrics",
+          "slug": "bar-chart",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Data display",
+          "categoryIcon": "record"
+        },
+        {
+          "name": "DonutChart",
+          "category": "data-display",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Token-driven donut ring breakdown chart with center summary metric and legend",
+          "slug": "donut-chart",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Data display",
+          "categoryIcon": "record"
+        },
+        {
+          "name": "Sparkline",
+          "category": "data-display",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Compact trend line and area chart for release velocity and token coverage",
+          "slug": "sparkline",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Data display",
+          "categoryIcon": "record"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "label": "Navigation",
+      "icon": "line",
+      "order": 9,
+      "description": "Wayfinding between pages and sections",
+      "components": [
+        {
+          "name": "Breadcrumb",
+          "category": "navigation",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Accessible trail of links showing the current location in a hierarchy",
+          "slug": "breadcrumb",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Navigation",
+          "categoryIcon": "line"
+        },
+        {
+          "name": "Tabs",
+          "category": "navigation",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.8.0",
+          "description": "Accessible tabbed navigation with underline, pills, and enclosed variants",
+          "slug": "tabs",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.7.1",
+          "categoryLabel": "Navigation",
+          "categoryIcon": "line"
         }
       ]
     }

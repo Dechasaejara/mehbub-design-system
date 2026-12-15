@@ -10,22 +10,35 @@ import React, {
 } from "react";
 import { AgencyProvider } from "@dechasaejara/react";
 import {
+  DESIGN_STYLES,
   resolveTheme,
   themeToCssVariables,
+  type DesignStyle,
   type ThemeMode,
 } from "@dechasaejara/themes";
 import designTokens from "../data/design-tokens.json";
 import { downloadJson } from "./download-json";
+import { downloadDesignTokensZip } from "./download-tokens-zip";
 import { workspaceBrands, type WorkspaceBrand } from "./brands";
 
 const MODE_STORAGE_KEY = "agency_color_mode";
 const BRAND_STORAGE_KEY = "agency_active_brand";
+const DESIGN_STYLE_STORAGE_KEY = "agency_design_style";
+const CUSTOM_BRANDS_STORAGE_KEY = "agency_custom_brands";
+const BRAND_OVERRIDES_STORAGE_KEY = "agency_brand_overrides";
 
 type DashboardThemeContextValue = {
   mode: ThemeMode;
   setMode: (mode: ThemeMode) => void;
+  designStyle: DesignStyle;
+  setDesignStyle: (style: DesignStyle) => void;
+  brands: WorkspaceBrand[];
   activeBrand: WorkspaceBrand;
   setActiveBrandId: (id: string) => void;
+  addBrand: (brand: WorkspaceBrand) => void;
+  updateBrand: (brand: WorkspaceBrand) => void;
+  removeBrand: (id: string) => void;
+  downloadTokensZip: () => void;
   exportThemeJson: () => void;
   exportCssVariablesJson: () => void;
   exportDesignTokensJson: () => void;
@@ -41,13 +54,47 @@ function readStoredMode(): ThemeMode {
   return stored === "dark" ? "dark" : "light";
 }
 
-function readStoredBrandId(): string {
-  if (typeof window === "undefined") return workspaceBrands[0]?.id ?? "egms";
+function readStoredDesignStyle(): DesignStyle {
+  if (typeof window === "undefined") return "modern";
+  const stored = window.localStorage.getItem(DESIGN_STYLE_STORAGE_KEY);
+  return DESIGN_STYLES.includes(stored as DesignStyle)
+    ? (stored as DesignStyle)
+    : "modern";
+}
+
+function readStoredCustomBrands(): WorkspaceBrand[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_BRANDS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as WorkspaceBrand[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function readStoredOverrides(): Record<string, WorkspaceBrand> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(BRAND_OVERRIDES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, WorkspaceBrand>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function readStoredBrandId(allBrands: WorkspaceBrand[]): string {
+  if (typeof window === "undefined") return allBrands[0]?.id ?? "egms";
   const stored = window.localStorage.getItem(BRAND_STORAGE_KEY);
-  if (stored && workspaceBrands.some((brand) => brand.id === stored)) {
+  if (stored && allBrands.some((brand) => brand.id === stored)) {
     return stored;
   }
-  return workspaceBrands[0]?.id ?? "egms";
+  return allBrands[0]?.id ?? "egms";
 }
 
 export function DashboardThemeProvider({
@@ -56,36 +103,138 @@ export function DashboardThemeProvider({
   children: React.ReactNode;
 }) {
   const [mode, setModeState] = useState<ThemeMode>("light");
+  const [designStyle, setDesignStyleState] = useState<DesignStyle>("modern");
+  const [customBrands, setCustomBrands] = useState<WorkspaceBrand[]>([]);
+  const [brandOverrides, setBrandOverrides] = useState<
+    Record<string, WorkspaceBrand>
+  >({});
   const [activeBrandId, setActiveBrandIdState] = useState(
     workspaceBrands[0]?.id ?? "egms",
   );
 
   useEffect(() => {
+    const storedCustom = readStoredCustomBrands();
+    const storedOverrides = readStoredOverrides();
+    const mergedBuiltins = workspaceBrands.map(
+      (b) => storedOverrides[b.id] ?? b,
+    );
+    const combined = [...mergedBuiltins, ...storedCustom];
+    setCustomBrands(storedCustom);
+    setBrandOverrides(storedOverrides);
     setModeState(readStoredMode());
-    setActiveBrandIdState(readStoredBrandId());
+    setDesignStyleState(readStoredDesignStyle());
+    setActiveBrandIdState(readStoredBrandId(combined));
   }, []);
 
-  useEffect(() => {
-    document.documentElement.dataset.colorMode = mode;
-    document.documentElement.style.colorScheme = mode;
-  }, [mode]);
+  const brands = useMemo(() => {
+    const mergedBuiltins = workspaceBrands.map(
+      (b) => brandOverrides[b.id] ?? b,
+    );
+    return [...mergedBuiltins, ...customBrands];
+  }, [brandOverrides, customBrands]);
 
   const activeBrand = useMemo(
-    () =>
-      workspaceBrands.find((brand) => brand.id === activeBrandId) ??
-      workspaceBrands[0],
-    [activeBrandId],
+    () => brands.find((brand) => brand.id === activeBrandId) ?? brands[0],
+    [brands, activeBrandId],
   );
+
+  // Sync all brand CSS variables, mode, and design style onto <html> so portals
+  // (Dialog, FormModal, Select, Combobox, Tooltip) and body inherit all brand colors.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.colorMode = mode;
+    root.dataset.designStyle = designStyle;
+    root.style.colorScheme = mode;
+
+    const vars = themeToCssVariables(activeBrand.theme, mode, { designStyle });
+    for (const [key, value] of Object.entries(vars)) {
+      root.style.setProperty(key, value);
+    }
+    return () => {
+      for (const key of Object.keys(vars)) {
+        root.style.removeProperty(key);
+      }
+    };
+  }, [activeBrand.theme, mode, designStyle]);
 
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
     window.localStorage.setItem(MODE_STORAGE_KEY, next);
   }, []);
 
+  const setDesignStyle = useCallback((next: DesignStyle) => {
+    setDesignStyleState(next);
+    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, next);
+  }, []);
+
   const setActiveBrandId = useCallback((id: string) => {
     setActiveBrandIdState(id);
     window.localStorage.setItem(BRAND_STORAGE_KEY, id);
   }, []);
+
+  const addBrand = useCallback((brand: WorkspaceBrand) => {
+    setCustomBrands((prev) => {
+      const next = [...prev.filter((b) => b.id !== brand.id), brand];
+      window.localStorage.setItem(
+        CUSTOM_BRANDS_STORAGE_KEY,
+        JSON.stringify(next),
+      );
+      return next;
+    });
+    setActiveBrandIdState(brand.id);
+    window.localStorage.setItem(BRAND_STORAGE_KEY, brand.id);
+  }, []);
+
+  const updateBrand = useCallback((brand: WorkspaceBrand) => {
+    const isBuiltin = workspaceBrands.some((b) => b.id === brand.id);
+    if (isBuiltin) {
+      setBrandOverrides((prev) => {
+        const next = { ...prev, [brand.id]: brand };
+        window.localStorage.setItem(
+          BRAND_OVERRIDES_STORAGE_KEY,
+          JSON.stringify(next),
+        );
+        return next;
+      });
+    } else {
+      setCustomBrands((prev) => {
+        const next = prev.map((b) => (b.id === brand.id ? brand : b));
+        window.localStorage.setItem(
+          CUSTOM_BRANDS_STORAGE_KEY,
+          JSON.stringify(next),
+        );
+        return next;
+      });
+    }
+    setActiveBrandIdState(brand.id);
+    window.localStorage.setItem(BRAND_STORAGE_KEY, brand.id);
+  }, []);
+
+  const removeBrand = useCallback((id: string) => {
+    setCustomBrands((prev) => {
+      const next = prev.filter((b) => b.id !== id);
+      window.localStorage.setItem(
+        CUSTOM_BRANDS_STORAGE_KEY,
+        JSON.stringify(next),
+      );
+      return next;
+    });
+    setActiveBrandIdState((current) => {
+      if (current !== id) return current;
+      const fallback = workspaceBrands[0]?.id ?? "egms";
+      window.localStorage.setItem(BRAND_STORAGE_KEY, fallback);
+      return fallback;
+    });
+  }, []);
+
+  const downloadTokensZip = useCallback(() => {
+    downloadDesignTokensZip({
+      brandName: activeBrand.name,
+      theme: activeBrand.theme,
+      mode,
+      designStyle,
+    });
+  }, [activeBrand, mode, designStyle]);
 
   const exportThemeJson = useCallback(() => {
     const resolved = resolveTheme(activeBrand.theme, mode);
@@ -120,8 +269,15 @@ export function DashboardThemeProvider({
     () => ({
       mode,
       setMode,
+      designStyle,
+      setDesignStyle,
+      brands,
       activeBrand,
       setActiveBrandId,
+      addBrand,
+      updateBrand,
+      removeBrand,
+      downloadTokensZip,
       exportThemeJson,
       exportCssVariablesJson,
       exportDesignTokensJson,
@@ -129,8 +285,15 @@ export function DashboardThemeProvider({
     [
       mode,
       setMode,
+      designStyle,
+      setDesignStyle,
+      brands,
       activeBrand,
       setActiveBrandId,
+      addBrand,
+      updateBrand,
+      removeBrand,
+      downloadTokensZip,
       exportThemeJson,
       exportCssVariablesJson,
       exportDesignTokensJson,
@@ -139,7 +302,11 @@ export function DashboardThemeProvider({
 
   return (
     <DashboardThemeContext.Provider value={value}>
-      <AgencyProvider theme={activeBrand.theme} mode={mode}>
+      <AgencyProvider
+        theme={activeBrand.theme}
+        mode={mode}
+        designStyle={designStyle}
+      >
         {children}
       </AgencyProvider>
     </DashboardThemeContext.Provider>

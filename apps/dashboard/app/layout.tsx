@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
 import "@dechasaejara/react/styles.css";
+import "@dechasaejara/react/styles/presets/minimalist.css";
+import "@dechasaejara/react/styles/presets/flat.css";
+import "@dechasaejara/react/styles/presets/glassmorphism.css";
+import "@dechasaejara/react/styles/presets/neumorphism.css";
+import "@dechasaejara/react/styles/presets/neobrutalism.css";
+import "@dechasaejara/react/styles/presets/bento.css";
 import "./dashboard.css";
 import { DashboardThemeProvider } from "../lib/dashboard-theme-context";
 

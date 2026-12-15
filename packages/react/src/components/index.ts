@@ -60,3 +60,13 @@ export {
 export { InlineMessage, type InlineMessageProps } from "./inline-message.js";
 export { Stack, type LayoutPrimitiveProps } from "./stack.js";
 export { Inline, type InlineProps } from "./inline.js";
+export {
+  BarChart,
+  DonutChart,
+  Sparkline,
+  type ChartDatum,
+  type ChartTone,
+  type BarChartProps,
+  type DonutChartProps,
+  type SparklineProps,
+} from "./charts.js";

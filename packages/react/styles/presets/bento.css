@@ -1,0 +1,78 @@
+/*
+ * Design style: bento (generous rounded tiles, pill controls, soft diffuse shadows).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ * Usage: import "@dechasaejara/react/styles/presets/bento.css";
+ * and render <AgencyProvider designStyle="bento">.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="bento"] {
+    --agency-radius-sm: 14px;
+    --agency-radius-md: 18px;
+    --agency-radius-lg: 24px;
+    --agency-radius-pill: 999px;
+    --agency-bento-shadow-sm: 0 4px 14px rgb(15 23 42 / 6%);
+    --agency-bento-shadow-md: 0 8px 26px rgb(15 23 42 / 7%);
+    --agency-bento-highlight: rgb(255 255 255 / 70%);
+    --agency-shadow-sm: var(--agency-bento-shadow-sm);
+    --agency-shadow-md: var(--agency-bento-shadow-md);
+    --agency-button-border-width: 1px;
+  }
+
+  .agency-root[data-design-style="bento"][data-color-mode="dark"] {
+    --agency-bento-shadow-sm: 0 4px 16px rgb(0 0 0 / 32%);
+    --agency-bento-shadow-md: 0 10px 28px rgb(0 0 0 / 42%);
+    --agency-bento-highlight: rgb(255 255 255 / 6%);
+  }
+
+  .agency-root[data-design-style="bento"] .agency-button {
+    border-radius: 999px;
+    padding-inline: 1.25rem;
+    box-shadow: var(--agency-bento-shadow-sm);
+  }
+
+  .agency-root[data-design-style="bento"] .agency-button--primary {
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--agency-color-primary) 28%, transparent);
+  }
+
+  .agency-root[data-design-style="bento"] .agency-button--secondary {
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+    border-color: var(--agency-color-border);
+  }
+
+  .agency-root[data-design-style="bento"] .agency-button--ghost {
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="bento"] .agency-card {
+    border-radius: 24px;
+    background: var(--agency-color-surface);
+    border: 1px solid var(--agency-color-border);
+    box-shadow:
+      inset 0 1px 0 var(--agency-bento-highlight),
+      var(--agency-bento-shadow-md);
+  }
+
+  .agency-root[data-design-style="bento"] .agency-input,
+  .agency-root[data-design-style="bento"] .agency-textarea,
+  .agency-root[data-design-style="bento"] .agency-select-trigger,
+  .agency-root[data-design-style="bento"] .agency-date-input {
+    border-radius: 16px;
+  }
+
+  .agency-root[data-design-style="bento"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 999px;
+    padding: 0.3rem;
+  }
+
+  .agency-root[data-design-style="bento"] .agency-tabs--pills .agency-tabs-trigger {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="bento"] .agency-badge,
+  .agency-root[data-design-style="bento"] .agency-tag {
+    border-radius: 999px;
+  }
+}

@@ -21,12 +21,15 @@ function contrast(a: string, b: string): number {
 }
 
 describe("design styles", () => {
-  it("exposes the four production styles", () => {
+  it("exposes the seven production styles", () => {
     expect([...DESIGN_STYLES]).toEqual([
       "modern",
       "minimalist",
       "flat",
       "glassmorphism",
+      "neumorphism",
+      "neobrutalism",
+      "bento",
     ]);
   });
 

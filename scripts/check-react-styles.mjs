@@ -97,7 +97,14 @@ if (extraCss.length) {
 
 // Opt-in design style presets: geometry and material only, scoped to the
 // data-design-style attribute, never brand colors or fonts.
-const DESIGN_STYLE_PRESETS = ["flat", "minimalist", "glassmorphism"];
+const DESIGN_STYLE_PRESETS = [
+  "flat",
+  "minimalist",
+  "glassmorphism",
+  "neumorphism",
+  "neobrutalism",
+  "bento",
+];
 for (const preset of DESIGN_STYLE_PRESETS) {
   const presetPath = join(reactRoot, "styles", "presets", `${preset}.css`);
   if (!existsSync(presetPath)) {
@@ -107,7 +114,7 @@ for (const preset of DESIGN_STYLE_PRESETS) {
   if (!presetCss.includes(`[data-design-style="${preset}"]`)) {
     fail(`${preset}.css must be scoped to [data-design-style="${preset}"]`);
   }
-  if (/--agency-(color|font)-/.test(presetCss)) {
+  if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(presetCss)) {
     fail(`${preset}.css must not set brand colors or fonts`);
   }
 }

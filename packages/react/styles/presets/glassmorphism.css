@@ -1,7 +1,6 @@
 /*
- * Design style: glassmorphism (translucent frosted surfaces).
- * Geometry and glass material only. Brand colors and fonts are never set here.
- * Glass ink and accent colors come from the brand via styles.css.
+ * Design style: glassmorphism (translucent frosted surfaces, pill radii, specular borders).
+ * Geometry and material only. Brand colors and fonts are never set here.
  * Usage: import "@dechasaejara/react/styles/presets/glassmorphism.css";
  * and render <AgencyProvider designStyle="glassmorphism">.
  */
@@ -11,11 +10,99 @@
   .agency-root[data-design-style="glassmorphism"] {
     --agency-radius-sm: 12px;
     --agency-radius-md: 16px;
-    --agency-radius-lg: 20px;
+    --agency-radius-lg: 22px;
     --agency-radius-pill: 999px;
-    --agency-shadow-sm: var(--agency-glass-shadow-rest);
-    --agency-shadow-md: var(--agency-glass-shadow-hover);
-    --agency-glass-regular-blur: blur(20px) saturate(180%);
-    --agency-glass-clear-blur: blur(12px) saturate(160%);
+    --agency-glass-card-bg: color-mix(in srgb, var(--agency-color-surface) 82%, transparent);
+    --agency-glass-control-bg: color-mix(in srgb, var(--agency-color-surface) 76%, transparent);
+    --agency-glass-edge: color-mix(in srgb, var(--agency-color-border) 82%, #ffffff);
+    --agency-glass-highlight: rgb(255 255 255 / 65%);
+    --agency-shadow-sm: 0 6px 20px rgb(15 23 42 / 7%);
+    --agency-shadow-md: 0 12px 32px rgb(15 23 42 / 10%);
+    --agency-glass-regular-blur: blur(18px) saturate(165%);
+    --agency-glass-clear-blur: blur(12px) saturate(150%);
+  }
+
+  .agency-root[data-design-style="glassmorphism"][data-color-mode="dark"] {
+    --agency-glass-card-bg: color-mix(in srgb, var(--agency-color-surface) 76%, transparent);
+    --agency-glass-control-bg: color-mix(in srgb, var(--agency-color-surface) 66%, white 6%);
+    --agency-glass-edge: rgb(255 255 255 / 13%);
+    --agency-glass-highlight: rgb(255 255 255 / 10%);
+    --agency-shadow-sm: 0 8px 24px rgb(0 0 0 / 32%);
+    --agency-shadow-md: 0 14px 36px rgb(0 0 0 / 44%);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-button {
+    border-radius: 999px;
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-button--primary {
+    background: color-mix(in srgb, var(--agency-color-primary) 90%, transparent);
+    color: var(--agency-color-on-primary);
+    border-color: color-mix(in srgb, #ffffff 24%, var(--agency-color-primary));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 32%),
+      0 6px 18px color-mix(in srgb, var(--agency-color-primary) 28%, transparent);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-button--secondary {
+    background: var(--agency-glass-control-bg);
+    color: var(--agency-color-text);
+    border-color: var(--agency-glass-edge);
+    box-shadow:
+      inset 0 1px 0 var(--agency-glass-highlight),
+      var(--agency-shadow-sm);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-button--outline {
+    background: color-mix(in srgb, var(--agency-color-primary) 10%, transparent);
+    color: var(--agency-color-text);
+    border-color: color-mix(in srgb, var(--agency-color-primary) 42%, var(--agency-glass-edge));
+    box-shadow: inset 0 1px 0 var(--agency-glass-highlight);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-card {
+    border-radius: 20px;
+    background: var(--agency-glass-card-bg);
+    border: 1px solid var(--agency-glass-edge);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    box-shadow:
+      inset 0 1px 0 var(--agency-glass-highlight),
+      var(--agency-shadow-md);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-input,
+  .agency-root[data-design-style="glassmorphism"] .agency-textarea,
+  .agency-root[data-design-style="glassmorphism"] .agency-select-trigger,
+  .agency-root[data-design-style="glassmorphism"] .agency-date-input {
+    border-radius: 14px;
+    background: var(--agency-glass-control-bg);
+    color: var(--agency-color-text);
+    border-color: var(--agency-glass-edge);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-tabs--pills .agency-tabs-list {
+    border-radius: 999px;
+    background: var(--agency-glass-control-bg);
+    border-color: var(--agency-glass-edge);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-tabs--pills .agency-tabs-trigger {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="glassmorphism"] .agency-select-popover,
+  .agency-root[data-design-style="glassmorphism"] .agency-dialog-panel {
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--agency-color-surface) 92%, transparent);
+    border-color: var(--agency-glass-edge);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
   }
 }

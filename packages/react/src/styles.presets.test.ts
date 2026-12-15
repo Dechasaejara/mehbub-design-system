@@ -5,7 +5,14 @@ import { describe, expect, it } from "vitest";
 
 const reactRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const presetsDir = join(reactRoot, "styles", "presets");
-const PRESETS = ["flat", "minimalist", "glassmorphism"] as const;
+const PRESETS = [
+  "flat",
+  "minimalist",
+  "glassmorphism",
+  "neumorphism",
+  "neobrutalism",
+  "bento",
+] as const;
 
 describe("design style presets", () => {
   for (const preset of PRESETS) {
@@ -14,7 +21,7 @@ describe("design style presets", () => {
       expect(existsSync(path)).toBe(true);
       const css = readFileSync(path, "utf8");
       expect(css).toContain(`.agency-root[data-design-style="${preset}"]`);
-      expect(css).not.toMatch(/--agency-(color|font)-/);
+      expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
     });
   }
 
