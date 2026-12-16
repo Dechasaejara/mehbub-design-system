@@ -1,5 +1,17 @@
 # @dechasaejara/react
 
+## 0.11.0
+
+### Minor Changes
+
+- d91f713: Add client layout kit: responsive LayoutGrid/GridCol, WorkspacePage, and AppLayout (AppShell composition) for product apps.
+- d91f713: DataGrid: server-first `query`/`onQueryChange` API and design-system toolbar controls (Input, Select, Button, Checkbox, Tag).
+
+### Patch Changes
+
+- Updated dependencies [d91f713]
+  - @dechasaejara/themes@0.5.0
+
 ## 0.10.0
 
 ### Minor Changes

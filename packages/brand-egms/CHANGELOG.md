@@ -1,5 +1,16 @@
 # @dechasaejara/brand-egms
 
+## 0.3.0
+
+### Minor Changes
+
+- d91f713: EGMS seal palette with accent/secondary tokens; themes expose accent and secondary CSS variables for brand highlights.
+
+### Patch Changes
+
+- Updated dependencies [d91f713]
+  - @dechasaejara/themes@0.5.0
+
 ## 0.2.3
 
 ### Patch Changes
