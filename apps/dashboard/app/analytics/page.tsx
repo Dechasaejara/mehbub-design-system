@@ -37,7 +37,7 @@ export default function AnalyticsPage() {
     <WorkspaceRoute
       title="Analytics"
       eyebrow="MAIN"
-      description="Modern (Volgh) analytics canvas with trend, mix, and weekly bars."
+      description="Modern (Mehbub) analytics canvas with trend, mix, and weekly bars."
     >
       <Stack gap="lg">
         <PageStatGrid>
@@ -65,14 +65,14 @@ export default function AnalyticsPage() {
         </PageStatGrid>
 
         <Inline gap="md" align="start" wrap>
-          <Card variant="outlined" padding="md" className="volgh-panel-grow">
+          <Card variant="outlined" padding="md" className="mehbub-panel-grow">
             <CardHeader>
               <CardTitle>Weekly sessions</CardTitle>
               <CardDescription>Last six weeks</CardDescription>
             </CardHeader>
             <BarChart data={bars} />
           </Card>
-          <Card variant="outlined" padding="md" className="volgh-panel-side">
+          <Card variant="outlined" padding="md" className="mehbub-panel-side">
             <CardHeader>
               <CardTitle>Team mix</CardTitle>
               <CardDescription>Contribution share</CardDescription>

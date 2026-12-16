@@ -1,5 +1,5 @@
 /*
- * Shared shell chrome for every design style — Volgh-parity layout structure.
+ * Shared shell chrome for every design style — Mehbub-parity layout structure.
  * Geometry/material still live in each style preset. Brand colors/fonts never set here.
  * Import once alongside the active style preset.
  */
@@ -210,8 +210,8 @@
   }
 
   .agency-root[data-design-style] .route-content > .agency-stack,
-  .agency-root[data-design-style] .volgh-elements,
-  .agency-root[data-design-style] .volgh-element-card,
+  .agency-root[data-design-style] .mehbub-elements,
+  .agency-root[data-design-style] .mehbub-element-card,
   .agency-root[data-design-style] .detail-card,
   .agency-root[data-design-style] .agency-page-header {
     width: 100%;
@@ -222,7 +222,7 @@
     background: var(--surface-canvas);
   }
 
-  .agency-root[data-design-style] .volgh-kpi-icon {
+  .agency-root[data-design-style] .mehbub-kpi-icon {
     display: inline-flex;
     width: 2.5rem;
     height: 2.5rem;
@@ -234,17 +234,17 @@
     flex-shrink: 0;
   }
 
-  .agency-root[data-design-style] .volgh-kpi-icon--success {
+  .agency-root[data-design-style] .mehbub-kpi-icon--success {
     background: color-mix(in srgb, var(--agency-color-success) 14%, transparent);
     color: var(--agency-color-success);
   }
 
-  .agency-root[data-design-style] .volgh-kpi-icon--warning {
+  .agency-root[data-design-style] .mehbub-kpi-icon--warning {
     background: color-mix(in srgb, var(--agency-color-warning) 14%, transparent);
     color: var(--agency-color-warning);
   }
 
-  .agency-root[data-design-style] .volgh-kpi-icon--danger {
+  .agency-root[data-design-style] .mehbub-kpi-icon--danger {
     background: color-mix(in srgb, var(--agency-color-danger) 14%, transparent);
     color: var(--agency-color-danger);
   }

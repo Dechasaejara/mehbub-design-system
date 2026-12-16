@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   basePath: basePath || undefined,
   assetPrefix: basePath || undefined,
-  // Keep the Next.js indicator off the Volgh sidebar edge.
+  // Keep the Next.js indicator off the Mehbub sidebar edge.
   devIndicators: { position: "bottom-right" },
   transpilePackages: [
     "@dechasaejara/react",

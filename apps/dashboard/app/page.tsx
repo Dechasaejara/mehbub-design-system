@@ -84,7 +84,7 @@ export default function DashboardPage() {
     <WorkspaceRoute
       title="Dashboard"
       eyebrow="MAIN"
-      description="Modern (Volgh) default overview with KPI cards, weekly activity, and traffic mix."
+      description="Modern (Mehbub) default overview with KPI cards, weekly activity, and traffic mix."
       platformVersion={catalog.reactVersion}
       actions={
         <>
@@ -96,7 +96,7 @@ export default function DashboardPage() {
       }
     >
       <Stack gap="lg">
-        <div className="volgh-widget-grid">
+        <div className="mehbub-widget-grid">
           {kpis.map((kpi) => (
             <Card key={kpi.title} variant="outlined" padding="md">
               <Inline gap="sm" align="start" justify="between">
@@ -110,8 +110,8 @@ export default function DashboardPage() {
                 <span
                   className={
                     kpi.iconTone
-                      ? `volgh-kpi-icon volgh-kpi-icon--${kpi.iconTone}`
-                      : "volgh-kpi-icon"
+                      ? `mehbub-kpi-icon mehbub-kpi-icon--${kpi.iconTone}`
+                      : "mehbub-kpi-icon"
                   }
                   aria-hidden
                 >
@@ -126,14 +126,14 @@ export default function DashboardPage() {
         </div>
 
         <Inline gap="md" align="start" wrap>
-          <Card variant="outlined" padding="md" className="volgh-panel-grow">
+          <Card variant="outlined" padding="md" className="mehbub-panel-grow">
             <CardHeader>
               <CardTitle>Weekly activity</CardTitle>
               <CardDescription>Sessions across the last 7 days</CardDescription>
             </CardHeader>
             <BarChart data={barData} />
           </Card>
-          <Card variant="outlined" padding="md" className="volgh-panel-side">
+          <Card variant="outlined" padding="md" className="mehbub-panel-side">
             <CardHeader>
               <Inline gap="sm" align="center" justify="between">
                 <div>

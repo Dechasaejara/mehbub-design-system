@@ -27,7 +27,7 @@ export type SidebarProps = {
   collapsed: boolean;
   collapseLabel?: string;
   expandLabel?: string;
-  /** Optional — Volgh keeps collapse on the topbar hamburger only. */
+  /** Optional — Mehbub keeps collapse on the topbar hamburger only. */
   onToggleCollapse?: () => void;
   /** When false (default), hide the brand-row rail toggle. */
   showRailToggle?: boolean;

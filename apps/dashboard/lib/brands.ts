@@ -11,22 +11,22 @@ export type WorkspaceBrand = {
   description: string;
 };
 
-/** Default studio brand — Volgh modern palette (matches designs/volgh layout). */
-export const VolghTheme: AgencyTheme = {
+/** Default studio brand — Mehbub modern palette (matches designs/mehbub layout). */
+export const MehbubTheme: AgencyTheme = {
   ...defaultTheme,
-  name: "Volgh Modern",
+  name: "Mehbub Modern",
 };
 
 export const workspaceBrands: WorkspaceBrand[] = [
   {
-    id: "volgh",
-    name: "Volgh Modern",
+    id: "mehbub",
+    name: "Mehbub Modern",
     industry: "Admin / SaaS",
     status: "Live",
     version: "0.1.0",
-    theme: VolghTheme,
+    theme: MehbubTheme,
     description:
-      "Default modern (Volgh) shell: purple accent, cohesive light/dark surfaces.",
+      "Default modern (Mehbub) shell: purple accent, cohesive light/dark surfaces.",
   },
   {
     id: "egms",

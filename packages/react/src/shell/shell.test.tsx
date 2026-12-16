@@ -4,10 +4,10 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { AppShell } from "./AppShell.js";
 import { Sidebar } from "./Sidebar.js";
 import { Topbar } from "./Topbar.js";
-import { VOLGH_SIDEBAR_SECTIONS } from "./nav.js";
+import { MEHBUB_SIDEBAR_SECTIONS } from "./nav.js";
 
 describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
-  it("renders Sidebar Volgh grouped sections, nested collapsible menus, badges, and active state", () => {
+  it("renders Sidebar Mehbub grouped sections, nested collapsible menus, badges, and active state", () => {
     render(
       <Sidebar
         pathname="/components/button"
@@ -15,7 +15,7 @@ describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
         collapsed={false}
         onToggleCollapse={() => {}}
         onRequestExpand={() => {}}
-        sections={VOLGH_SIDEBAR_SECTIONS}
+        sections={MEHBUB_SIDEBAR_SECTIONS}
       />,
     );
 
@@ -57,7 +57,7 @@ describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("renders Topbar with toggle, search submit trigger, and Volgh utility cluster", () => {
+  it("renders Topbar with toggle, search submit trigger, and Mehbub utility cluster", () => {
     const onToggle = vi.fn();
     const onSearch = vi.fn();
     const onSubmit = vi.fn();

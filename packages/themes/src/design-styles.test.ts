@@ -33,7 +33,7 @@ describe("design styles", () => {
     ]);
   });
 
-  it("drops brand geometry for modern (Volgh) so the preset owns it", () => {
+  it("drops brand geometry for modern (Mehbub) so the preset owns it", () => {
     const variables = themeToCssVariables(defaultTheme, "light", {
       designStyle: "modern",
     });
@@ -66,7 +66,7 @@ describe("design styles", () => {
     expect(variables["--agency-font-family"]).toBeDefined();
   });
 
-  it("modern keeps fonts while locking Volgh shell accent", () => {
+  it("modern keeps fonts while locking Mehbub shell accent", () => {
     const variables = themeToCssVariables(defaultTheme, "light", {
       designStyle: "modern",
     });

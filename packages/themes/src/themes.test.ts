@@ -57,7 +57,7 @@ describe("theme isolation", () => {
     ).toBe("#222222");
   });
 
-  it("modern (Volgh) forces cohesive shell surfaces and accent", () => {
+  it("modern (Mehbub) forces cohesive shell surfaces and accent", () => {
     const brand = createTheme({
       name: "Brand Blue",
       colors: { ...defaultTheme.colors, primary: "#016BC4" },

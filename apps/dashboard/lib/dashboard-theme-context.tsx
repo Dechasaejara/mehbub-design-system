@@ -55,7 +55,7 @@ function readStoredMode(): ThemeMode {
 }
 
 function readStoredDesignStyle(): DesignStyle {
-  // Modern (Volgh) is the product default. Persist it when unset/invalid.
+  // Modern (Mehbub) is the product default. Persist it when unset/invalid.
   if (typeof window === "undefined") return "modern";
   const stored = window.localStorage.getItem(DESIGN_STYLE_STORAGE_KEY);
   if (DESIGN_STYLES.includes(stored as DesignStyle)) {
@@ -97,7 +97,7 @@ function readStoredBrandId(allBrands: WorkspaceBrand[]): string {
   if (stored && allBrands.some((brand) => brand.id === stored)) {
     return stored;
   }
-  return allBrands[0]?.id ?? "volgh";
+  return allBrands[0]?.id ?? "mehbub";
 }
 
 export function DashboardThemeProvider({
@@ -112,7 +112,7 @@ export function DashboardThemeProvider({
     Record<string, WorkspaceBrand>
   >({});
   const [activeBrandId, setActiveBrandIdState] = useState(
-    workspaceBrands[0]?.id ?? "volgh",
+    workspaceBrands[0]?.id ?? "mehbub",
   );
 
   useEffect(() => {

@@ -15,10 +15,10 @@ export type SidebarSection = {
 };
 
 /**
- * Volgh sidebar map from designs/volgh layout — MAIN, WIDGETS & MAPS, ELEMENTS.
+ * Mehbub sidebar map from designs/mehbub layout — MAIN, WIDGETS & MAPS, ELEMENTS.
  * Leaf routes map to Mehbub studio pages/components.
  */
-export const VOLGH_SIDEBAR_SECTIONS: SidebarSection[] = [
+export const MEHBUB_SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     id: "main",
     heading: "MAIN",
@@ -95,7 +95,11 @@ export const VOLGH_SIDEBAR_SECTIONS: SidebarSection[] = [
             href: "/components/accordion",
           },
           { id: "tooltips", label: "Tooltips", href: "/components/tooltip" },
-          { id: "dialogs", label: "Dialogs", href: "/components/dialog" },
+          {
+            id: "modals",
+            label: "Modals & Closes",
+            href: "/elements/modals",
+          },
           { id: "icons", label: "Icons", href: "/icons" },
         ],
       },

@@ -41,7 +41,7 @@ const PASS_THROUGH = [
 ];
 
 /**
- * Volgh Form Select studio — Choices-style demos using Mehbub Select/Combobox/Tag.
+ * Mehbub Form Select studio — Choices-style demos using Mehbub Select/Combobox/Tag.
  * Reference: preview.sprukomarket.com/.../form_select.html (layout only; no Spruko assets).
  */
 export default function FormSelectPage() {
@@ -53,7 +53,7 @@ export default function FormSelectPage() {
         { label: "Form Select" },
       ]}
     >
-      <Stack gap="lg" className="volgh-elements volgh-form-select">
+      <Stack gap="lg" className="mehbub-elements mehbub-form-select">
         <SelectDemoCard
           id="default"
           title="Default"
@@ -73,7 +73,7 @@ export default function FormSelectPage() {
           description="Chip field pattern for multi-value selection (Choices-style)."
           code={`<MultiChoiceField\n  label="Default"\n  options={CHOICES}\n  defaultValue={["1", "2", "3"]}\n/>`}
         >
-          <div className="volgh-select-grid">
+          <div className="mehbub-select-grid">
             <MultiChoiceField
               label="Default"
               options={CHOICES}
@@ -122,7 +122,7 @@ export default function FormSelectPage() {
           description="Select without search; Combobox when filtering is needed."
           code={`<Select label="Label Six" options={CHOICES} defaultValue="1" />\n<Combobox label="Searchable" options={CITIES} />`}
         >
-          <div className="volgh-select-grid">
+          <div className="mehbub-select-grid">
             <Select
               label="Label Six"
               options={CHOICES}
@@ -156,7 +156,7 @@ export default function FormSelectPage() {
           description="Disabled and validation states."
           code={`<Select disabled label="Disabled" options={CHOICES} defaultValue="1" />\n<Select label="Role" error="Select a role to continue." options={CHOICES} />`}
         >
-          <div className="volgh-select-grid">
+          <div className="mehbub-select-grid">
             <Select
               disabled
               label="Disabled"
@@ -177,7 +177,7 @@ export default function FormSelectPage() {
           description="Default, filled, and subtle surfaces."
           code={`<Select variant="default" label="Default" options={CHOICES} />\n<Select variant="filled" label="Filled" options={CHOICES} />\n<Select variant="subtle" label="Subtle" options={CHOICES} />`}
         >
-          <div className="volgh-select-grid">
+          <div className="mehbub-select-grid">
             <Select
               variant="default"
               label="Default"
@@ -223,19 +223,19 @@ function SelectDemoCard({
       id={id}
       variant="outlined"
       padding="md"
-      className="detail-card volgh-element-card"
+      className="detail-card mehbub-element-card"
     >
       <CardHeader>
         <div className="detail-card-head-row">
           <div>
-            <CardTitle className="volgh-element-title">{title}</CardTitle>
+            <CardTitle className="mehbub-element-title">{title}</CardTitle>
             {description ? (
               <CardDescription>{description}</CardDescription>
             ) : null}
           </div>
           <button
             type="button"
-            className="volgh-show-code"
+            className="mehbub-show-code"
             aria-expanded={showCode}
             onClick={() => setShowCode((v) => !v)}
           >
@@ -243,7 +243,7 @@ function SelectDemoCard({
           </button>
         </div>
       </CardHeader>
-      <div className="detail-stage volgh-select-stage">{children}</div>
+      <div className="detail-stage mehbub-select-stage">{children}</div>
       {showCode ? (
         <pre className="detail-example-code">
           <code>{code}</code>
@@ -279,10 +279,10 @@ function MultiChoiceField({
   }
 
   return (
-    <Stack gap="xs" className="volgh-multi-choice">
-      <span className="volgh-multi-choice-label">{label}</span>
-      <div className="volgh-multi-choice-field">
-        <Inline gap="xs" wrap className="volgh-multi-choice-tags">
+    <Stack gap="xs" className="mehbub-multi-choice">
+      <span className="mehbub-multi-choice-label">{label}</span>
+      <div className="mehbub-multi-choice-field">
+        <Inline gap="xs" wrap className="mehbub-multi-choice-tags">
           {values.map((value) => {
             const option = options.find((item) => item.value === value);
             if (!option) return null;
@@ -300,7 +300,7 @@ function MultiChoiceField({
           })}
         </Inline>
         {available.length > 0 ? (
-          <div className="volgh-multi-choice-add">
+          <div className="mehbub-multi-choice-add">
             <Select
               label={`Add to ${label}`}
               classNames={{ label: "agency-sr-only" }}

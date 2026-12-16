@@ -25,7 +25,7 @@ const LONG = [
 ];
 
 /**
- * Volgh Breadcrumb studio — Mehbub Breadcrumb primitive.
+ * Mehbub Breadcrumb studio — Mehbub Breadcrumb primitive.
  * Reference: preview.sprukomarket.com/.../breadcrumb.html (layout only; no Spruko assets).
  */
 export default function BreadcrumbPage() {
@@ -37,7 +37,7 @@ export default function BreadcrumbPage() {
         { label: "Breadcrumb" },
       ]}
     >
-      <Stack gap="lg" className="volgh-elements volgh-breadcrumb-page">
+      <Stack gap="lg" className="mehbub-elements mehbub-breadcrumb-page">
         <BreadcrumbDemoCard
           id="basic"
           title="Basic Breadcrumb"
@@ -47,7 +47,7 @@ export default function BreadcrumbPage() {
           <Breadcrumb items={BASIC} />
         </BreadcrumbDemoCard>
 
-        <div className="volgh-breadcrumb-grid">
+        <div className="mehbub-breadcrumb-grid">
           <BreadcrumbDemoCard
             id="arrow"
             title="Arrow Separators"
@@ -77,7 +77,7 @@ export default function BreadcrumbPage() {
             items={[
               {
                 label: (
-                  <span className="volgh-crumb-icon-label">
+                  <span className="mehbub-crumb-icon-label">
                     <HomeIcon /> Home
                   </span>
                 ),
@@ -85,7 +85,7 @@ export default function BreadcrumbPage() {
               },
               {
                 label: (
-                  <span className="volgh-crumb-icon-label">
+                  <span className="mehbub-crumb-icon-label">
                     <FolderIcon /> Library
                   </span>
                 ),
@@ -93,7 +93,7 @@ export default function BreadcrumbPage() {
               },
               {
                 label: (
-                  <span className="volgh-crumb-icon-label">
+                  <span className="mehbub-crumb-icon-label">
                     <FileIcon /> Data
                   </span>
                 ),
@@ -112,14 +112,14 @@ export default function BreadcrumbPage() {
           <Breadcrumb items={LONG} />
         </BreadcrumbDemoCard>
 
-        <div className="volgh-breadcrumb-grid">
+        <div className="mehbub-breadcrumb-grid">
           <BreadcrumbDemoCard
             id="style-soft"
             title="Soft Background"
             description="Trail on a tinted surface chip."
-            code={`<div className="volgh-crumb-chip">\n  <Breadcrumb items={BASIC} />\n</div>`}
+            code={`<div className="mehbub-crumb-chip">\n  <Breadcrumb items={BASIC} />\n</div>`}
           >
-            <div className="volgh-crumb-chip">
+            <div className="mehbub-crumb-chip">
               <Breadcrumb items={BASIC} separator="›" />
             </div>
           </BreadcrumbDemoCard>
@@ -128,9 +128,9 @@ export default function BreadcrumbPage() {
             id="style-accent"
             title="Accent Background"
             description="High-emphasis trail on accent surface."
-            code={`<div className="volgh-crumb-chip volgh-crumb-chip--accent">\n  <Breadcrumb items={BASIC} />\n</div>`}
+            code={`<div className="mehbub-crumb-chip mehbub-crumb-chip--accent">\n  <Breadcrumb items={BASIC} />\n</div>`}
           >
-            <div className="volgh-crumb-chip volgh-crumb-chip--accent">
+            <div className="mehbub-crumb-chip mehbub-crumb-chip--accent">
               <Breadcrumb items={BASIC} separator="›" />
             </div>
           </BreadcrumbDemoCard>
@@ -140,9 +140,9 @@ export default function BreadcrumbPage() {
           id="center"
           title="Centered Breadcrumb"
           description="Centered trail for marketing-style headers."
-          code={`<div className="volgh-crumb-center">\n  <Breadcrumb items={BASIC} />\n</div>`}
+          code={`<div className="mehbub-crumb-center">\n  <Breadcrumb items={BASIC} />\n</div>`}
         >
-          <div className="volgh-crumb-center">
+          <div className="mehbub-crumb-center">
             <Breadcrumb items={BASIC} separator="•" />
           </div>
         </BreadcrumbDemoCard>
@@ -180,19 +180,19 @@ function BreadcrumbDemoCard({
       id={id}
       variant="outlined"
       padding="md"
-      className="detail-card volgh-element-card"
+      className="detail-card mehbub-element-card"
     >
       <CardHeader>
         <div className="detail-card-head-row">
           <div>
-            <CardTitle className="volgh-element-title">{title}</CardTitle>
+            <CardTitle className="mehbub-element-title">{title}</CardTitle>
             {description ? (
               <CardDescription>{description}</CardDescription>
             ) : null}
           </div>
           <button
             type="button"
-            className="volgh-show-code"
+            className="mehbub-show-code"
             aria-expanded={showCode}
             onClick={() => setShowCode((v) => !v)}
           >
@@ -200,7 +200,7 @@ function BreadcrumbDemoCard({
           </button>
         </div>
       </CardHeader>
-      <div className="detail-stage volgh-breadcrumb-stage">{children}</div>
+      <div className="detail-stage mehbub-breadcrumb-stage">{children}</div>
       {showCode ? (
         <pre className="detail-example-code">
           <code>{code}</code>
@@ -213,7 +213,7 @@ function BreadcrumbDemoCard({
 function ArrowSep() {
   return (
     <svg
-      className="volgh-crumb-sep-icon"
+      className="mehbub-crumb-sep-icon"
       width="12"
       height="12"
       viewBox="0 0 24 24"

@@ -52,7 +52,7 @@ export const primitiveTokens = {
 export type PrimitiveTokens = typeof primitiveTokens;
 
 /**
- * Light and Dark semantic tokens inspired by Volgh admin shell hierarchy:
+ * Light and Dark semantic tokens inspired by Mehbub admin shell hierarchy:
  * shared elevated surfaces for sidebar/topbar/cards, soft canvas, purple accent.
  */
 export const semanticTokens = {

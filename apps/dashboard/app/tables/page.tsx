@@ -59,7 +59,7 @@ export default function TablesPage() {
     <WorkspaceRoute
       title="Tables"
       eyebrow="CHARTS & TABLES"
-      description="Volgh-style data table canvas powered by DataGrid."
+      description="Mehbub-style data table canvas powered by DataGrid."
     >
       <Card variant="outlined" padding="md">
         <CardHeader>

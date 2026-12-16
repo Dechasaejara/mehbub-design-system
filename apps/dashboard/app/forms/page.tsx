@@ -27,10 +27,10 @@ export default function FormsPage() {
     <WorkspaceRoute
       title="Forms"
       eyebrow="FORMS & ICONS"
-      description="Volgh-style form canvas using shared Input, Select, DateField, and Switch primitives."
+      description="Mehbub-style form canvas using shared Input, Select, DateField, and Switch primitives."
     >
       <Inline gap="md" align="start" wrap>
-        <Card variant="outlined" padding="md" className="volgh-panel-grow">
+        <Card variant="outlined" padding="md" className="mehbub-panel-grow">
           <CardHeader>
             <CardTitle>Account details</CardTitle>
             <CardDescription>Basic profile form layout</CardDescription>
@@ -75,13 +75,13 @@ export default function FormsPage() {
             </Inline>
           </Stack>
         </Card>
-        <Card variant="outlined" padding="md" className="volgh-panel-side">
+        <Card variant="outlined" padding="md" className="mehbub-panel-side">
           <CardHeader>
             <CardTitle>Tips</CardTitle>
             <CardDescription>Form guidance</CardDescription>
           </CardHeader>
           <Stack gap="sm">
-            <p className="volgh-help-copy">
+            <p className="mehbub-help-copy">
               Keep labels short, surface validation inline, and use semantic
               tokens for light/dark parity.
             </p>

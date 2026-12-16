@@ -32,18 +32,18 @@ export default function ChartsPage() {
     <WorkspaceRoute
       title="Charts"
       eyebrow="CHARTS & TABLES"
-      description="Modern (Volgh) charts canvas using BarChart, DonutChart, and Sparkline."
+      description="Modern (Mehbub) charts canvas using BarChart, DonutChart, and Sparkline."
     >
       <Stack gap="lg">
         <Inline gap="md" align="start" wrap>
-          <Card variant="outlined" padding="md" className="volgh-panel-grow">
+          <Card variant="outlined" padding="md" className="mehbub-panel-grow">
             <CardHeader>
               <CardTitle>Revenue trend</CardTitle>
               <CardDescription>First half of the year</CardDescription>
             </CardHeader>
             <BarChart data={bars} />
           </Card>
-          <Card variant="outlined" padding="md" className="volgh-panel-side">
+          <Card variant="outlined" padding="md" className="mehbub-panel-side">
             <CardHeader>
               <CardTitle>Device split</CardTitle>
               <CardDescription>Visits by device</CardDescription>

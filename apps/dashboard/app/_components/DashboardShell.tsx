@@ -96,10 +96,10 @@ export function DashboardShell({
         linkAs={NextShellLink}
         navAriaLabel="Studio navigation"
         brand={{
-          product: "Volgh",
-          title: "Volgh",
+          product: "Mehbub",
+          title: "Mehbub",
           href: "/",
-          mark: <span aria-hidden>V</span>,
+          mark: <span aria-hidden>M</span>,
         }}
       />
       <div className="agency-studio-frame dashboard-main">

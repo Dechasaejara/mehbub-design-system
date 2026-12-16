@@ -62,10 +62,10 @@ export default function WidgetsPage() {
     <WorkspaceRoute
       title="Widgets"
       eyebrow="WIDGETS"
-      description="Volgh-style KPI widget row with tinted icons, deltas, and sparklines."
+      description="Mehbub-style KPI widget row with tinted icons, deltas, and sparklines."
     >
       <Stack gap="lg">
-        <div className="volgh-widget-grid">
+        <div className="mehbub-widget-grid">
           {widgets.map((widget) => (
             <Card key={widget.title} variant="outlined" padding="md">
               <Inline gap="sm" align="start" justify="between">
@@ -79,8 +79,8 @@ export default function WidgetsPage() {
                 <span
                   className={
                     widget.iconTone
-                      ? `volgh-kpi-icon volgh-kpi-icon--${widget.iconTone}`
-                      : "volgh-kpi-icon"
+                      ? `mehbub-kpi-icon mehbub-kpi-icon--${widget.iconTone}`
+                      : "mehbub-kpi-icon"
                   }
                   aria-hidden
                 >
@@ -95,7 +95,7 @@ export default function WidgetsPage() {
         </div>
 
         <Inline gap="md" align="start" wrap>
-          <Card variant="outlined" padding="md" className="volgh-panel-grow">
+          <Card variant="outlined" padding="md" className="mehbub-panel-grow">
             <CardHeader>
               <CardTitle>Project health</CardTitle>
               <CardDescription>Delivery milestones this sprint</CardDescription>
@@ -124,7 +124,7 @@ export default function WidgetsPage() {
               </div>
             </Stack>
           </Card>
-          <Card variant="outlined" padding="md" className="volgh-panel-side">
+          <Card variant="outlined" padding="md" className="mehbub-panel-side">
             <CardHeader>
               <CardTitle>Quick actions</CardTitle>
               <CardDescription>Common studio shortcuts</CardDescription>

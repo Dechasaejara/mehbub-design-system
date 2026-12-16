@@ -217,7 +217,7 @@ export { ShellToggleButton } from "./shell/ShellToggleButton.js";
 export { NavIcon } from "./shell/NavIcon.js";
 export type { ShellNavNode } from "./shell/nav.js";
 export {
-  VOLGH_SIDEBAR_SECTIONS,
+  MEHBUB_SIDEBAR_SECTIONS,
   ancestorIds,
   collectOpenIds,
   currentNavHref,

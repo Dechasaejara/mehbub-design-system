@@ -31,8 +31,8 @@ export function DocsPage({
   children: ReactNode;
 }) {
   return (
-    <div className="docs-page volgh-docs-page">
-      <header className="docs-page-header volgh-docs-header agency-page-header">
+    <div className="docs-page mehbub-docs-page">
+      <header className="docs-page-header mehbub-docs-header agency-page-header">
         <div className="agency-page-header-copy">
           {eyebrow ? <p className="docs-page-eyebrow">{eyebrow}</p> : null}
           <h1 className="agency-page-header-title">{title}</h1>

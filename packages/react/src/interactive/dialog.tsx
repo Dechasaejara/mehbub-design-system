@@ -84,6 +84,12 @@ export type DialogContentProps =
     description?: string;
     footer?: React.ReactNode;
     closeLabel?: string;
+    /** When false, Escape does not dismiss (static backdrop pattern). Default true. */
+    closeOnEscape?: boolean;
+    /** Scroll long body content inside the panel. */
+    scrollable?: boolean;
+    /** Hide the header close (X) control; use footer/actions to dismiss. */
+    hideCloseButton?: boolean;
     classNames?: DialogClassNames;
   };
 
@@ -100,6 +106,9 @@ export const DialogContent = React.forwardRef<
     description,
     footer,
     closeLabel,
+    closeOnEscape = true,
+    scrollable = false,
+    hideCloseButton = false,
     onCancel,
     ...props
   },
@@ -135,6 +144,7 @@ export const DialogContent = React.forwardRef<
       className={cx(
         "agency-dialog",
         `agency-dialog--${size}`,
+        scrollable && "agency-dialog--scrollable",
         className,
         classNames?.dialog,
       )}
@@ -142,7 +152,12 @@ export const DialogContent = React.forwardRef<
       aria-describedby={description ? descId : undefined}
       data-size={size}
       data-state={ctx.open ? "open" : "closed"}
+      data-close-on-escape={closeOnEscape ? "true" : "false"}
       onCancel={(event) => {
+        if (!closeOnEscape) {
+          event.preventDefault();
+          return;
+        }
         ctx.setOpen(false);
         onCancel?.(event);
       }}
@@ -172,25 +187,27 @@ export const DialogContent = React.forwardRef<
               </p>
             ) : null}
           </div>
-          <button
-            type="button"
-            className={cx("agency-dialog-close", classNames?.close)}
-            aria-label={resolvedCloseLabel}
-            onClick={() => ctx.setOpen(false)}
-          >
-            <svg
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              aria-hidden="true"
+          {hideCloseButton ? null : (
+            <button
+              type="button"
+              className={cx("agency-dialog-close", classNames?.close)}
+              aria-label={resolvedCloseLabel}
+              onClick={() => ctx.setOpen(false)}
             >
-              <path d="M4 4l8 8M12 4l-8 8" />
-            </svg>
-          </button>
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+          )}
         </header>
         <div className={cx("agency-dialog-body", classNames?.body)}>
           {children}

@@ -35,7 +35,7 @@ export default function IconsPage() {
     <WorkspaceRoute
       title="Icons"
       eyebrow="FORMS & ICONS"
-      description="Shell navigation icons used by the modern (Volgh) sidebar."
+      description="Shell navigation icons used by the modern (Mehbub) sidebar."
     >
       <Card variant="outlined" padding="md">
         <CardHeader>
@@ -44,11 +44,11 @@ export default function IconsPage() {
             Stroke icons inherit `--text-primary` / `--text-muted` for mode parity.
           </CardDescription>
         </CardHeader>
-        <div className="volgh-icon-grid">
+        <div className="mehbub-icon-grid">
           {ICONS.map((name) => (
-            <Stack key={name} gap="xs" className="volgh-icon-tile">
+            <Stack key={name} gap="xs" className="mehbub-icon-tile">
               <Inline gap="sm" align="center" justify="center">
-                <span className="volgh-icon-preview">
+                <span className="mehbub-icon-preview">
                   <NavIcon name={name} />
                 </span>
               </Inline>

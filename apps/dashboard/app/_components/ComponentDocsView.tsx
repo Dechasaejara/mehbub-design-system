@@ -15,7 +15,7 @@ import { getComponentExamples } from "../../lib/component-examples";
 import type { ComponentExampleSection } from "../../lib/component-examples/types";
 
 /**
- * Volgh Elements-style component page: stacked example cards with Show Code.
+ * Mehbub Elements-style component page: stacked example cards with Show Code.
  * Page title + Elements breadcrumb live in WorkspaceRoute.
  */
 export function ComponentDocsView({
@@ -32,7 +32,7 @@ export function ComponentDocsView({
   const sections = getComponentExamples(name);
 
   return (
-    <Stack gap="lg" className="volgh-elements">
+    <Stack gap="lg" className="mehbub-elements">
       {sections.map((section) => (
         <SectionCard key={section.id} section={section} />
       ))}
@@ -61,12 +61,12 @@ function SectionCard({ section }: { section: ComponentExampleSection }) {
       id={section.id}
       variant="outlined"
       padding="md"
-      className="detail-card volgh-element-card"
+      className="detail-card mehbub-element-card"
     >
       <CardHeader>
         <div className="detail-card-head-row">
           <div>
-            <CardTitle className="volgh-element-title">
+            <CardTitle className="mehbub-element-title">
               {section.title}
             </CardTitle>
             {section.description ? (
@@ -77,7 +77,7 @@ function SectionCard({ section }: { section: ComponentExampleSection }) {
             <Inline gap="xs" align="center">
               <button
                 type="button"
-                className="volgh-show-code"
+                className="mehbub-show-code"
                 aria-expanded={showCode}
                 onClick={() => setShowCode((v) => !v)}
               >
@@ -160,7 +160,7 @@ function MultiExampleRow({
         <Inline gap="xs" align="center">
           <button
             type="button"
-            className="volgh-show-code"
+            className="mehbub-show-code"
             aria-expanded={showCode}
             onClick={() => setShowCode((v) => !v)}
           >

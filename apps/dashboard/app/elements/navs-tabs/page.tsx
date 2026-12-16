@@ -26,7 +26,7 @@ const CONTACT_COPY =
   "Why delicious magazines are killing you. Why restaurants are making the world a better place. The evolution of chef uniforms.";
 
 /**
- * Volgh Navs & Tabs studio — Mehbub Tabs primitives.
+ * Mehbub Navs & Tabs studio — Mehbub Tabs primitives.
  * Reference: preview.sprukomarket.com/.../navs_tabs.html (layout only; no Spruko assets).
  */
 export default function NavsTabsPage() {
@@ -38,7 +38,7 @@ export default function NavsTabsPage() {
         { label: "Navs & Tabs" },
       ]}
     >
-      <Stack gap="lg" className="volgh-elements volgh-navs-tabs">
+      <Stack gap="lg" className="mehbub-elements mehbub-navs-tabs">
         <TabsDemoCard
           id="basic-pills"
           title="Basic Pill Tabs With Links"
@@ -67,12 +67,12 @@ export default function NavsTabsPage() {
           id="justified-pills"
           title="Justified Pill Tabs With Links"
           description="Equal-width pill triggers across the tab rail."
-          code={`<Tabs defaultValue="home" variant="pills" className="volgh-tabs-justified">\n  <TabsList>…</TabsList>\n</Tabs>`}
+          code={`<Tabs defaultValue="home" variant="pills" className="mehbub-tabs-justified">\n  <TabsList>…</TabsList>\n</Tabs>`}
         >
           <Tabs
             defaultValue="home"
             variant="pills"
-            className="volgh-tabs-justified"
+            className="mehbub-tabs-justified"
           >
             <TabsList>
               <TabsTrigger value="home">Home</TabsTrigger>
@@ -98,7 +98,7 @@ export default function NavsTabsPage() {
           </Tabs>
         </TabsDemoCard>
 
-        <div className="volgh-tabs-grid">
+        <div className="mehbub-tabs-grid">
           <TabsDemoCard
             id="underline"
             title="Underline Tabs"
@@ -158,7 +158,7 @@ export default function NavsTabsPage() {
             defaultValue="home"
             orientation="vertical"
             variant="pills"
-            className="volgh-tabs-vertical"
+            className="mehbub-tabs-vertical"
           >
             <TabsList>
               <TabsTrigger value="home">Home</TabsTrigger>
@@ -166,7 +166,7 @@ export default function NavsTabsPage() {
               <TabsTrigger value="messages">Messages</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
-            <div className="volgh-tabs-vertical-panels">
+            <div className="mehbub-tabs-vertical-panels">
               <TabsContent value="home">
                 <CaptionText>{HOME_COPY}</CaptionText>
               </TabsContent>
@@ -190,12 +190,12 @@ export default function NavsTabsPage() {
           id="footer-tabs"
           title="Footer Tabs"
           description="Tab rail placed below the panel body."
-          code={`<Tabs defaultValue="home" variant="pills" className="volgh-tabs-footer">…</Tabs>`}
+          code={`<Tabs defaultValue="home" variant="pills" className="mehbub-tabs-footer">…</Tabs>`}
         >
           <Tabs
             defaultValue="about"
             variant="pills"
-            className="volgh-tabs-footer"
+            className="mehbub-tabs-footer"
           >
             <TabsContent value="home">
               <CaptionText>{HOME_COPY}</CaptionText>
@@ -232,8 +232,8 @@ export default function NavsTabsPage() {
               <TabsTrigger value="profile">Profile</TabsTrigger>
             </TabsList>
             <TabsContent value="products">
-              <div className="volgh-tabs-table-wrap">
-                <table className="volgh-tabs-table">
+              <div className="mehbub-tabs-table-wrap">
+                <table className="mehbub-tabs-table">
                   <thead>
                     <tr>
                       <th>Product</th>
@@ -321,7 +321,7 @@ export default function NavsTabsPage() {
                   <CaptionText>Email: design@example.com</CaptionText>
                 </Stack>
               </Inline>
-              <CaptionText className="volgh-tabs-profile-copy">
+              <CaptionText className="mehbub-tabs-profile-copy">
                 Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry. It has been the industry standard dummy text ever
                 since the 1500s.
@@ -382,19 +382,19 @@ function TabsDemoCard({
       id={id}
       variant="outlined"
       padding="md"
-      className="detail-card volgh-element-card"
+      className="detail-card mehbub-element-card"
     >
       <CardHeader>
         <div className="detail-card-head-row">
           <div>
-            <CardTitle className="volgh-element-title">{title}</CardTitle>
+            <CardTitle className="mehbub-element-title">{title}</CardTitle>
             {description ? (
               <CardDescription>{description}</CardDescription>
             ) : null}
           </div>
           <button
             type="button"
-            className="volgh-show-code"
+            className="mehbub-show-code"
             aria-expanded={showCode}
             onClick={() => setShowCode((v) => !v)}
           >
@@ -402,7 +402,7 @@ function TabsDemoCard({
           </button>
         </div>
       </CardHeader>
-      <div className="detail-stage volgh-tabs-stage">{children}</div>
+      <div className="detail-stage mehbub-tabs-stage">{children}</div>
       {showCode ? (
         <pre className="detail-example-code">
           <code>{code}</code>

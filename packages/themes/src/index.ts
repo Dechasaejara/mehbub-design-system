@@ -205,7 +205,7 @@ function shadowToCss(shadow: ThemeShadow): string {
 /**
  * Design styles control geometry and material (radius, shadow, glass).
  * Brand themes control palette and typography only.
- * `modern` is the Volgh admin-shell preset (owned by `styles/presets/modern.css`).
+ * `modern` is the Mehbub admin-shell preset (owned by `styles/presets/modern.css`).
  */
 export const DESIGN_STYLES = [
   "modern",
@@ -234,7 +234,7 @@ export function themeToCssVariables(
   const modeSemantics = mode === "dark" ? semanticTokens.dark : semanticTokens.light;
   const designStyle = options.designStyle ?? "modern";
   // Every design style uses cohesive shell surfaces (sidebar/topbar/canvas stay in family).
-  // Modern (Volgh) also locks the purple accent; other styles keep the brand accent.
+  // Modern (Mehbub) also locks the purple accent; other styles keep the brand accent.
   const shellSurfaces = {
     canvas: modeSemantics.surfaceCanvas,
     sidebar: modeSemantics.surfaceSidebar,
@@ -319,7 +319,7 @@ export function themeToCssVariables(
       variables[`--agency-${name}-${cssKey}`] = String(token);
     }
   }
-  // All styles (including modern/Volgh) own geometry via CSS presets.
+  // All styles (including modern/Mehbub) own geometry via CSS presets.
   for (const name of Object.keys(variables)) {
     if (GEOMETRY_VARIABLE.test(name)) delete variables[name];
   }

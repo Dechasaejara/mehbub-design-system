@@ -55,7 +55,7 @@ export type TopbarProps = {
   left?: React.ReactNode;
   /** Optional built-in search input (`Search for Results...`) with search trigger button. */
   search?: TopbarSearchProps | boolean;
-  /** Built-in Volgh-style utility cluster (style selector, theme toggle, fullscreen, settings). */
+  /** Built-in Mehbub-style utility cluster (style selector, theme toggle, fullscreen, settings). */
   utilities?: TopbarUtilitiesProps;
   /** Custom right-side action items (rendered alongside `utilities`). */
   actions?: React.ReactNode;
