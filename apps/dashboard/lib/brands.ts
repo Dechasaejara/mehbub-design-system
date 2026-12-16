@@ -33,9 +33,9 @@ export const workspaceBrands: WorkspaceBrand[] = [
     name: "Ethiopian Goods Marking System",
     industry: "Public sector",
     status: "Live",
-    version: "0.1.0",
+    version: "0.2.0",
     theme: EgmsTheme,
     description:
-      "Admin portal brand tokens from egms-admin (logo blue #016BC4, silver #BAC2CC, gold accent #FDBE03).",
+      "Ministry of Revenues seal — cerulean #1D83D4, gold accent #FFB800, silver #BAC2CC.",
   },
 ];

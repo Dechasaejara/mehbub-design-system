@@ -12,7 +12,11 @@ import {
   type RefObject,
 } from "react";
 import { cx } from "@dechasaejara/utils";
-import { DataGridSelect } from "./DataGridSelect.js";
+import { Button } from "../components/button.js";
+import { Input } from "../components/input.js";
+import { Select } from "../components/select.js";
+import { Tag } from "../components/tag.js";
+import { Checkbox } from "../interactive/checkbox.js";
 import type { DataGridLabels } from "./labels.js";
 import { DEFAULT_LABELS } from "./labels.js";
 import { gridLabel, useDataGridLabels } from "../intl/grid-labels.js";
@@ -31,22 +35,29 @@ import {
 } from "./utils.js";
 import {
   DEFAULT_FEATURES,
+  DEFAULT_QUERY,
   type DataGridColumn,
   type DataGridDensity,
   type DataGridFeatures,
   type DataGridProps,
+  type DataGridQuery,
+  type DataGridSort,
   type Panel,
-  type SortState,
 } from "./types.js";
 
 export type {
   DataGridColumn,
   DataGridFeatures,
   DataGridProps,
+  DataGridQuery,
+  DataGridSort,
   DataGridServerPagination,
 } from "./types.js";
+export { DEFAULT_QUERY } from "./types.js";
 export type { DataGridLabels } from "./labels.js";
 export { DEFAULT_LABELS } from "./labels.js";
+
+const SEARCH_DEBOUNCE_MS = 250;
 
 function useClickOutside(
   refs: Array<RefObject<HTMLElement | null>>,
@@ -74,43 +85,13 @@ function GridToast({ message }: { message: string }) {
   );
 }
 
-function GridCheckbox({
-  checked,
-  indeterminate,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  indeterminate?: boolean;
-  onChange: (checked: boolean) => void;
-  label: string;
-}) {
-  const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (ref.current) ref.current.indeterminate = Boolean(indeterminate);
-  }, [indeterminate]);
-  return (
-    <label className="agency-data-grid-checkbox">
-      <input
-        ref={ref}
-        type="checkbox"
-        checked={checked}
-        aria-label={label}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      <span className="agency-data-grid-checkbox-box" aria-hidden />
-    </label>
-  );
-}
-
-function ToolbarButton({
+function ToolbarIconButton({
   active,
   pressed,
   label,
   icon,
   onClick,
-  variant = "ghost",
-  className = "",
+  className,
   badge,
 }: {
   active?: boolean;
@@ -118,31 +99,25 @@ function ToolbarButton({
   label: string;
   icon: ReactNode;
   onClick: () => void;
-  variant?: "ghost" | "primary";
   className?: string;
   badge?: number;
 }) {
   return (
-    <button
+    <Button
       type="button"
-      className={[
-        "agency-data-grid-toolbar-btn",
-        variant === "primary" ? "agency-data-grid-toolbar-btn-primary" : "",
-        active ? "is-active" : "",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      size="sm"
+      variant={active || pressed ? "secondary" : "ghost"}
+      className={cx("agency-data-grid-toolbar-btn", className)}
       aria-label={label}
       title={label}
       aria-pressed={pressed}
       aria-expanded={pressed}
       onClick={onClick}
+      leadingIcon={icon}
     >
-      {icon}
       <span className="agency-data-grid-toolbar-label">{label}</span>
       {badge ? <span className="agency-data-grid-badge">{badge}</span> : null}
-    </button>
+    </Button>
   );
 }
 
@@ -154,13 +129,7 @@ function DropdownPanel({
   className?: string;
 }) {
   return (
-    <div
-      className={["agency-data-grid-dropdown", className]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {children}
-    </div>
+    <div className={cx("agency-data-grid-dropdown", className)}>{children}</div>
   );
 }
 
@@ -198,22 +167,30 @@ function FillerRows({
           aria-hidden
         >
           {selection ? (
-            <td className="agency-data-grid-cell agency-data-grid-cell-check" />
+            <td className="agency-data-grid-cell agency-data-grid-cell-check">
+              <span className="agency-data-grid-filler-block" />
+            </td>
           ) : null}
           {rowNumbers ? (
-            <td className="agency-data-grid-cell agency-data-grid-cell-num" />
+            <td className="agency-data-grid-cell agency-data-grid-cell-num">
+              <span className="agency-data-grid-filler-block" />
+            </td>
           ) : null}
           {Array.from({ length: columns }, (__, col) => (
             <td
               key={col}
-              className={[
+              className={cx(
                 "agency-data-grid-cell",
-                density === "compact" ? "is-compact" : "",
-              ].join(" ")}
-            />
+                density === "compact" && "is-compact",
+              )}
+            >
+              <span className="agency-data-grid-filler-block" />
+            </td>
           ))}
           {actions ? (
-            <td className="agency-data-grid-cell agency-data-grid-cell-action" />
+            <td className="agency-data-grid-cell agency-data-grid-cell-action">
+              <span className="agency-data-grid-filler-block" />
+            </td>
           ) : null}
         </tr>
       ))}
@@ -239,13 +216,10 @@ function SkeletonRows({
   return (
     <>
       {Array.from({ length: count }, (_, row) => (
-        <tr
-          key={row}
-          className="agency-data-grid-row agency-data-grid-row-skeleton"
-        >
+        <tr key={`skeleton-${row}`} className="agency-data-grid-row" aria-hidden>
           {selection ? (
             <td className="agency-data-grid-cell agency-data-grid-cell-check">
-              <div className="skeleton h-4 w-4 rounded" />
+              <div className="skeleton mx-auto h-4 w-4 rounded" />
             </td>
           ) : null}
           {rowNumbers ? (
@@ -256,10 +230,10 @@ function SkeletonRows({
           {Array.from({ length: columns }, (__, col) => (
             <td
               key={col}
-              className={[
+              className={cx(
                 "agency-data-grid-cell",
-                density === "compact" ? "is-compact" : "",
-              ].join(" ")}
+                density === "compact" && "is-compact",
+              )}
             >
               <div
                 className="skeleton h-4 rounded"
@@ -278,6 +252,19 @@ function SkeletonRows({
   );
 }
 
+function nextSortState(
+  current: DataGridSort,
+  columnId: string,
+): DataGridSort {
+  if (!current || current.columnId !== columnId) {
+    return { columnId, direction: "asc" };
+  }
+  if (current.direction === "asc") {
+    return { columnId, direction: "desc" };
+  }
+  return null;
+}
+
 export function DataGrid({
   columns,
   rows,
@@ -291,6 +278,9 @@ export function DataGrid({
   sortValues,
   initialPageSize = 10,
   pageSizeOptions = [10, 25, 50, 100],
+  query: queryProp,
+  onQueryChange,
+  totalItems: totalItemsProp,
   serverPagination,
   exportFilename = "egms-data",
   toolbar,
@@ -310,7 +300,8 @@ export function DataGrid({
   linkComponent: LinkComponent = "a",
 }: DataGridProps) {
   const labels = useDataGridLabels(labelsProp);
-  const serverMode = Boolean(serverPagination);
+  const serverMode = queryProp != null;
+  const legacyServerPage = !serverMode && Boolean(serverPagination);
   const gridId = useId();
   const enabled = { ...DEFAULT_FEATURES, ...features };
   const resolvedViewHref = viewHref ?? rowHref;
@@ -333,15 +324,18 @@ export function DataGrid({
   const exportMenuRef = useRef<HTMLDivElement>(null);
   const moreMenuRef = useRef<HTMLDivElement>(null);
 
-  const [query, setQuery] = useState("");
+  const [localSearch, setLocalSearch] = useState("");
+  const [searchDraft, setSearchDraft] = useState(queryProp?.search ?? "");
   const [columnFilters, setColumnFilters] = useState<Record<string, string>>(
     {},
   );
-  const [sort, setSort] = useState<SortState>(null);
+  const [sort, setSort] = useState<DataGridSort>(null);
   const [page, setPage] = useState(1);
   const [pageJump, setPageJump] = useState("");
   const [pageSize, setPageSize] = useState(
-    serverPagination?.pageSize ?? initialPageSize,
+    queryProp?.pageSize ??
+      serverPagination?.pageSize ??
+      initialPageSize,
   );
   const [internalSelected, setInternalSelected] = useState<Set<string>>(
     new Set(),
@@ -351,6 +345,16 @@ export function DataGrid({
     useState<Record<string, boolean>>(defaultVisible);
   const [panel, setPanel] = useState<Panel>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const activeQuery: DataGridQuery = serverMode
+    ? queryProp!
+    : {
+        search: localSearch,
+        sort,
+        filters: columnFilters,
+        page,
+        pageSize,
+      };
 
   const closePanel = useCallback(() => setPanel(null), []);
   useClickOutside(
@@ -369,22 +373,103 @@ export function DataGrid({
   }, [closePanel, panel]);
 
   useEffect(() => {
+    if (serverMode) {
+      setSearchDraft(queryProp!.search);
+    }
+  }, [serverMode, queryProp?.search]);
+
+  useEffect(() => {
     if (resetFiltersNonce === undefined) return;
-    setQuery("");
+    if (serverMode) {
+      const next: DataGridQuery = {
+        ...queryProp!,
+        search: "",
+        filters: {},
+        page: 1,
+      };
+      setSearchDraft("");
+      onQueryChange?.(next);
+      return;
+    }
+    setLocalSearch("");
+    setSearchDraft("");
     setColumnFilters({});
     setPage(1);
     setPageJump("");
   }, [resetFiltersNonce]);
 
   const columnFilterKey = useMemo(
-    () => JSON.stringify(columnFilters),
-    [columnFilters],
+    () => JSON.stringify(activeQuery.filters),
+    [activeQuery.filters],
   );
 
   useEffect(() => {
+    if (serverMode) return;
     setPage(1);
     setPageJump("");
-  }, [query, columnFilterKey]);
+  }, [localSearch, columnFilterKey, serverMode]);
+
+  function emitQuery(patch: Partial<DataGridQuery>) {
+    const base = serverMode
+      ? queryProp!
+      : {
+          search: localSearch,
+          sort,
+          filters: columnFilters,
+          page,
+          pageSize,
+        };
+    const next: DataGridQuery = {
+      ...base,
+      ...patch,
+      filters: patch.filters ?? base.filters,
+    };
+
+    if (serverMode) {
+      onQueryChange?.(next);
+      if (patch.page != null || patch.pageSize != null) {
+        onServerPageChange?.(next.page, next.pageSize);
+      }
+      return;
+    }
+
+    if (patch.search != null) setLocalSearch(patch.search);
+    if (patch.sort !== undefined) setSort(patch.sort);
+    if (patch.filters != null) setColumnFilters(patch.filters);
+    if (patch.page != null) setPage(patch.page);
+    if (patch.pageSize != null) setPageSize(patch.pageSize);
+
+    if (legacyServerPage && (patch.page != null || patch.pageSize != null)) {
+      onServerPageChange?.(
+        patch.page ?? serverPagination!.page,
+        patch.pageSize ?? serverPagination!.pageSize,
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!serverMode) {
+      setSearchDraft(localSearch);
+    }
+  }, [localSearch, serverMode]);
+
+  useEffect(() => {
+    if (!enabled.search) return;
+    const handle = window.setTimeout(() => {
+      const nextSearch = searchDraft;
+      if (serverMode) {
+        if (nextSearch === queryProp!.search) return;
+        emitQuery({ search: nextSearch, page: 1 });
+        return;
+      }
+      if (nextSearch === localSearch) return;
+      setLocalSearch(nextSearch);
+      setPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(handle);
+    // intentionally omit emitQuery / local state setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchDraft, enabled.search, serverMode, queryProp?.search, localSearch]);
 
   const records = useMemo(
     () =>
@@ -408,18 +493,23 @@ export function DataGrid({
         normalizedColumns.map((column, index) => {
           const options =
             column.filterOptions ??
-            uniqueCellValues(records.map((record) => record.textCells[index]));
+            (serverMode
+              ? column.filterOptions ?? []
+              : uniqueCellValues(
+                  records.map((record) => record.textCells[index]),
+                ));
           return [
             column.id,
             { options, exact: usesSelectFilter(column, options) },
           ];
         }),
       ),
-    [normalizedColumns, records],
+    [normalizedColumns, records, serverMode],
   );
 
   const filtered = useMemo(() => {
-    const globalQuery = query.trim().toLocaleLowerCase();
+    if (serverMode) return records;
+    const globalQuery = activeQuery.search.trim().toLocaleLowerCase();
     return records.filter((record) => {
       if (
         globalQuery &&
@@ -428,7 +518,7 @@ export function DataGrid({
         return false;
       }
       return normalizedColumns.every((column, index) => {
-        const filter = columnFilters[column.id]?.trim().toLocaleLowerCase();
+        const filter = activeQuery.filters[column.id]?.trim().toLocaleLowerCase();
         if (!filter) return true;
         const cell = record.textCells[index]?.toLocaleLowerCase() ?? "";
         return filterMeta[column.id]?.exact
@@ -436,35 +526,56 @@ export function DataGrid({
           : cell.includes(filter);
       });
     });
-  }, [columnFilters, filterMeta, normalizedColumns, query, records]);
+  }, [
+    activeQuery.filters,
+    activeQuery.search,
+    filterMeta,
+    normalizedColumns,
+    records,
+    serverMode,
+  ]);
 
   const sorted = useMemo(() => {
-    if (!sort) return filtered;
+    if (serverMode || !activeQuery.sort) return filtered;
     const columnIndex = normalizedColumns.findIndex(
-      (column) => column.id === sort.columnId,
+      (column) => column.id === activeQuery.sort!.columnId,
     );
     return [...filtered].sort((left, right) => {
       const leftValue =
-        left.sortValues[sort.columnId] ?? left.textCells[columnIndex] ?? "";
+        left.sortValues[activeQuery.sort!.columnId] ??
+        left.textCells[columnIndex] ??
+        "";
       const rightValue =
-        right.sortValues[sort.columnId] ?? right.textCells[columnIndex] ?? "";
+        right.sortValues[activeQuery.sort!.columnId] ??
+        right.textCells[columnIndex] ??
+        "";
       const result = compareValues(leftValue ?? "", rightValue ?? "");
-      return sort.direction === "asc" ? result : -result;
+      return activeQuery.sort!.direction === "asc" ? result : -result;
     });
-  }, [filtered, normalizedColumns, sort]);
+  }, [activeQuery.sort, filtered, normalizedColumns, serverMode]);
 
+  const serverTotalItems =
+    totalItemsProp ?? serverPagination?.totalItems ?? records.length;
   const totalPages = serverMode
-    ? Math.max(1, serverPagination!.totalPages)
-    : enabled.pagination
-      ? Math.max(1, Math.ceil(sorted.length / pageSize))
-      : 1;
+    ? Math.max(1, Math.ceil(serverTotalItems / Math.max(1, activeQuery.pageSize)))
+    : legacyServerPage
+      ? Math.max(1, serverPagination!.totalPages)
+      : enabled.pagination
+        ? Math.max(1, Math.ceil(sorted.length / pageSize))
+        : 1;
   const safePage = serverMode
-    ? serverPagination!.page
-    : Math.min(page, totalPages);
-  const effectivePageSize = serverMode ? serverPagination!.pageSize : pageSize;
+    ? activeQuery.page
+    : legacyServerPage
+      ? serverPagination!.page
+      : Math.min(page, totalPages);
+  const effectivePageSize = serverMode
+    ? activeQuery.pageSize
+    : legacyServerPage
+      ? serverPagination!.pageSize
+      : pageSize;
   const viewportPageSize = enabled.pagination ? effectivePageSize : 0;
   const displayed =
-    enabled.pagination && !serverMode
+    enabled.pagination && !serverMode && !legacyServerPage
       ? sorted.slice(
           (safePage - 1) * effectivePageSize,
           safePage * effectivePageSize,
@@ -479,14 +590,17 @@ export function DataGrid({
       normalizedColumns
         .map((column) => ({
           column,
-          value: columnFilters[column.id]?.trim() ?? "",
+          value: activeQuery.filters[column.id]?.trim() ?? "",
         }))
         .filter((entry) => entry.value),
-    [columnFilters, normalizedColumns],
+    [activeQuery.filters, normalizedColumns],
   );
-  const hasFilters = activeFilters.length > 0 || query.trim().length > 0;
+  const hasFilters =
+    activeFilters.length > 0 || activeQuery.search.trim().length > 0;
   const hasMoreActions = enabled.refresh || enabled.copy || enabled.print;
-  const isFiltered = filtered.length !== records.length;
+  const isFiltered = serverMode
+    ? hasFilters
+    : filtered.length !== records.length;
   const toolbarEnabled =
     enabled.search ||
     enabled.filters ||
@@ -499,7 +613,7 @@ export function DataGrid({
     Boolean(toolbar) ||
     Boolean(createAction);
   const emptyMessage =
-    isFiltered && sorted.length === 0 ? (noResults ?? labels.noResults) : empty;
+    isFiltered && displayed.length === 0 ? (noResults ?? labels.noResults) : empty;
   const allPageSelected =
     displayed.length > 0 &&
     displayed.every((record) => selected.has(record.id));
@@ -513,10 +627,10 @@ export function DataGrid({
   }, [serverPagination?.pageSize]);
 
   useEffect(() => {
-    if (!serverMode) {
+    if (!serverMode && !legacyServerPage) {
       setPageSize(initialPageSize);
     }
-  }, [initialPageSize, serverMode]);
+  }, [initialPageSize, legacyServerPage, serverMode]);
 
   useEffect(() => {
     if (!toast) return;
@@ -525,28 +639,23 @@ export function DataGrid({
   }, [toast]);
 
   useEffect(() => {
-    if (serverMode) return;
+    if (serverMode || legacyServerPage) return;
     setPage((current) => Math.min(current, totalPages));
-  }, [serverMode, totalPages]);
+  }, [legacyServerPage, serverMode, totalPages]);
 
   useEffect(() => {
-    setPageJump(String(page));
-  }, [page]);
+    setPageJump(String(safePage));
+  }, [safePage]);
 
   function showToast(message: string) {
     setToast(message);
   }
 
   function pushPage(targetPage: number, targetPageSize?: number) {
-    if (!serverMode) {
-      setPage(targetPage);
-      if (targetPageSize != null) setPageSize(targetPageSize);
-      return;
-    }
-    onServerPageChange?.(
-      targetPage,
-      targetPageSize ?? serverPagination!.pageSize,
-    );
+    emitQuery({
+      page: targetPage,
+      ...(targetPageSize != null ? { pageSize: targetPageSize } : {}),
+    });
   }
 
   function togglePanel(next: Panel) {
@@ -555,14 +664,9 @@ export function DataGrid({
 
   function toggleSort(column: DataGridColumn) {
     if (!enabled.sorting || column.sortable === false) return;
-    setSort((current) => {
-      if (!current || current.columnId !== column.id) {
-        return { columnId: column.id, direction: "asc" };
-      }
-      if (current.direction === "asc") {
-        return { columnId: column.id, direction: "desc" };
-      }
-      return null;
+    emitQuery({
+      sort: nextSortState(activeQuery.sort, column.id),
+      page: 1,
     });
   }
 
@@ -598,12 +702,21 @@ export function DataGrid({
   }
 
   function clearFilter(columnId: string) {
-    setColumnFilters((current) => {
-      const next = { ...current };
-      delete next[columnId];
-      return next;
+    const next = { ...activeQuery.filters };
+    delete next[columnId];
+    emitQuery({ filters: next, page: 1 });
+  }
+
+  function clearAllFilters() {
+    setSearchDraft("");
+    emitQuery({ search: "", filters: {}, page: 1 });
+  }
+
+  function setFilterValue(columnId: string, value: string) {
+    emitQuery({
+      filters: { ...activeQuery.filters, [columnId]: value },
+      page: 1,
     });
-    setPage(1);
   }
 
   function exportPayload() {
@@ -625,23 +738,23 @@ export function DataGrid({
 
   function exportTable() {
     const { exportColumns, data } = exportPayload();
-    const columns = exportColumns.map((column) => column.label);
-    const rows = data.map((record) =>
-      columns.map((column) => String(record[column] ?? "")),
+    const cols = exportColumns.map((column) => column.label);
+    const exportRows = data.map((record) =>
+      cols.map((column) => String(record[column] ?? "")),
     );
-    return { columns, rows };
+    return { columns: cols, rows: exportRows };
   }
 
   function exportRows(kind: "excel" | "pdf") {
-    const { columns, rows } = exportTable();
+    const { columns: cols, rows: exportRowsData } = exportTable();
     if (kind === "pdf") {
-      const opened = openPdfExport(exportFilename, columns, rows);
+      const opened = openPdfExport(exportFilename, cols, exportRowsData);
       showToast(opened ? labels.exportedPdf : labels.exportFailed);
       setPanel(null);
       return;
     }
     downloadFile(
-      toExcelWorkbook(columns, rows),
+      toExcelWorkbook(cols, exportRowsData),
       "application/vnd.ms-excel;charset=utf-8",
       `${exportFilename}.xls`,
     );
@@ -669,11 +782,19 @@ export function DataGrid({
   }
 
   function resetGrid() {
-    setQuery("");
-    setColumnFilters({});
-    setSort(null);
-    setPage(1);
-    setPageSize(initialPageSize);
+    setSearchDraft("");
+    if (serverMode) {
+      onQueryChange?.({
+        ...DEFAULT_QUERY,
+        pageSize: queryProp!.pageSize || initialPageSize,
+      });
+    } else {
+      setLocalSearch("");
+      setColumnFilters({});
+      setSort(null);
+      setPage(1);
+      setPageSize(initialPageSize);
+    }
     setDensity("compact");
     setVisible(defaultVisible);
     setPanel(null);
@@ -682,26 +803,31 @@ export function DataGrid({
   }
 
   const pages = pageNumbers(safePage, totalPages);
-  const serverTotalItems = serverPagination?.totalItems ?? 0;
-  const rangeFrom = serverMode
+  const rangeFrom = serverMode || legacyServerPage
     ? serverTotalItems
       ? (safePage - 1) * effectivePageSize + 1
       : 0
     : sorted.length
       ? (safePage - 1) * effectivePageSize + 1
       : 0;
-  const rangeTo = serverMode
+  const rangeTo = serverMode || legacyServerPage
     ? Math.min(safePage * effectivePageSize, serverTotalItems)
     : Math.min(safePage * effectivePageSize, sorted.length);
-  const rangeTotal = serverMode ? serverTotalItems : sorted.length;
+  const rangeTotal = serverMode || legacyServerPage
+    ? serverTotalItems
+    : sorted.length;
   const canGoPrevious = serverMode
-    ? serverPagination!.hasPreviousPage
-    : safePage > 1;
+    ? safePage > 1
+    : legacyServerPage
+      ? serverPagination!.hasPreviousPage
+      : safePage > 1;
   const canGoNext = serverMode
-    ? serverPagination!.hasNextPage
-    : safePage < totalPages;
+    ? safePage < totalPages
+    : legacyServerPage
+      ? serverPagination!.hasNextPage
+      : safePage < totalPages;
   const fillerCount =
-    enabled.pagination && !serverMode && !loading
+    enabled.pagination && !serverMode && !legacyServerPage && !loading
       ? Math.max(0, viewportPageSize - (displayed.length || 0))
       : 0;
   const gridStyle = enabled.pagination
@@ -710,6 +836,8 @@ export function DataGrid({
       } as CSSProperties)
     : undefined;
 
+  const currentSort = activeQuery.sort;
+
   return (
     <>
       <div
@@ -717,7 +845,8 @@ export function DataGrid({
         data-density={density}
         data-paginated={enabled.pagination || undefined}
         data-loading={loading || undefined}
-        data-total={serverMode ? serverTotalItems : rows.length}
+        data-server={serverMode || undefined}
+        data-total={serverMode || legacyServerPage ? serverTotalItems : rows.length}
         style={gridStyle}
       >
         {toast ? <GridToast message={toast} /> : null}
@@ -734,33 +863,33 @@ export function DataGrid({
             <div className="agency-data-grid-toolbar no-print">
               <div className="agency-data-grid-toolbar-start">
                 {enabled.search ? (
-                  <label className="agency-data-grid-search">
-                    <span className="agency-sr-only">{labels.search}</span>
-                    <input
-                      className="agency-data-grid-search-input"
+                  <div className="agency-data-grid-search">
+                    <Input
                       type="search"
-                      value={query}
+                      size="sm"
+                      value={searchDraft}
                       disabled={loading}
-                      onChange={(event) => {
-                        setQuery(event.target.value);
-                        setPage(1);
-                      }}
                       placeholder={labels.search}
+                      aria-label={labels.search}
+                      className="agency-data-grid-search-input"
+                      onChange={(event) => setSearchDraft(event.target.value)}
                     />
-                    {query ? (
-                      <button
+                    {searchDraft ? (
+                      <Button
                         type="button"
+                        size="sm"
+                        variant="ghost"
+                        iconOnly
                         className="agency-data-grid-search-clear"
-                        onClick={() => {
-                          setQuery("");
-                          setPage(1);
-                        }}
                         aria-label={labels.clearSearch}
-                      >
-                        <GridIcon name="close" />
-                      </button>
+                        onClick={() => {
+                          setSearchDraft("");
+                          emitQuery({ search: "", page: 1 });
+                        }}
+                        leadingIcon={<GridIcon name="close" />}
+                      />
                     ) : null}
-                  </label>
+                  </div>
                 ) : null}
                 {toolbar}
               </div>
@@ -777,16 +906,16 @@ export function DataGrid({
                     ? labels.loading
                     : isFiltered
                       ? gridLabel(labels, "filteredCount", {
-                          count: sorted.length,
-                          total: records.length,
+                          count: serverMode ? serverTotalItems : sorted.length,
+                          total: serverMode ? serverTotalItems : records.length,
                         })
                       : gridLabel(labels, "recordCount", {
-                          count: records.length,
+                          count: serverMode ? serverTotalItems : records.length,
                         })}
                 </p>
                 <div className="agency-data-grid-toolbar-cluster">
                   {enabled.filters ? (
-                    <ToolbarButton
+                    <ToolbarIconButton
                       label={labels.filters}
                       icon={<GridIcon name="filter" />}
                       active={activeFilters.length > 0}
@@ -799,7 +928,7 @@ export function DataGrid({
 
                   {enabled.columnVisibility ? (
                     <div className="relative" ref={columnsMenuRef}>
-                      <ToolbarButton
+                      <ToolbarIconButton
                         label={labels.columns}
                         icon={<GridIcon name="columns" />}
                         pressed={panel === "columns"}
@@ -818,14 +947,16 @@ export function DataGrid({
                                 visibleColumns.length === 1 &&
                                 visibleColumns[0]?.id === column.id;
                               return (
-                                <label
+                                <div
                                   key={column.id}
                                   className="agency-data-grid-column-item"
                                 >
-                                  <GridCheckbox
+                                  <Checkbox
+                                    size="sm"
                                     checked={checked}
                                     label={column.label}
-                                    onChange={(next) => {
+                                    onChange={(event) => {
+                                      const next = event.target.checked;
                                       if (!next && lastVisible) return;
                                       setVisible((current) => ({
                                         ...current,
@@ -833,8 +964,7 @@ export function DataGrid({
                                       }));
                                     }}
                                   />
-                                  <span>{column.label}</span>
-                                </label>
+                                </div>
                               );
                             })}
                           </div>
@@ -844,7 +974,7 @@ export function DataGrid({
                   ) : null}
 
                   {enabled.density ? (
-                    <ToolbarButton
+                    <ToolbarIconButton
                       label={
                         density === "comfortable"
                           ? labels.compact
@@ -865,7 +995,7 @@ export function DataGrid({
 
                   {enabled.export ? (
                     <div className="relative" ref={exportMenuRef}>
-                      <ToolbarButton
+                      <ToolbarIconButton
                         label={labels.export}
                         icon={<GridIcon name="download" />}
                         pressed={panel === "export"}
@@ -897,7 +1027,7 @@ export function DataGrid({
 
                   {hasMoreActions ? (
                     <div className="relative" ref={moreMenuRef}>
-                      <ToolbarButton
+                      <ToolbarIconButton
                         label={labels.moreActions}
                         icon={<GridIcon name="more" />}
                         pressed={panel === "more"}
@@ -956,16 +1086,15 @@ export function DataGrid({
                 <h3 className="agency-data-grid-filters-title">
                   {labels.filters}
                 </h3>
-                <button
+                <Button
                   type="button"
-                  className="agency-button agency-button--ghost agency-button--sm agency-data-grid-filters-reset"
-                  onClick={() => {
-                    setColumnFilters({});
-                    setPage(1);
-                  }}
+                  variant="ghost"
+                  size="sm"
+                  className="agency-data-grid-filters-reset"
+                  onClick={() => emitQuery({ filters: {}, page: 1 })}
                 >
                   {labels.resetFilters}
-                </button>
+                </Button>
               </div>
               <div className="agency-data-grid-filters-grid">
                 {normalizedColumns
@@ -973,27 +1102,25 @@ export function DataGrid({
                   .map((column) => {
                     const meta = filterMeta[column.id];
                     return (
-                      <label
+                      <div
                         key={column.id}
                         className="agency-data-grid-filter-field"
                       >
-                        <span className="label">{column.label}</span>
                         {column.filter === "text" ? (
-                          <input
-                            className="field"
-                            value={columnFilters[column.id] ?? ""}
+                          <Input
+                            size="sm"
+                            label={column.label}
+                            value={activeQuery.filters[column.id] ?? ""}
                             placeholder={labels.filterPlaceholder}
-                            onChange={(event) => {
-                              setColumnFilters((current) => ({
-                                ...current,
-                                [column.id]: event.target.value,
-                              }));
-                              setPage(1);
-                            }}
+                            onChange={(event) =>
+                              setFilterValue(column.id, event.target.value)
+                            }
                           />
                         ) : (
-                          <DataGridSelect
-                            value={columnFilters[column.id] ?? ""}
+                          <Select
+                            size="sm"
+                            label={column.label}
+                            value={activeQuery.filters[column.id] ?? ""}
                             options={[
                               { value: "", label: labels.allValues },
                               ...(meta?.options ?? []).map((option) => ({
@@ -1001,16 +1128,12 @@ export function DataGrid({
                                 label: option,
                               })),
                             ]}
-                            onValueChange={(next) => {
-                              setColumnFilters((current) => ({
-                                ...current,
-                                [column.id]: next,
-                              }));
-                              setPage(1);
-                            }}
+                            onValueChange={(next) =>
+                              setFilterValue(column.id, next)
+                            }
                           />
                         )}
-                      </label>
+                      </div>
                     );
                   })}
               </div>
@@ -1019,45 +1142,37 @@ export function DataGrid({
 
           {hasFilters && panel !== "filters" ? (
             <div className="agency-data-grid-chips no-print">
-              {query.trim() ? (
-                <button
-                  type="button"
-                  className="agency-data-grid-chip"
-                  onClick={() => {
-                    setQuery("");
-                    setPage(1);
+              {activeQuery.search.trim() ? (
+                <Tag
+                  size="sm"
+                  tone="blue"
+                  onRemove={() => {
+                    setSearchDraft("");
+                    emitQuery({ search: "", page: 1 });
                   }}
                 >
-                  <span>
-                    {labels.search}: {query.trim()}
-                  </span>
-                  <GridIcon name="close" className="h-3.5 w-3.5" />
-                </button>
+                  {labels.search}: {activeQuery.search.trim()}
+                </Tag>
               ) : null}
               {activeFilters.map(({ column, value }) => (
-                <button
+                <Tag
                   key={column.id}
-                  type="button"
-                  className="agency-data-grid-chip"
-                  onClick={() => clearFilter(column.id)}
+                  size="sm"
+                  tone="neutral"
+                  onRemove={() => clearFilter(column.id)}
                 >
-                  <span>
-                    {column.label}: {value}
-                  </span>
-                  <GridIcon name="close" className="h-3.5 w-3.5" />
-                </button>
+                  {column.label}: {value}
+                </Tag>
               ))}
-              <button
+              <Button
                 type="button"
-                className="agency-data-grid-chip agency-data-grid-chip-clear"
-                onClick={() => {
-                  setQuery("");
-                  setColumnFilters({});
-                  setPage(1);
-                }}
+                size="sm"
+                variant="ghost"
+                className="agency-data-grid-chip-clear"
+                onClick={clearAllFilters}
               >
                 {labels.clearAllFilters}
-              </button>
+              </Button>
             </div>
           ) : null}
 
@@ -1068,13 +1183,14 @@ export function DataGrid({
               </span>
               <div className="agency-data-grid-bulk-actions">
                 {bulkActions}
-                <button
+                <Button
                   type="button"
-                  className="agency-button agency-button--ghost agency-button--sm"
+                  variant="ghost"
+                  size="sm"
                   onClick={clearSelection}
                 >
                   {labels.clearSelection}
-                </button>
+                </Button>
               </div>
             </div>
           ) : null}
@@ -1096,11 +1212,14 @@ export function DataGrid({
                       scope="col"
                       className="agency-data-grid-head agency-data-grid-head-check"
                     >
-                      <GridCheckbox
+                      <Checkbox
+                        size="sm"
                         checked={allPageSelected}
                         indeterminate={somePageSelected}
-                        label={labels.selectPage}
-                        onChange={toggleDisplayed}
+                        aria-label={labels.selectPage}
+                        onChange={(event) =>
+                          toggleDisplayed(event.target.checked)
+                        }
                       />
                     </th>
                   ) : null}
@@ -1115,7 +1234,7 @@ export function DataGrid({
                     </th>
                   ) : null}
                   {visibleColumns.map((column) => {
-                    const sortedColumn = sort?.columnId === column.id;
+                    const sortedColumn = currentSort?.columnId === column.id;
                     const sortable =
                       enabled.sorting && column.sortable !== false;
                     return (
@@ -1124,23 +1243,18 @@ export function DataGrid({
                         scope="col"
                         aria-sort={
                           sortedColumn
-                            ? sort.direction === "asc"
+                            ? currentSort!.direction === "asc"
                               ? "ascending"
                               : "descending"
                             : "none"
                         }
-                        className={[
+                        className={cx(
                           "agency-data-grid-head",
-                          sortedColumn ? "is-sorted" : "",
-                          column.align === "right"
-                            ? "text-right"
-                            : column.align === "center"
-                              ? "text-center"
-                              : "",
-                          column.className ?? "",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")}
+                          sortedColumn && "is-sorted",
+                          column.align === "right" && "text-right",
+                          column.align === "center" && "text-center",
+                          column.className,
+                        )}
                         style={{
                           width: column.width,
                           minWidth: column.minWidth,
@@ -1149,27 +1263,25 @@ export function DataGrid({
                         {sortable ? (
                           <button
                             type="button"
-                            className={[
+                            className={cx(
                               "agency-data-grid-sort-btn",
-                              sortedColumn ? "is-sorted" : "",
-                            ]
-                              .filter(Boolean)
-                              .join(" ")}
+                              sortedColumn && "is-sorted",
+                            )}
                             onClick={() => toggleSort(column)}
                           >
                             <span>{column.label}</span>
                             <GridIcon
                               name={
                                 sortedColumn
-                                  ? sort.direction === "asc"
+                                  ? currentSort!.direction === "asc"
                                     ? "sortAsc"
                                     : "sortDesc"
                                   : "sort"
                               }
-                              className={[
+                              className={cx(
                                 "agency-data-grid-sort-icon",
-                                sortedColumn ? "is-active" : "",
-                              ].join(" ")}
+                                sortedColumn && "is-active",
+                              )}
                             />
                           </button>
                         ) : (
@@ -1211,12 +1323,10 @@ export function DataGrid({
                       <tr
                         key={record.id}
                         data-selected={isSelected || undefined}
-                        className={[
+                        className={cx(
                           "agency-data-grid-row",
-                          onRowClick ? "is-clickable" : "",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")}
+                          onRowClick && "is-clickable",
+                        )}
                         onClick={
                           onRowClick ? () => onRowClick(record.id) : undefined
                         }
@@ -1226,21 +1336,20 @@ export function DataGrid({
                             className="agency-data-grid-cell agency-data-grid-cell-check"
                             onClick={(event) => event.stopPropagation()}
                           >
-                            <GridCheckbox
+                            <Checkbox
+                              size="sm"
                               checked={isSelected}
-                              label={labels.selectRow}
+                              aria-label={labels.selectRow}
                               onChange={() => toggleSelection(record.id)}
                             />
                           </td>
                         ) : null}
                         {enabled.rowNumbers ? (
                           <td
-                            className={[
+                            className={cx(
                               "agency-data-grid-cell agency-data-grid-cell-num",
-                              density === "compact" ? "is-compact" : "",
-                            ]
-                              .filter(Boolean)
-                              .join(" ")}
+                              density === "compact" && "is-compact",
+                            )}
                           >
                             {rowNumberAt(
                               rowIndex,
@@ -1257,18 +1366,13 @@ export function DataGrid({
                           return (
                             <td
                               key={column.id}
-                              className={[
+                              className={cx(
                                 "agency-data-grid-cell",
-                                density === "compact" ? "is-compact" : "",
-                                column.align === "right"
-                                  ? "text-right"
-                                  : column.align === "center"
-                                    ? "text-center"
-                                    : "",
-                                column.className ?? "",
-                              ]
-                                .filter(Boolean)
-                                .join(" ")}
+                                density === "compact" && "is-compact",
+                                column.align === "right" && "text-right",
+                                column.align === "center" && "text-center",
+                                column.className,
+                              )}
                             >
                               {record.cells[cellIndex]}
                             </td>
@@ -1350,17 +1454,14 @@ export function DataGrid({
                         </span>
                         <p>{emptyMessage}</p>
                         {hasFilters ? (
-                          <button
+                          <Button
                             type="button"
-                            className="agency-button agency-button--ghost agency-button--sm"
-                            onClick={() => {
-                              setQuery("");
-                              setColumnFilters({});
-                              setPage(1);
-                            }}
+                            variant="ghost"
+                            size="sm"
+                            onClick={clearAllFilters}
                           >
                             {labels.clearAllFilters}
-                          </button>
+                          </Button>
                         ) : null}
                       </div>
                     </td>
@@ -1376,7 +1477,7 @@ export function DataGrid({
                 <p className="agency-data-grid-range">
                   {loading
                     ? labels.loading
-                    : isFiltered && !serverMode
+                    : isFiltered && !serverMode && !legacyServerPage
                       ? gridLabel(labels, "rangeFiltered", {
                           from: rangeFrom,
                           to: rangeTo,
@@ -1399,9 +1500,10 @@ export function DataGrid({
                 ) : null}
               </div>
               <div className="agency-data-grid-pagination">
-                <label className="agency-data-grid-page-size">
-                  <span>{labels.rowsPerPage}</span>
-                  <DataGridSelect
+                <div className="agency-data-grid-page-size">
+                  <Select
+                    size="sm"
+                    label={labels.rowsPerPage}
                     value={String(effectivePageSize)}
                     disabled={loading}
                     options={pageSizeOptions.map((option) => ({
@@ -1411,28 +1513,31 @@ export function DataGrid({
                     onValueChange={(next) => {
                       pushPage(1, Number(next));
                     }}
-                    aria-label={labels.rowsPerPage}
                   />
-                </label>
+                </div>
                 <div className="agency-data-grid-page-controls">
-                  <button
+                  <Button
                     type="button"
+                    size="sm"
+                    variant="ghost"
+                    iconOnly
                     className="agency-data-grid-page-btn"
                     disabled={!canGoPrevious || loading}
                     onClick={() => pushPage(1)}
                     aria-label={labels.firstPage}
-                  >
-                    <GridIcon name="first" />
-                  </button>
-                  <button
+                    leadingIcon={<GridIcon name="first" />}
+                  />
+                  <Button
                     type="button"
+                    size="sm"
+                    variant="ghost"
+                    iconOnly
                     className="agency-data-grid-page-btn"
                     disabled={!canGoPrevious || loading}
                     onClick={() => pushPage(Math.max(1, safePage - 1))}
                     aria-label={labels.previousPage}
-                  >
-                    <GridIcon name="prev" />
-                  </button>
+                    leadingIcon={<GridIcon name="prev" />}
+                  />
                   <div className="agency-data-grid-page-numbers">
                     {pages.map((entry, index) =>
                       entry === "ellipsis" ? (
@@ -1443,40 +1548,46 @@ export function DataGrid({
                           …
                         </span>
                       ) : (
-                        <button
+                        <Button
                           key={entry}
                           type="button"
-                          className={[
+                          size="sm"
+                          variant={entry === safePage ? "secondary" : "ghost"}
+                          className={cx(
                             "agency-data-grid-page-number",
-                            entry === safePage ? "is-active" : "",
-                          ].join(" ")}
+                            entry === safePage && "is-active",
+                          )}
                           disabled={loading}
                           aria-current={entry === safePage ? "page" : undefined}
                           onClick={() => pushPage(entry)}
                         >
                           {entry}
-                        </button>
+                        </Button>
                       ),
                     )}
                   </div>
-                  <button
+                  <Button
                     type="button"
+                    size="sm"
+                    variant="ghost"
+                    iconOnly
                     className="agency-data-grid-page-btn"
                     disabled={!canGoNext || loading}
                     onClick={() => pushPage(Math.min(totalPages, safePage + 1))}
                     aria-label={labels.nextPage}
-                  >
-                    <GridIcon name="next" />
-                  </button>
-                  <button
+                    leadingIcon={<GridIcon name="next" />}
+                  />
+                  <Button
                     type="button"
+                    size="sm"
+                    variant="ghost"
+                    iconOnly
                     className="agency-data-grid-page-btn"
                     disabled={!canGoNext || loading}
                     onClick={() => pushPage(totalPages)}
                     aria-label={labels.lastPage}
-                  >
-                    <GridIcon name="last" />
-                  </button>
+                    leadingIcon={<GridIcon name="last" />}
+                  />
                 </div>
                 {totalPages > 1 ? (
                   <form
@@ -1486,28 +1597,28 @@ export function DataGrid({
                       submitPageJump();
                     }}
                   >
-                    <label className="agency-data-grid-page-jump-label">
-                      <span className="agency-sr-only">{labels.goToPage}</span>
-                      <input
-                        className="field agency-data-grid-page-jump-input"
-                        type="number"
-                        min={1}
-                        max={totalPages}
-                        inputMode="numeric"
-                        value={pageJump}
-                        disabled={loading}
-                        aria-label={labels.goToPage}
-                        onChange={(event) => setPageJump(event.target.value)}
-                        onBlur={submitPageJump}
-                      />
-                    </label>
-                    <button
+                    <Input
+                      size="sm"
+                      type="number"
+                      min={1}
+                      max={totalPages}
+                      inputMode="numeric"
+                      value={pageJump}
+                      disabled={loading}
+                      aria-label={labels.goToPage}
+                      className="agency-data-grid-page-jump-input"
+                      onChange={(event) => setPageJump(event.target.value)}
+                      onBlur={submitPageJump}
+                    />
+                    <Button
                       type="submit"
-                      className="agency-button agency-button--ghost agency-button--sm agency-data-grid-page-jump-btn"
+                      variant="ghost"
+                      size="sm"
+                      className="agency-data-grid-page-jump-btn"
                       disabled={loading}
                     >
                       {labels.goToPageAction}
-                    </button>
+                    </Button>
                   </form>
                 ) : null}
               </div>

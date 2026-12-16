@@ -62,11 +62,16 @@ function NavLink({
   const state = current ? "current" : "idle";
   const href = node.href ?? "/";
   const className = itemClass(state, nested);
+  const showIcon = Boolean(node.icon) || !nested;
   const content = (
     <>
-      <span className="agency-nav-item-icon">
-        <NavIcon name={node.icon} />
-      </span>
+      {showIcon ? (
+        <span className="agency-nav-item-icon">
+          <NavIcon name={node.icon} />
+        </span>
+      ) : (
+        <span className="agency-nav-item-icon agency-nav-item-icon--spacer" aria-hidden />
+      )}
       <span className="agency-nav-item-label">{node.label}</span>
       {node.badge && !collapsed ? (
         <span className="agency-nav-item-badge">{node.badge}</span>

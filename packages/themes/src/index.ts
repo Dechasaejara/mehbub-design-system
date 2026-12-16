@@ -3,6 +3,12 @@ import { primitiveTokens, semanticTokens } from "@dechasaejara/tokens";
 export type ColorTokens = {
   primary: string;
   onPrimary: string;
+  /** Brand highlight (e.g. EGMS seal gold). Falls back to primary in CSS. */
+  accent?: string;
+  onAccent?: string;
+  /** Supporting brand color (e.g. seal silver). */
+  secondary?: string;
+  onSecondary?: string;
   background: string;
   surface: string;
   text: string;
@@ -156,7 +162,11 @@ export const defaultTheme: AgencyTheme = {
 export function createTheme(
   partial: Partial<AgencyTheme> & Pick<AgencyTheme, "name">,
 ): AgencyTheme {
-  return extendTheme(defaultTheme, partial);
+  // Do not inherit Mehbub `modes.dark` by default — resolveTheme derives dark
+  // from the brand's light colors unless the author passes `modes` explicitly.
+  const { modes, ...rest } = partial;
+  const base = extendTheme({ ...defaultTheme, modes: undefined }, rest);
+  return modes ? extendTheme(base, { modes }) : base;
 }
 
 /** Non-mutating deep merge of theme overrides onto a base theme. */
@@ -172,20 +182,52 @@ export function extendTheme(
   return next;
 }
 
+/**
+ * Build a usable dark palette from a brand's light colors.
+ * Keeps the brand accent; derives surfaces/text so dark mode is never stuck on
+ * Mehbub defaults when `theme.modes.dark` is missing or partial.
+ */
+export function deriveDarkModeColors(
+  light: ColorTokens,
+): ColorTokens {
+  return {
+    primary: light.primary,
+    onPrimary: light.onPrimary,
+    accent: light.accent,
+    onAccent: light.onAccent,
+    secondary: light.secondary,
+    onSecondary: light.onSecondary,
+    background: "#0f172a",
+    surface: "#1e293b",
+    text: "#f1f5f9",
+    muted: "#94a3b8",
+    border: "#334155",
+    danger: light.danger ?? "#F87171",
+    success: light.success ?? "#4ADE80",
+  };
+}
+
 export function resolveTheme(
   theme: AgencyTheme,
   mode: ThemeMode = "light",
 ): AgencyTheme {
-  const modeColors = mode === "dark" ? (defaultTheme.modes?.dark ?? {}) : {};
   const brandMode = mode === "dark" ? theme.modes?.dark : undefined;
+  // Prefer brand-authored dark tokens; otherwise derive from this brand's light
+  // palette — never force defaultTheme (Mehbub) dark over a custom brand.
+  const darkColors =
+    mode === "dark"
+      ? {
+          ...deriveDarkModeColors(theme.colors),
+          ...brandMode,
+        }
+      : undefined;
   return {
     ...defaultTheme,
     ...theme,
     colors: {
       ...defaultTheme.colors,
       ...theme.colors,
-      ...modeColors,
-      ...brandMode,
+      ...darkColors,
     },
     modes: theme.modes,
     components: deepMerge(defaultTheme.components ?? {}, theme.components),
@@ -232,21 +274,31 @@ export function themeToCssVariables(
 ): Record<string, string> {
   const resolved = resolveTheme(theme, mode);
   const modeSemantics = mode === "dark" ? semanticTokens.dark : semanticTokens.light;
-  const designStyle = options.designStyle ?? "modern";
-  // Every design style uses cohesive shell surfaces (sidebar/topbar/canvas stay in family).
-  // Modern (Mehbub) also locks the purple accent; other styles keep the brand accent.
+  // Brand palette drives the full studio chrome. Sidebar/topbar stay cohesive
+  // (same elevated surface) while canvas/accent/text follow the active brand.
+  // `options.designStyle` is accepted for API stability; geometry stays preset-owned.
+  const brandAccent = resolved.colors.accent ?? resolved.colors.primary;
+  const brandOnAccent =
+    resolved.colors.onAccent ??
+    resolved.colors.onPrimary ??
+    "#ffffff";
+  const brandSecondary = resolved.colors.secondary ?? resolved.colors.muted;
+  const brandOnSecondary =
+    resolved.colors.onSecondary ?? resolved.colors.text;
   const shellSurfaces = {
-    canvas: modeSemantics.surfaceCanvas,
-    sidebar: modeSemantics.surfaceSidebar,
-    topbar: modeSemantics.surfaceTopbar,
-    card: modeSemantics.surfaceCard,
-    text: modeSemantics.textPrimary,
-    muted: modeSemantics.textMuted,
-    border: modeSemantics.borderSubtle,
-    accent:
-      designStyle === "modern"
-        ? modeSemantics.accentPrimary
-        : resolved.colors.primary,
+    canvas: resolved.colors.background,
+    sidebar: resolved.colors.surface,
+    topbar: resolved.colors.surface,
+    card: resolved.colors.surface,
+    text: resolved.colors.text,
+    muted: resolved.colors.muted,
+    border: resolved.colors.border,
+    accent: resolved.colors.primary,
+    onAccent: resolved.colors.onPrimary,
+    highlight: brandAccent,
+    onHighlight: brandOnAccent,
+    secondary: brandSecondary,
+    onSecondary: brandOnSecondary,
   };
   const variables: Record<string, string> = {
     // Semantic mode tokens
@@ -258,6 +310,8 @@ export function themeToCssVariables(
     "--text-muted": shellSurfaces.muted,
     "--border-subtle": shellSurfaces.border,
     "--accent-primary": shellSurfaces.accent,
+    "--accent-secondary": shellSurfaces.highlight,
+    "--brand-secondary": shellSurfaces.secondary,
     "--glass-blur": semanticTokens.shared.glassBlur,
     "--shadow-card": modeSemantics.shadowCard,
     "--shadow-topbar": modeSemantics.shadowTopbar,
@@ -273,22 +327,20 @@ export function themeToCssVariables(
     "--agency-color-text-muted": shellSurfaces.muted,
     "--agency-color-border-default": shellSurfaces.border,
     "--agency-color-action-primary": shellSurfaces.accent,
-    "--agency-color-action-on-primary":
-      designStyle === "modern"
-        ? mode === "dark"
-          ? modeSemantics.surfaceCanvas
-          : "#ffffff"
-        : resolved.colors.onPrimary,
+    "--agency-color-action-on-primary": shellSurfaces.onAccent,
+    "--agency-color-action-accent": shellSurfaces.highlight,
+    "--agency-color-action-on-accent": shellSurfaces.onHighlight,
+    "--agency-color-action-secondary": shellSurfaces.secondary,
+    "--agency-color-action-on-secondary": shellSurfaces.onSecondary,
     "--agency-color-danger": resolved.colors.danger ?? "#DC2626",
     "--agency-color-success": resolved.colors.success ?? "#16A34A",
     // Deprecated aliases (0.x compatibility window)
     "--agency-color-primary": shellSurfaces.accent,
-    "--agency-color-on-primary":
-      designStyle === "modern"
-        ? mode === "dark"
-          ? modeSemantics.surfaceCanvas
-          : "#ffffff"
-        : resolved.colors.onPrimary,
+    "--agency-color-on-primary": shellSurfaces.onAccent,
+    "--agency-color-accent": shellSurfaces.highlight,
+    "--agency-color-on-accent": shellSurfaces.onHighlight,
+    "--agency-color-secondary": shellSurfaces.secondary,
+    "--agency-color-on-secondary": shellSurfaces.onSecondary,
     "--agency-color-background": shellSurfaces.canvas,
     "--agency-color-surface": shellSurfaces.card,
     "--agency-color-text": shellSurfaces.text,

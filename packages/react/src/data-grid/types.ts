@@ -33,6 +33,7 @@ export type DataGridFeatures = {
 
 export type DataGridDensity = "comfortable" | "compact";
 
+/** @deprecated Prefer `query` + `totalItems` + `onQueryChange`. */
 export type DataGridServerPagination = {
   page: number;
   pageSize: number;
@@ -40,6 +41,20 @@ export type DataGridServerPagination = {
   totalPages: number;
   hasNextPage: boolean;
   hasPreviousPage: boolean;
+};
+
+export type DataGridSort = {
+  columnId: string;
+  direction: "asc" | "desc";
+} | null;
+
+/** Server-first query contract. Parent owns state and fetches rows. */
+export type DataGridQuery = {
+  search: string;
+  sort: DataGridSort;
+  filters: Record<string, string>;
+  page: number;
+  pageSize: number;
 };
 
 export type DataGridProps = {
@@ -55,6 +70,15 @@ export type DataGridProps = {
   sortValues?: Array<Record<string, string | number | null | undefined>>;
   initialPageSize?: number;
   pageSizeOptions?: number[];
+  /**
+   * Controlled server-first query. When set, DataGrid does not client
+   * filter/sort/page — it renders `rows` and reports changes via `onQueryChange`.
+   */
+  query?: DataGridQuery;
+  onQueryChange?: (next: DataGridQuery) => void;
+  /** Total matching items for pagination UI in server (`query`) mode. */
+  totalItems?: number;
+  /** @deprecated Prefer `query` + `totalItems`. */
   serverPagination?: DataGridServerPagination;
   exportFilename?: string;
   toolbar?: ReactNode;
@@ -70,6 +94,7 @@ export type DataGridProps = {
   editHref?: string;
   onEditRow?: (id: string) => void;
   createAction?: import("react").ReactNode;
+  /** @deprecated Prefer `onQueryChange` (page / pageSize). */
   onServerPageChange?: (page: number, pageSize: number) => void;
   linkComponent?:
     | "a"
@@ -82,10 +107,7 @@ export type DataGridProps = {
       }>;
 };
 
-export type SortState = {
-  columnId: string;
-  direction: "asc" | "desc";
-} | null;
+export type SortState = DataGridSort;
 
 export type Panel = "filters" | "columns" | "export" | "more" | null;
 
@@ -104,4 +126,12 @@ export const DEFAULT_FEATURES: Required<DataGridFeatures> = {
   refresh: false,
   view: true,
   edit: true,
+};
+
+export const DEFAULT_QUERY: DataGridQuery = {
+  search: "",
+  sort: null,
+  filters: {},
+  page: 1,
+  pageSize: 10,
 };

@@ -25,6 +25,8 @@ export type AppShellProps = {
   children: React.ReactNode;
   className?: string;
   mainClassName?: string;
+  /** Rendered inside the frame after the topbar (e.g. nav progress bar). */
+  frameExtra?: React.ReactNode;
 };
 
 function isSidebarConfig(
@@ -66,6 +68,7 @@ export function AppShell({
   children,
   className,
   mainClassName,
+  frameExtra,
 }: AppShellProps) {
   const [uncontrolledCollapsed, setUncontrolledCollapsed] =
     useState(defaultCollapsed);
@@ -123,6 +126,7 @@ export function AppShell({
           )
         ) : null}
 
+        {frameExtra}
         <main className={cx("agency-app-shell-main", mainClassName)}>
           {children}
         </main>

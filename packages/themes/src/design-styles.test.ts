@@ -66,12 +66,12 @@ describe("design styles", () => {
     expect(variables["--agency-font-family"]).toBeDefined();
   });
 
-  it("modern keeps fonts while locking Mehbub shell accent", () => {
+  it("modern keeps fonts and brand accent across shell chrome", () => {
     const variables = themeToCssVariables(defaultTheme, "light", {
       designStyle: "modern",
     });
     expect(variables["--agency-font-family"]).toBeDefined();
-    expect(variables["--accent-primary"]).toBe("#5e2dd8");
+    expect(variables["--accent-primary"]).toBe(defaultTheme.colors.primary);
     expect(variables["--surface-topbar"]).toBe(variables["--surface-sidebar"]);
   });
 

@@ -78,11 +78,12 @@
   }
 
   .agency-root[data-design-style] .agency-sidebar-section + .agency-sidebar-section {
-    margin-top: 0.55rem;
+    margin-top: 1rem;
+    padding-top: 0.35rem;
   }
 
   .agency-root[data-design-style] .agency-sidebar-section-label {
-    margin: 0.85rem 0 0.35rem;
+    margin: 0 0 0.45rem;
     padding: 0 0.85rem;
     color: var(--text-muted);
     font-size: 0.6875rem;
@@ -91,17 +92,22 @@
     text-transform: uppercase;
   }
 
+  .agency-root[data-design-style] .agency-sidebar-section .agency-sidebar-nav-list {
+    gap: 0.2rem;
+  }
+
   .agency-root[data-design-style] .agency-nav-item {
-    min-height: 2.35rem;
+    min-height: 2.25rem;
     border-radius: var(--agency-radius-md);
     font-size: 0.8125rem;
     font-weight: 500;
   }
 
   .agency-root[data-design-style] .agency-nav-item-child {
-    padding-inline-start: 1.15rem;
-    min-height: 2.1rem;
+    padding-inline-start: 0.85rem;
+    min-height: 2rem;
     font-size: 0.8125rem;
+    font-weight: 450;
   }
 
   .agency-root[data-design-style] .agency-nav-item-idle {
@@ -109,11 +115,12 @@
   }
 
   .agency-root[data-design-style] .agency-nav-subtree {
-    margin-inline-start: 1.35rem;
-    margin-top: 0.1rem;
-    margin-bottom: 0.25rem;
-    padding-inline-start: 0.65rem;
-    border-inline-start: 1px solid var(--border-subtle);
+    margin-inline-start: 1.15rem;
+    margin-top: 0.15rem;
+    margin-bottom: 0.35rem;
+    padding-inline-start: 0.45rem;
+    border-inline-start: 1px solid
+      color-mix(in srgb, var(--border-subtle) 85%, transparent);
   }
 
   .agency-root[data-design-style] .agency-topbar {
@@ -160,7 +167,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    margin: 0 0 1.25rem;
+    margin: 1rem 0 1.25rem;
     padding: 0.85rem 1.15rem;
     background: var(--surface-card);
     border: 1px solid var(--border-subtle);

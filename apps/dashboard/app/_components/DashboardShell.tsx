@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import {
-  Sidebar,
-  Topbar,
+  AppLayout,
+  NavigationLoadingBar,
+  RouteLoadingOverlay,
   type ShellLinkComponent,
   type ShellLinkProps,
 } from "@dechasaejara/react";
 import { getDashboardCatalog } from "../../lib/catalog";
 import { buildDashboardNavSections } from "../../lib/dashboard-nav";
+import { useDashboardNavigationPending } from "./NavigationLoading";
 import {
   DesignStyleSelect,
   ModeToggle,
@@ -50,75 +52,38 @@ export function DashboardShell({
     () => buildDashboardNavSections(catalog),
     [catalog],
   );
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("agency_sidebar_collapsed");
-    if (stored === "1" || stored === "0") {
-      setCollapsed(stored === "1");
-      return;
-    }
-    setCollapsed(window.matchMedia("(max-width: 1100px)").matches);
-  }, []);
-
-  function toggleCollapsed() {
-    setCollapsed((current) => {
-      const next = !current;
-      window.localStorage.setItem("agency_sidebar_collapsed", next ? "1" : "0");
-      return next;
-    });
-  }
-
-  function handleTopbarSidebarToggle() {
-    if (window.matchMedia("(max-width: 960px)").matches) {
-      setMobileOpen((open) => !open);
-      return;
-    }
-    toggleCollapsed();
-  }
-
-  function expandSidebar() {
-    window.localStorage.setItem("agency_sidebar_collapsed", "0");
-    setCollapsed(false);
-  }
+  const navigationPending = useDashboardNavigationPending();
 
   return (
-    <div className="dashboard-shell agency-studio-shell">
-      <Sidebar
-        pathname={pathname}
-        sections={navSections}
-        collapsed={collapsed}
-        mobileOpen={mobileOpen}
-        onMobileClose={() => setMobileOpen(false)}
-        onToggleCollapse={toggleCollapsed}
-        onRequestExpand={expandSidebar}
-        linkAs={NextShellLink}
-        navAriaLabel="Studio navigation"
-        brand={{
-          product: "Mehbub",
-          title: "Mehbub",
-          href: "/",
-          mark: <span aria-hidden>M</span>,
-        }}
+    <AppLayout
+      className="dashboard-shell"
+      mainClassName="dashboard-main dashboard-route-stage"
+      pathname={pathname}
+      sections={navSections}
+      linkAs={NextShellLink}
+      navAriaLabel="Studio navigation"
+      brand={{
+        product: "Mehbub",
+        title: "Mehbub",
+        href: "/",
+        mark: <span aria-hidden>M</span>,
+      }}
+      topbarLeft={<TopbarSearch />}
+      topbarActions={
+        <div className="topbar-actions">
+          <DesignStyleSelect />
+          <ModeToggle />
+          <TopbarTokensAction />
+          <TopbarAvatar />
+        </div>
+      }
+      frameExtra={<NavigationLoadingBar active={navigationPending} />}
+    >
+      {children}
+      <RouteLoadingOverlay
+        active={navigationPending}
+        label="Loading page…"
       />
-      <div className="agency-studio-frame dashboard-main">
-        <Topbar
-          onToggleSidebar={handleTopbarSidebarToggle}
-          sidebarExpanded={!collapsed}
-          sidebarToggleLabel="Toggle sidebar navigation"
-          left={<TopbarSearch />}
-          actions={
-            <div className="topbar-actions">
-              <DesignStyleSelect />
-              <ModeToggle />
-              <TopbarTokensAction />
-              <TopbarAvatar />
-            </div>
-          }
-        />
-        {children}
-      </div>
-    </div>
+    </AppLayout>
   );
 }

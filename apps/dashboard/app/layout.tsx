@@ -10,6 +10,7 @@ import "@dechasaejara/react/styles/presets/neumorphism.css";
 import "@dechasaejara/react/styles/presets/neobrutalism.css";
 import "@dechasaejara/react/styles/presets/bento.css";
 import "./dashboard.css";
+import { NavigationPendingProvider } from "./_components/NavigationLoading";
 import { DashboardThemeProvider } from "../lib/dashboard-theme-context";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body style={{ margin: 0 }}>
-        <DashboardThemeProvider>{children}</DashboardThemeProvider>
+        <DashboardThemeProvider>
+          <NavigationPendingProvider>{children}</NavigationPendingProvider>
+        </DashboardThemeProvider>
       </body>
     </html>
   );

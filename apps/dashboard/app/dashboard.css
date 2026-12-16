@@ -52,7 +52,11 @@
   color: var(--agency-color-primary);
 }
 .dashboard-main {
+  position: relative;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background:
     radial-gradient(
       680px 260px at 92% 0%,
@@ -60,6 +64,33 @@
       transparent 72%
     ),
     var(--agency-color-background);
+}
+.dashboard-route-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.mehbub-layout-demo-grid {
+  margin-top: 1rem;
+}
+.mehbub-layout-demo-cell {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 5.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--agency-radius-md, 8px);
+  background: color-mix(in srgb, var(--surface-canvas) 92%, var(--accent-primary) 8%);
+}
+.mehbub-layout-demo-code {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  overflow: auto;
+  border-radius: var(--agency-radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 .topbar {
   position: sticky;
@@ -2230,6 +2261,58 @@ td {
 }
 .mehbub-elements {
   width: 100%;
+}
+.mehbub-pages .mehbub-page-stage {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--agency-radius-md, 8px);
+  border: 1px dashed var(--border-subtle);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-canvas) 88%, var(--accent-primary) 12%),
+      var(--surface-canvas)
+    );
+  min-height: 14rem;
+  display: grid;
+  place-items: center;
+}
+.mehbub-pages .mehbub-page-stage--tall {
+  min-height: 18rem;
+}
+.mehbub-status-page {
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+.mehbub-status-page-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+.mehbub-status-page-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.mehbub-status-page-copy {
+  margin: 0 0 0.35rem;
+  max-width: 36ch;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.content-wrap .mehbub-status-page {
+  padding: 3rem 1rem 4rem;
 }
 .mehbub-form-select .mehbub-select-stage {
   width: 100%;

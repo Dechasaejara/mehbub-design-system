@@ -191,9 +191,7 @@ export function DonutChart({
               transform={`rotate(-90 ${size / 2} ${size / 2})`}
               className="agency-donut-segment"
             >
-              <title>
-                {seg.datum.label}: {seg.datum.value} ({seg.pct}%)
-              </title>
+              <title>{`${seg.datum.label}: ${seg.datum.value} (${seg.pct}%)`}</title>
             </circle>
           ))}
         </svg>
@@ -306,8 +304,9 @@ export function Sparkline({
             fill={stroke}
           >
             <title>
-              {labels?.[idx] ? `${labels[idx]}: ` : ""}
-              {p.val}
+              {labels?.[idx] != null
+                ? `${labels[idx]}: ${p.val}`
+                : String(p.val)}
             </title>
           </circle>
         ))}

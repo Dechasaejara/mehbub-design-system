@@ -34,6 +34,37 @@ describe("extendTheme", () => {
 });
 
 describe("theme isolation", () => {
+  it("derives brand dark mode instead of forcing Mehbub dark defaults", () => {
+    const custom = createTheme({
+      name: "Custom Brand",
+      colors: {
+        ...defaultTheme.colors,
+        primary: "#016BC4",
+        background: "#f0f7fc",
+        surface: "#ffffff",
+      },
+    });
+    expect(custom.modes?.dark).toBeUndefined();
+    const dark = resolveTheme(custom, "dark");
+    expect(dark.colors.primary).toBe("#016BC4");
+    expect(dark.colors.background).toBe("#0f172a");
+    expect(dark.colors.surface).toBe("#1e293b");
+    expect(dark.colors.background).not.toBe(
+      defaultTheme.modes?.dark?.background,
+    );
+  });
+
+  it("keeps explicit brand dark overrides", () => {
+    const custom = createTheme({
+      name: "Custom Dark",
+      colors: { ...defaultTheme.colors, primary: "#016BC4" },
+      modes: { dark: { primary: "#4894D5", background: "#0C0D10" } },
+    });
+    const dark = resolveTheme(custom, "dark");
+    expect(dark.colors.primary).toBe("#4894D5");
+    expect(dark.colors.background).toBe("#0C0D10");
+  });
+
   it("resolves two brands independently", () => {
     const alpha = createTheme({
       name: "Alpha",
@@ -57,32 +88,40 @@ describe("theme isolation", () => {
     ).toBe("#222222");
   });
 
-  it("modern (Mehbub) forces cohesive shell surfaces and accent", () => {
+  it("modern applies brand palette across shell surfaces and accent", () => {
     const brand = createTheme({
       name: "Brand Blue",
-      colors: { ...defaultTheme.colors, primary: "#016BC4" },
+      colors: {
+        ...defaultTheme.colors,
+        primary: "#016BC4",
+        background: "#f0f7fc",
+        surface: "#ffffff",
+      },
     });
     const light = themeToCssVariables(brand, "light", {
       designStyle: "modern",
     });
-    const dark = themeToCssVariables(brand, "dark", { designStyle: "modern" });
-    expect(light["--accent-primary"]).toBe("#5e2dd8");
+    expect(light["--accent-primary"]).toBe("#016BC4");
+    expect(light["--agency-color-primary"]).toBe("#016BC4");
+    expect(light["--surface-canvas"]).toBe("#f0f7fc");
     expect(light["--surface-sidebar"]).toBe(light["--surface-topbar"]);
-    expect(dark["--accent-primary"]).toBe("#a78bfa");
-    expect(dark["--surface-sidebar"]).toBe(dark["--surface-topbar"]);
-    expect(dark["--surface-canvas"]).toBe("#22223d");
+    expect(light["--surface-sidebar"]).toBe("#ffffff");
   });
 
-  it("non-modern styles keep brand accent with cohesive shell surfaces", () => {
+  it("every design style keeps brand accent with cohesive shell surfaces", () => {
     const brand = createTheme({
       name: "Brand Blue",
-      colors: { ...defaultTheme.colors, primary: "#016BC4" },
+      colors: {
+        ...defaultTheme.colors,
+        primary: "#016BC4",
+        background: "#f0f7fc",
+      },
     });
-    for (const designStyle of ["flat", "minimalist", "bento"] as const) {
+    for (const designStyle of ["flat", "minimalist", "bento", "modern"] as const) {
       const vars = themeToCssVariables(brand, "light", { designStyle });
       expect(vars["--accent-primary"]).toBe("#016BC4");
       expect(vars["--surface-sidebar"]).toBe(vars["--surface-topbar"]);
-      expect(vars["--surface-canvas"]).toBe("#f3f3f9");
+      expect(vars["--surface-canvas"]).toBe("#f0f7fc");
     }
   });
 

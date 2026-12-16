@@ -21,21 +21,20 @@ describe("theme resolution", () => {
   it("applies a brand dark palette without mutating its light colors", () => {
     const dark = resolveTheme(brand, "dark");
     expect(dark.colors.background).toBe("#101010");
-    expect(dark.colors.primary).toBe(defaultTheme.modes?.dark?.primary);
+    // Brand light primary is kept when dark mode does not override it.
+    expect(dark.colors.primary).toBe("#123456");
     expect(resolveTheme(brand).colors.background).toBe(
       defaultTheme.colors.background,
     );
     expect(brand.colors.background).toBe(defaultTheme.colors.background);
   });
 
-  it("exports scoped CSS variables for spacing and cohesive shell colors", () => {
+  it("exports scoped CSS variables for spacing and brand shell colors", () => {
     const dark = themeToCssVariables(brand, "dark", { designStyle: "flat" });
     const light = themeToCssVariables(brand, "light", { designStyle: "flat" });
-    // Shell surfaces are cohesive semantic tokens for every design style.
-    expect(dark["--agency-color-background"]).toBe("#22223d");
-    expect(light["--agency-color-background"]).toBe("#f3f3f9");
-    // Non-modern styles keep brand accent (light); spacing stays brand-owned.
-    // Geometry/shadows are owned by design-style presets, not theme CSS vars.
+    // Shell surfaces follow the active brand palette (not Mehbub-only semantics).
+    expect(dark["--agency-color-background"]).toBe("#101010");
+    expect(light["--agency-color-background"]).toBe(defaultTheme.colors.background);
     expect(light["--agency-color-action-primary"]).toBe("#123456");
     expect(dark["--agency-space-2"]).toBe("9px");
     expect(dark["--agency-shadow-sm"]).toBeUndefined();

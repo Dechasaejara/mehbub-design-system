@@ -1,4 +1,8 @@
 export { LoadingIndicator, Spinner } from "./loading.js";
+export {
+  NavigationLoadingBar,
+  RouteLoadingOverlay,
+} from "./navigation-loading.js";
 export { AdminEmptyState, PageEmptyState } from "./empty-state.js";
 export {
   AdminStatusBadge,

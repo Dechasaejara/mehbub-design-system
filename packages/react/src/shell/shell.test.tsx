@@ -7,10 +7,10 @@ import { Topbar } from "./Topbar.js";
 import { MEHBUB_SIDEBAR_SECTIONS } from "./nav.js";
 
 describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
-  it("renders Sidebar Mehbub grouped sections, nested collapsible menus, badges, and active state", () => {
+  it("renders Sidebar workspace hubs and active Brand library state", () => {
     render(
       <Sidebar
-        pathname="/components/button"
+        pathname="/"
         brand={{ product: "Mehbub", title: "Design System", href: "/" }}
         collapsed={false}
         onToggleCollapse={() => {}}
@@ -19,23 +19,13 @@ describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
       />,
     );
 
-    for (const heading of [
-      "MAIN",
-      "WIDGETS & MAPS",
-      "ELEMENTS",
-      "FORMS & ICONS",
-      "CHARTS & TABLES",
-    ]) {
-      expect(screen.getByText(heading)).toBeTruthy();
-    }
-    expect(screen.getByText("Dashboards")).toBeTruthy();
+    expect(screen.getByText("WORKSPACE")).toBeTruthy();
+    expect(screen.getByText("Brand library")).toBeTruthy();
+    expect(screen.getByText("Components")).toBeTruthy();
     expect(screen.getByText("Widgets")).toBeTruthy();
-    expect(screen.getByText("Nested Menu")).toBeTruthy();
-    const activeLink = screen.getByRole("link", { name: "Buttons" });
-    expect(activeLink.getAttribute("aria-current")).toBe("page");
-    expect(activeLink.getAttribute("href")).toBe("/components/button");
-    const homeLink = screen.getByRole("link", { name: "Sales" });
-    expect(homeLink.getAttribute("aria-current")).toBeNull();
+    const homeLink = screen.getByRole("link", { name: "Brand library" });
+    expect(homeLink.getAttribute("aria-current")).toBe("page");
+    expect(homeLink.getAttribute("href")).toBe("/");
   });
 
   it("closes Sidebar mobile drawer on Escape key", () => {

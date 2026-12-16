@@ -1,17 +1,25 @@
 import type { AgencyTheme } from "@dechasaejara/themes";
 
+/**
+ * Ministry of Revenues / EGMS palette from the circular seal logo:
+ * cerulean ring `#1D83D4`, gold emblem `#FFB800`, silver `#BAC2CC`.
+ */
 export const EgmsTheme: AgencyTheme = {
   name: "EGMS",
   colors: {
-    primary: "#016BC4",
+    primary: "#1D83D4",
     onPrimary: "#FFFFFF",
-    background: "#FFFFFF",
-    surface: "#F4F8FC",
-    text: "#1A2E3D",
-    muted: "#5C6B78",
-    border: "#C8D4DE",
-    danger: "#DC2626",
-    success: "#16A34A",
+    accent: "#FFB800",
+    onAccent: "#1A1400",
+    secondary: "#BAC2CC",
+    onSecondary: "#12324A",
+    background: "#F3F8FC",
+    surface: "#FFFFFF",
+    text: "#12324A",
+    muted: "#5B7388",
+    border: "#C9D7E4",
+    danger: "#C62828",
+    success: "#2E7D32",
   },
   typography: {
     fontFamily: "Inter, system-ui, sans-serif",
@@ -25,13 +33,17 @@ export const EgmsTheme: AgencyTheme = {
   },
   modes: {
     dark: {
-      primary: "#4894D5",
-      onPrimary: "#FFFFFF",
-      background: "#0C0D10",
-      surface: "#1A1C21",
-      text: "#E8ECF0",
-      muted: "#9AA5B3",
-      border: "#3A424C",
+      primary: "#4BA3E6",
+      onPrimary: "#062033",
+      accent: "#FFC933",
+      onAccent: "#1A1400",
+      secondary: "#8A95A3",
+      onSecondary: "#E8F2FA",
+      background: "#07131F",
+      surface: "#0F2133",
+      text: "#E8F2FA",
+      muted: "#8FA8BD",
+      border: "#243B52",
       danger: "#F87171",
       success: "#4ADE80",
     },
@@ -46,20 +58,20 @@ export const EgmsTheme: AgencyTheme = {
   },
   shadows: {
     sm: {
-      color: "#122018",
+      color: "#12324A",
       offsetX: 0,
       offsetY: 1,
       blur: 3,
       spread: 0,
-      opacity: 0.04,
+      opacity: 0.06,
     },
     md: {
-      color: "#122018",
+      color: "#12324A",
       offsetX: 0,
-      offsetY: 5,
-      blur: 16,
+      offsetY: 6,
+      blur: 18,
       spread: 0,
-      opacity: 0.035,
+      opacity: 0.1,
     },
   },
   components: {
@@ -79,4 +91,5 @@ export const EgmsTheme: AgencyTheme = {
       paddingY: "10px",
     },
   },
+  assets: {},
 };

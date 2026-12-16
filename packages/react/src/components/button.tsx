@@ -114,15 +114,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     } as const;
 
     if (asChild) {
+      // Slot requires a single element child — never pass a `null` sibling.
       return (
         <Comp ref={ref} {...sharedProps}>
-          {children}
           {loading ? (
             <>
+              {children}
               <ButtonSpinner />
               <VisuallyHidden>{resolvedLoadingText}</VisuallyHidden>
             </>
-          ) : null}
+          ) : (
+            children
+          )}
         </Comp>
       );
     }

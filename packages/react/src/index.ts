@@ -209,6 +209,7 @@ export {
   type TopbarUtilitiesProps,
 } from "./shell/Topbar.js";
 export { AppShell, type AppShellProps } from "./shell/AppShell.js";
+export { AppLayout, type AppLayoutProps } from "./shell/AppLayout.js";
 export {
   SidebarNavMenu,
   SidebarNavMenu as StudioNavMenu,
@@ -238,6 +239,7 @@ export {
   EyebrowText,
   PageCanvas,
   PageFrame,
+  WorkspacePage,
   SectionPanel,
   FieldGroup,
   FormGrid,
@@ -258,16 +260,24 @@ export type {
   AccordionProps,
   AccordionVariant,
   AccordionClassNames,
+  WorkspacePageProps,
+  ColSpan,
+  ColStart,
+  LayoutGridGap,
+  LayoutGridProps,
+  GridColProps,
 } from "./layout/index.js";
 
 /**
  * @stable Feature-rich data table (ported from egms-admin DataGrid).
  */
-export { DataGrid, DEFAULT_LABELS } from "./data-grid/index.js";
+export { DataGrid, DEFAULT_LABELS, DEFAULT_QUERY } from "./data-grid/index.js";
 export type {
   DataGridColumn,
   DataGridFeatures,
   DataGridProps,
+  DataGridQuery,
+  DataGridSort,
   DataGridServerPagination,
   DataGridLabels,
 } from "./data-grid/index.js";
@@ -278,6 +288,8 @@ export type {
 export {
   LoadingIndicator,
   Spinner,
+  NavigationLoadingBar,
+  RouteLoadingOverlay,
   AdminEmptyState,
   PageEmptyState,
   AdminStatusBadge,

@@ -9,6 +9,10 @@ import { dropdownMenuSections } from "./modules/dropdown-menu";
 import { progressIndicatorSections } from "./modules/progress-indicator";
 import { tooltipSections } from "./modules/tooltip";
 import { pageFrameSections } from "./modules/page-frame";
+import {
+  layoutGridSections,
+  workspacePageSections,
+} from "./modules/workspace-page";
 import { dataGridSections } from "./modules/data-grid";
 import { adminPageHeaderSections } from "./modules/admin-page-header";
 import { avatarSections } from "./modules/avatar";
@@ -65,6 +69,9 @@ export const componentExampleRegistry: Record<
   Stack: stackSections,
   Inline: inlineSections,
   PageFrame: pageFrameSections,
+  WorkspacePage: workspacePageSections,
+  LayoutGrid: layoutGridSections,
+  GridCol: layoutGridSections,
   DataGrid: dataGridSections,
   AdminPageHeader: adminPageHeaderSections,
   PageListShell: adminPageHeaderSections,
