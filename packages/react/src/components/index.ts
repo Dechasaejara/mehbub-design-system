@@ -42,6 +42,25 @@ export {
   type DateFieldSize,
   type DateFieldClassNames,
 } from "./date-field.js";
+export {
+  CalendarGrid,
+  DatePicker,
+  DateRangePicker,
+  formatDatePickerValue,
+  formatDateRangeValue,
+  parseDatePickerValue,
+  parseDateRangeValue,
+  type CalendarGridProps,
+  type CalendarView,
+  type DateConstraints,
+  type DatePickerClassNames,
+  type DatePickerProps,
+  type DatePickerSize,
+  type DateRange,
+  type DateRangePickerProps,
+  type DateRangePreset,
+  type DisabledDateMatcher,
+} from "./date-picker/index.js";
 export { Avatar, type AvatarProps } from "./avatar.js";
 export {
   Badge,

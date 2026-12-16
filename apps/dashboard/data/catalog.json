@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-16T08:45:17.097Z",
+  "generatedAt": "2026-12-16T13:11:42.814Z",
   "reactVersion": "0.11.0",
-  "componentCount": 42,
+  "componentCount": 44,
   "packageCount": 10,
   "components": [
     {
@@ -588,6 +588,36 @@
       "categoryIcon": "edit"
     },
     {
+      "name": "DatePicker",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.12.0",
+      "description": "Accessible calendar date picker with popover, inline, multi-month, time, and month or year views",
+      "slug": "date-picker",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.11.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "DateRangePicker",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.12.0",
+      "description": "Date range picker with hover preview, presets, and the shared calendar grid",
+      "slug": "date-range-picker",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.11.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
       "name": "BarChart",
       "category": "data-display",
       "maturity": "beta",
@@ -812,6 +842,36 @@
           "since": "0.8.0",
           "description": "Token-styled date input with calendar icon, clear action, and validation states",
           "slug": "date-field",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.11.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "DatePicker",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.12.0",
+          "description": "Accessible calendar date picker with popover, inline, multi-month, time, and month or year views",
+          "slug": "date-picker",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.11.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "DateRangePicker",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.12.0",
+          "description": "Date range picker with hover preview, presets, and the shared calendar grid",
+          "slug": "date-range-picker",
           "package": "@dechasaejara/react",
           "packageVersion": "0.11.0",
           "categoryLabel": "Form controls",

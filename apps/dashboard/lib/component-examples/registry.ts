@@ -24,6 +24,10 @@ import { inlineSections } from "./modules/inline";
 import { textAreaSections } from "./modules/text-area";
 import { selectSections } from "./modules/select";
 import { dateFieldSections } from "./modules/date-field";
+import {
+  datePickerSections,
+  dateRangePickerSections,
+} from "./modules/date-picker";
 import { tabsSections } from "./modules/tabs";
 import { toastSections } from "./modules/toast";
 import { formModalSections } from "./modules/form-modal";
@@ -45,6 +49,8 @@ export const componentExampleRegistry: Record<
   TextArea: textAreaSections,
   Select: selectSections,
   DateField: dateFieldSections,
+  DatePicker: datePickerSections,
+  DateRangePicker: dateRangePickerSections,
   Tabs: tabsSections,
   Toast: toastSections,
   FormModal: formModalSections,

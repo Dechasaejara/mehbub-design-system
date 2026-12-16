@@ -316,6 +316,22 @@
       "description": "Token-styled date input with calendar icon, clear action, and validation states"
     },
     {
+      "name": "DatePicker",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.12.0",
+      "description": "Accessible calendar date picker with popover, inline, multi-month, time, and month or year views"
+    },
+    {
+      "name": "DateRangePicker",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.12.0",
+      "description": "Date range picker with hover preview, presets, and the shared calendar grid"
+    },
+    {
       "name": "BarChart",
       "category": "data-display",
       "maturity": "beta",

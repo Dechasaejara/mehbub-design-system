@@ -28,6 +28,11 @@ const CATEGORY_EXTRAS: Record<string, ShellNavNode[]> = {
       label: "Forms overview",
       href: "/forms",
     },
+    {
+      id: "date-picker-studio",
+      label: "Date picker studio",
+      href: "/forms/date-picker",
+    },
   ],
   overlays: [
     {
