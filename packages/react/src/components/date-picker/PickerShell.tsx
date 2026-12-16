@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { cx } from "@dechasaejara/utils";
 import { useAgencyIntl } from "../../intl/AgencyIntlProvider.js";
@@ -93,7 +99,8 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
       localInputRef.current = node;
       if (typeof inputRef === "function") inputRef(node);
       else if (inputRef) {
-        (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = node;
+        (inputRef as React.MutableRefObject<HTMLInputElement | null>).current =
+          node;
       }
     }
 
@@ -134,7 +141,10 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
           left = Math.max(margin, window.innerWidth - width - margin);
         }
         if (left < margin) left = margin;
-        if (top + height > window.innerHeight - margin && rect.top - height - 6 > margin) {
+        if (
+          top + height > window.innerHeight - margin &&
+          rect.top - height - 6 > margin
+        ) {
           top = rect.top - height - 6;
         }
         panel.style.top = `${Math.round(top)}px`;
@@ -154,7 +164,10 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
       if (!open || inline) return;
       function onPointerDown(event: MouseEvent) {
         const target = event.target as Node;
-        if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) {
+        if (
+          rootRef.current?.contains(target) ||
+          panelRef.current?.contains(target)
+        ) {
           return;
         }
         onOpenChange(false);
@@ -184,7 +197,12 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
 
     function onInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
       if (!canOpen) return;
-      if ((event.key === "ArrowDown" || (event.altKey && event.key === "ArrowDown") || event.key === "Enter") && !open) {
+      if (
+        (event.key === "ArrowDown" ||
+          (event.altKey && event.key === "ArrowDown") ||
+          event.key === "Enter") &&
+        !open
+      ) {
         event.preventDefault();
         onOpenChange(true);
       } else if (event.key === "Escape" && open) {
@@ -250,7 +268,10 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
         data-readonly={readOnly ? "true" : undefined}
       >
         {label ? (
-          <label className={cx("agency-label", classNames?.label)} htmlFor={inline ? undefined : inputId}>
+          <label
+            className={cx("agency-label", classNames?.label)}
+            htmlFor={inline ? undefined : inputId}
+          >
             {label}
           </label>
         ) : null}
@@ -299,7 +320,11 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
               onKeyDown={onInputKeyDown}
               onBlur={(event) => {
                 const next = event.relatedTarget;
-                if (next && (rootRef.current?.contains(next) || panelRef.current?.contains(next))) {
+                if (
+                  next &&
+                  (rootRef.current?.contains(next) ||
+                    panelRef.current?.contains(next))
+                ) {
                   return;
                 }
                 onTextCommit(text);
@@ -331,7 +356,11 @@ export const PickerShell = React.forwardRef<HTMLDivElement, PickerShellProps>(
         {!inline && present && portalEl ? createPortal(panel, portalEl) : null}
 
         {error ? (
-          <span id={errorId} role="alert" className={cx("agency-field-error", classNames?.error)}>
+          <span
+            id={errorId}
+            role="alert"
+            className={cx("agency-field-error", classNames?.error)}
+          >
             {error}
           </span>
         ) : hint ? (

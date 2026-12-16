@@ -18,7 +18,11 @@ import {
 const INITIAL = new Date(2026, 11, 16);
 const BLOCKED = new Date(2026, 11, 25);
 
-function readoutDate(value: Date | null, withTime = false, view?: "day" | "month" | "year") {
+function readoutDate(
+  value: Date | null,
+  withTime = false,
+  view?: "day" | "month" | "year",
+) {
   const text = formatDatePickerValue(value, { withTime, view });
   return text || "None";
 }
@@ -63,11 +67,18 @@ function VariantCard({
           Selected: {readout}
         </p>
         <div>
-          <Button type="button" size="sm" variant="secondary" onClick={() => void toggleCode()}>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => void toggleCode()}
+          >
             {showCode ? (copied ? "Copied JSX" : "Hide JSX") : "Copy JSX"}
           </Button>
         </div>
-        {showCode ? <pre className="mehbub-layout-demo-code">{code}</pre> : null}
+        {showCode ? (
+          <pre className="mehbub-layout-demo-code">{code}</pre>
+        ) : null}
       </Stack>
     </Card>
   );
@@ -110,7 +121,12 @@ function InlineVariant() {
       code={code}
       readout={readoutDate(value)}
     >
-      <DatePicker inline label="Booking" value={value} onValueChange={setValue} />
+      <DatePicker
+        inline
+        label="Booking"
+        value={value}
+        onValueChange={setValue}
+      />
     </VariantCard>
   );
 }
@@ -130,7 +146,12 @@ function MultiMonthVariant() {
       code={code}
       readout={readoutDate(value)}
     >
-      <DatePicker label="Travel date" monthsToShow={2} value={value} onValueChange={setValue} />
+      <DatePicker
+        label="Travel date"
+        monthsToShow={2}
+        value={value}
+        onValueChange={setValue}
+      />
     </VariantCard>
   );
 }
@@ -161,7 +182,9 @@ function RangeVariant() {
 }
 
 function DateTimeVariant() {
-  const [value, setValue] = useState<Date | null>(new Date(2026, 11, 16, 9, 30));
+  const [value, setValue] = useState<Date | null>(
+    new Date(2026, 11, 16, 9, 30),
+  );
   const code = `<DatePicker
   label="Appointment"
   showTimeSelect
@@ -175,7 +198,12 @@ function DateTimeVariant() {
       code={code}
       readout={readoutDate(value, true)}
     >
-      <DatePicker label="Appointment" showTimeSelect value={value} onValueChange={setValue} />
+      <DatePicker
+        label="Appointment"
+        showTimeSelect
+        value={value}
+        onValueChange={setValue}
+      />
     </VariantCard>
   );
 }
@@ -192,8 +220,18 @@ function MonthYearVariant() {
       code={code}
       readout={`${readoutDate(month, false, "month")} · ${readoutDate(year, false, "year")}`}
     >
-      <DatePicker view="month" label="Fiscal month" value={month} onValueChange={setMonth} />
-      <DatePicker view="year" label="Fiscal year" value={year} onValueChange={setYear} />
+      <DatePicker
+        view="month"
+        label="Fiscal month"
+        value={month}
+        onValueChange={setMonth}
+      />
+      <DatePicker
+        view="year"
+        label="Fiscal year"
+        value={year}
+        onValueChange={setYear}
+      />
     </VariantCard>
   );
 }

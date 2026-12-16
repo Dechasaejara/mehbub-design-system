@@ -164,7 +164,10 @@ export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
         return;
       }
       const parsed = parseDatePickerValue(text, view);
-      if (!parsed || isDateDisabled(parsed, constraints, { byTime: includeTime })) {
+      if (
+        !parsed ||
+        isDateDisabled(parsed, constraints, { byTime: includeTime })
+      ) {
         setDraft(
           formatDatePickerValue(isValidDate(selected) ? selected : null, {
             view,

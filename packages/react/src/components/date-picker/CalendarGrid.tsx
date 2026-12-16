@@ -57,7 +57,11 @@ export type CalendarGridProps = {
   className?: string;
 };
 
-function shiftVisible(month: Date, view: CalendarView, direction: -1 | 1): Date {
+function shiftVisible(
+  month: Date,
+  view: CalendarView,
+  direction: -1 | 1,
+): Date {
   if (view === "day") return addMonths(month, direction);
   if (view === "month") return addMonths(month, direction * 12);
   return addMonths(month, direction * 12 * 10);
@@ -96,13 +100,17 @@ export function CalendarGrid({
   );
   const weekdays = weekdayLabels(locale, weekStartsOn);
   const previewEnd =
-    isValidDate(rangeStart) && !isValidDate(rangeEnd) && isValidDate(previewDate)
+    isValidDate(rangeStart) &&
+    !isValidDate(rangeEnd) &&
+    isValidDate(previewDate)
       ? previewDate
       : null;
 
   useLayoutEffect(() => {
     if (!autoFocus) return;
-    const node = rootRef.current?.querySelector<HTMLElement>("[data-active='true']");
+    const node = rootRef.current?.querySelector<HTMLElement>(
+      "[data-active='true']",
+    );
     node?.focus();
   }, [autoFocus, view, activeDate, visibleMonth]);
 
@@ -279,9 +287,17 @@ function MonthPane({
         ? String(month.getFullYear())
         : heading;
   const previousLabel =
-    view === "day" ? "Previous month" : view === "month" ? "Previous year" : "Previous decade";
+    view === "day"
+      ? "Previous month"
+      : view === "month"
+        ? "Previous year"
+        : "Previous decade";
   const nextLabel =
-    view === "day" ? "Next month" : view === "month" ? "Next year" : "Next decade";
+    view === "day"
+      ? "Next month"
+      : view === "month"
+        ? "Next year"
+        : "Next decade";
 
   return (
     <section className="agency-datepicker-month">
@@ -332,13 +348,21 @@ function MonthPane({
         >
           <div role="row" className="agency-datepicker-weekdays">
             {weekdays.map((label) => (
-              <div role="columnheader" key={label} className="agency-datepicker-weekday">
+              <div
+                role="columnheader"
+                key={label}
+                className="agency-datepicker-weekday"
+              >
                 {label}
               </div>
             ))}
           </div>
           {chunk(buildMonthGrid(month, weekStartsOn), 7).map((week) => (
-            <div role="row" key={week[0] ? isoDate(week[0]) : "empty"} className="agency-datepicker-week">
+            <div
+              role="row"
+              key={week[0] ? isoDate(week[0]) : "empty"}
+              className="agency-datepicker-week"
+            >
               {week.map((day) => {
                 const outside = !isSameMonth(day, month);
                 if (outside && monthsToShow > 1) {
@@ -424,7 +448,9 @@ function MonthPane({
               label: String(year),
               ariaLabel: String(year),
               disabled,
-              selected: isValidDate(selectedDate) && selectedDate.getFullYear() === year,
+              selected:
+                isValidDate(selectedDate) &&
+                selectedDate.getFullYear() === year,
               active: activeDate.getFullYear() === year,
               today: new Date().getFullYear() === year,
               onSelect: () => {
@@ -538,9 +564,11 @@ function ChooserGrid({
     const current = items.findIndex((item) => item.active);
     if (current < 0) return;
     let next = current;
-    if (event.key === "ArrowRight") next = Math.min(items.length - 1, current + 1);
+    if (event.key === "ArrowRight")
+      next = Math.min(items.length - 1, current + 1);
     else if (event.key === "ArrowLeft") next = Math.max(0, current - 1);
-    else if (event.key === "ArrowDown") next = Math.min(items.length - 1, current + columns);
+    else if (event.key === "ArrowDown")
+      next = Math.min(items.length - 1, current + columns);
     else if (event.key === "ArrowUp") next = Math.max(0, current - columns);
     else return;
     event.preventDefault();
@@ -556,7 +584,11 @@ function ChooserGrid({
       onKeyDown={onKeyDown}
     >
       {chunk(items, 3).map((row) => (
-        <div role="row" key={row.map((item) => item.id).join("-")} className="agency-datepicker-week">
+        <div
+          role="row"
+          key={row.map((item) => item.id).join("-")}
+          className="agency-datepicker-week"
+        >
           {row.map((item) => (
             <button
               key={item.id}
@@ -567,7 +599,8 @@ function ChooserGrid({
                 "agency-datepicker-choice",
                 item.today && "agency-datepicker-day--today",
                 item.selected && "agency-datepicker-day--selected",
-                (item.disabled || readOnly) && "agency-datepicker-day--disabled",
+                (item.disabled || readOnly) &&
+                  "agency-datepicker-day--disabled",
               )}
               data-active={item.active ? "true" : undefined}
               tabIndex={item.active ? 0 : -1}
@@ -604,7 +637,9 @@ function TimeColumn({
   const slots = timeSlots(step);
 
   useLayoutEffect(() => {
-    const current = listRef.current?.querySelector<HTMLElement>("[aria-selected='true']");
+    const current = listRef.current?.querySelector<HTMLElement>(
+      "[aria-selected='true']",
+    );
     current?.scrollIntoView?.({ block: "center" });
   }, [selected, step]);
 

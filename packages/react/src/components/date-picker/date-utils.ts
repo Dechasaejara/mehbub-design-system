@@ -199,13 +199,19 @@ export function isBetweenDays(date: Date, start: Date, end: Date): boolean {
   return time > from && time < to;
 }
 
-export function orderedRange(start: Date, end: Date): { start: Date; end: Date } {
+export function orderedRange(
+  start: Date,
+  end: Date,
+): { start: Date; end: Date } {
   return compareDay(end, start) < 0
     ? { start: startOfDay(end), end: startOfDay(start) }
     : { start: startOfDay(start), end: startOfDay(end) };
 }
 
-function matchesDisabledList(date: Date, matcher: DisabledDateMatcher): boolean {
+function matchesDisabledList(
+  date: Date,
+  matcher: DisabledDateMatcher,
+): boolean {
   if (Array.isArray(matcher)) {
     return matcher.some((item) => isValidDate(item) && isSameDay(item, date));
   }
@@ -226,10 +232,16 @@ export function isDateDisabled(
     }
   } else {
     const day = startOfDay(date).getTime();
-    if (constraints.minDate && day < startOfDay(constraints.minDate).getTime()) {
+    if (
+      constraints.minDate &&
+      day < startOfDay(constraints.minDate).getTime()
+    ) {
       return true;
     }
-    if (constraints.maxDate && day > startOfDay(constraints.maxDate).getTime()) {
+    if (
+      constraints.maxDate &&
+      day > startOfDay(constraints.maxDate).getTime()
+    ) {
       return true;
     }
   }
@@ -244,7 +256,8 @@ export function isMonthDisabled(
   const start = startOfMonth(month);
   const end = endOfMonth(month);
   if (constraints.minDate && end < startOfDay(constraints.minDate)) return true;
-  if (constraints.maxDate && start > startOfDay(constraints.maxDate)) return true;
+  if (constraints.maxDate && start > startOfDay(constraints.maxDate))
+    return true;
   if (!constraints.disabledDates) return false;
   for (let day = 1; day <= end.getDate(); day += 1) {
     const cursor = new Date(start.getFullYear(), start.getMonth(), day);
@@ -260,7 +273,8 @@ export function isYearDisabled(
   const start = new Date(year, 0, 1);
   const end = new Date(year, 11, 31);
   if (constraints.minDate && end < startOfDay(constraints.minDate)) return true;
-  if (constraints.maxDate && start > startOfDay(constraints.maxDate)) return true;
+  if (constraints.maxDate && start > startOfDay(constraints.maxDate))
+    return true;
   if (!constraints.disabledDates) return false;
   for (let month = 0; month < 12; month += 1) {
     if (!isMonthDisabled(new Date(year, month, 1), constraints)) return false;
@@ -292,10 +306,15 @@ export function weekdayLabels(locale: string, weekStartsOn: 0 | 1): string[] {
   );
 }
 
-export function monthLabel(date: Date, locale: string, width: "long" | "short" = "long"): string {
-  return new Intl.DateTimeFormat(locale, { month: width, year: "numeric" }).format(
-    date,
-  );
+export function monthLabel(
+  date: Date,
+  locale: string,
+  width: "long" | "short" = "long",
+): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: width,
+    year: "numeric",
+  }).format(date);
 }
 
 export function monthNames(locale: string): string[] {
@@ -335,7 +354,8 @@ export function hiddenDateValue(
 ): string {
   if (!isValidDate(date)) return "";
   if (view === "year") return String(date.getFullYear());
-  if (view === "month") return `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
+  if (view === "month")
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
   if (withTime) {
     return `${isoDate(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
   }

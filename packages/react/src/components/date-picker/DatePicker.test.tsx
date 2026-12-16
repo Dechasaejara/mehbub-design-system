@@ -18,13 +18,17 @@ describe("date picker utilities", () => {
   it("formats and parses MM/DD/YYYY without shifting the day", () => {
     const date = new Date(2026, 11, 16, 15, 45);
     expect(formatDatePickerValue(date)).toBe("12/16/2026");
-    expect(formatDatePickerValue(date, { withTime: true })).toBe("12/16/2026 03:45 PM");
+    expect(formatDatePickerValue(date, { withTime: true })).toBe(
+      "12/16/2026 03:45 PM",
+    );
     expect(parseDatePickerValue("12/16/2026")?.getDate()).toBe(16);
     expect(parseDatePickerValue("02/31/2026")).toBeNull();
     expect(parseDatePickerValue("2026", "year")?.getFullYear()).toBe(2026);
-    expect(isDateDisabled(new Date(2026, 11, 1), { minDate: new Date(2026, 11, 10) })).toBe(
-      true,
-    );
+    expect(
+      isDateDisabled(new Date(2026, 11, 1), {
+        minDate: new Date(2026, 11, 10),
+      }),
+    ).toBe(true);
   });
 
   it("builds a Sunday-start grid for December 2026", () => {
@@ -32,7 +36,11 @@ describe("date picker utilities", () => {
     expect(days).toHaveLength(42);
     expect(days[0]?.getMonth()).toBe(10);
     expect(days[0]?.getDate()).toBe(29);
-    expect(days.find((day) => day.getMonth() === 11 && day.getDate() === 1)?.getDay()).toBe(2);
+    expect(
+      days
+        .find((day) => day.getMonth() === 11 && day.getDate() === 1)
+        ?.getDay(),
+    ).toBe(2);
   });
 });
 
@@ -49,7 +57,9 @@ describe("DatePicker", () => {
     );
 
     fireEvent.click(screen.getByRole("textbox", { name: "Start date" }));
-    fireEvent.click(screen.getByRole("gridcell", { name: /December 18, 2026/ }));
+    fireEvent.click(
+      screen.getByRole("gridcell", { name: /December 18, 2026/ }),
+    );
 
     const next = onValueChange.mock.calls.at(-1)?.[0] as Date;
     expect(next.getFullYear()).toBe(2026);
@@ -82,7 +92,9 @@ describe("DatePicker", () => {
     fireEvent.click(blocked);
     expect(onValueChange).not.toHaveBeenCalled();
     fireEvent.keyDown(blocked, { key: "ArrowRight" });
-    fireEvent.click(screen.getByRole("gridcell", { name: /December 18, 2026/ }));
+    fireEvent.click(
+      screen.getByRole("gridcell", { name: /December 18, 2026/ }),
+    );
     expect((onValueChange.mock.calls.at(-1)?.[0] as Date).getDate()).toBe(18);
   });
 
@@ -90,7 +102,13 @@ describe("DatePicker", () => {
     function Harness() {
       const [value, setValue] = useState<Date | null>(new Date(2026, 11, 16));
       return (
-        <DatePicker label="Start date" locale="en-US" value={value} onValueChange={setValue} clearable />
+        <DatePicker
+          label="Start date"
+          locale="en-US"
+          value={value}
+          onValueChange={setValue}
+          clearable
+        />
       );
     }
     withProvider(<Harness />);
@@ -104,14 +122,18 @@ describe("DatePicker", () => {
 
   it("renders an inline month grid without a text field", () => {
     withProvider(
-      <DatePicker inline locale="en-US" label="Booking" defaultValue={new Date(2026, 11, 16)} />,
+      <DatePicker
+        inline
+        locale="en-US"
+        label="Booking"
+        defaultValue={new Date(2026, 11, 16)}
+      />,
     );
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.getByRole("grid", { name: /December 2026/ })).toBeTruthy();
-    expect(screen.getByRole("gridcell", { name: /December 16, 2026/ })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(
+      screen.getByRole("gridcell", { name: /December 16, 2026/ }),
+    ).toHaveAttribute("aria-selected", "true");
   });
 
   it("selects a month and a year from dedicated views", () => {
@@ -119,8 +141,20 @@ describe("DatePicker", () => {
     const onYear = vi.fn();
     withProvider(
       <div>
-        <DatePicker view="month" locale="en-US" label="Fiscal month" onValueChange={onMonth} value={new Date(2026, 5, 1)} />
-        <DatePicker view="year" locale="en-US" label="Fiscal year" onValueChange={onYear} value={new Date(2026, 0, 1)} />
+        <DatePicker
+          view="month"
+          locale="en-US"
+          label="Fiscal month"
+          onValueChange={onMonth}
+          value={new Date(2026, 5, 1)}
+        />
+        <DatePicker
+          view="year"
+          locale="en-US"
+          label="Fiscal year"
+          onValueChange={onYear}
+          value={new Date(2026, 0, 1)}
+        />
       </div>,
     );
     fireEvent.click(screen.getByRole("textbox", { name: "Fiscal month" }));
@@ -173,21 +207,33 @@ describe("DateRangePicker", () => {
     }
     withProvider(<Harness />);
     fireEvent.click(screen.getByRole("textbox", { name: "Reporting period" }));
-    fireEvent.click(screen.getByRole("gridcell", { name: "December 10, 2026" }));
-    const started = onValueChange.mock.calls.at(-1)?.[0] as { start: Date; end: Date | null };
+    fireEvent.click(
+      screen.getByRole("gridcell", { name: "December 10, 2026" }),
+    );
+    const started = onValueChange.mock.calls.at(-1)?.[0] as {
+      start: Date;
+      end: Date | null;
+    };
     expect(started.start.getDate()).toBe(10);
     expect(started.end).toBeNull();
-    fireEvent.click(screen.getByRole("gridcell", { name: "December 12, 2026" }));
-    const finished = onValueChange.mock.calls.at(-1)?.[0] as { start: Date; end: Date };
+    fireEvent.click(
+      screen.getByRole("gridcell", { name: "December 12, 2026" }),
+    );
+    const finished = onValueChange.mock.calls.at(-1)?.[0] as {
+      start: Date;
+      end: Date;
+    };
     expect(finished.start.getDate()).toBe(10);
     expect(finished.end.getDate()).toBe(12);
 
     fireEvent.click(screen.getByRole("textbox", { name: "Reporting period" }));
     fireEvent.click(screen.getByRole("button", { name: "Today" }));
-    const preset = onValueChange.mock.calls.at(-1)?.[0] as { start: Date; end: Date };
+    const preset = onValueChange.mock.calls.at(-1)?.[0] as {
+      start: Date;
+      end: Date;
+    };
     expect(preset.start.getFullYear()).toBe(preset.end.getFullYear());
     expect(preset.start.getMonth()).toBe(preset.end.getMonth());
     expect(preset.start.getDate()).toBe(preset.end.getDate());
   });
 });
-
