@@ -1,5 +1,13 @@
 # @dechasaejara/themes
 
+## 0.4.1
+
+### Patch Changes
+
+- 5820035: Mehbub Modals & Closes studio; Dialog closeOnEscape/scrollable/hideCloseButton; rename Volgh branding/API to Mehbub (MEHBUB_SIDEBAR_SECTIONS).
+- Updated dependencies [5820035]
+  - @dechasaejara/tokens@0.3.1
+
 ## 0.4.0
 
 ### Minor Changes
