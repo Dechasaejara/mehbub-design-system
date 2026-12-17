@@ -19,6 +19,11 @@ describe("egms layout primitives", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Email required");
   });
 
+  it("hides FormErrors when messages are empty", () => {
+    const { container } = wrap(<FormErrors title="Invalid" messages={[]} />);
+    expect(container.querySelector(".agency-form-errors")).toBeNull();
+  });
+
   it("renders AdminPageHeader with status", () => {
     wrap(
       <AdminPageHeader

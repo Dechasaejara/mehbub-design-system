@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.12.1
+
+### Patch Changes
+
+- Portal Select/Combobox menus into the nearest dialog or agency-root with fixed positioning so menus are not clipped under modal overflow or stacked form fields.
+
 ## 0.12.0
 
 ### Minor Changes

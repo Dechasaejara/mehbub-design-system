@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { createPortal } from "react-dom";
 import { cx } from "@dechasaejara/utils";
 import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 
@@ -49,6 +50,21 @@ export type SelectProps = {
   classNames?: SelectClassNames;
 };
 
+type PopoverCoords = {
+  top: number;
+  left: number;
+  width: number;
+};
+
+function resolvePortalHost(trigger: HTMLElement | null): HTMLElement | null {
+  if (typeof document === "undefined") return null;
+  return (
+    trigger?.closest("dialog") ??
+    document.querySelector<HTMLElement>(".agency-root") ??
+    document.body
+  );
+}
+
 export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
   function Select(
     {
@@ -88,8 +104,13 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     const [open, setOpen] = React.useState(false);
     const [query, setQuery] = React.useState("");
     const [activeIndex, setActiveIndex] = React.useState<number>(-1);
+    const [coords, setCoords] = React.useState<PopoverCoords | null>(null);
+    const [portalHost, setPortalHost] = React.useState<HTMLElement | null>(
+      null,
+    );
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const popoverRef = React.useRef<HTMLDivElement | null>(null);
     const searchRef = React.useRef<HTMLInputElement | null>(null);
     const triggerRef = React.useRef<HTMLButtonElement | null>(null);
     React.useImperativeHandle(
@@ -120,13 +141,45 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       [value, onValueChange],
     );
 
+    const updateCoords = React.useCallback(() => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      setCoords({
+        top: rect.bottom + 4,
+        left: rect.left,
+        width: rect.width,
+      });
+      setPortalHost(resolvePortalHost(trigger));
+    }, []);
+
+    React.useEffect(() => {
+      if (!open) {
+        setCoords(null);
+        return;
+      }
+      updateCoords();
+      const onReposition = () => updateCoords();
+      window.addEventListener("resize", onReposition);
+      document.addEventListener("scroll", onReposition, true);
+      return () => {
+        window.removeEventListener("resize", onReposition);
+        document.removeEventListener("scroll", onReposition, true);
+      };
+    }, [open, updateCoords]);
+
     React.useEffect(() => {
       if (!open) return;
       const onPointerDown = (event: MouseEvent) => {
-        if (!rootRef.current?.contains(event.target as Node)) {
-          setOpen(false);
-          setQuery("");
+        const target = event.target as Node;
+        if (
+          rootRef.current?.contains(target) ||
+          popoverRef.current?.contains(target)
+        ) {
+          return;
         }
+        setOpen(false);
+        setQuery("");
       };
       document.addEventListener("mousedown", onPointerDown);
       return () => document.removeEventListener("mousedown", onPointerDown);
@@ -142,7 +195,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
         );
         setActiveIndex(idx >= 0 ? idx : filtered.findIndex((o) => !o.disabled));
       }
-    }, [open, searchable]);
+    }, [open, searchable, filtered, current]);
 
     const moveActive = (delta: number) => {
       if (filtered.length === 0) return;
@@ -198,6 +251,113 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
 
     const isInvalid = Boolean(error);
     const describedBy = error ? errorId : hint ? hintId : undefined;
+
+    const popover =
+      open && coords && portalHost
+        ? createPortal(
+            <div
+              ref={popoverRef}
+              className={cx(
+                "agency-select-popover",
+                "agency-select-popover--portal",
+                classNames?.popover,
+              )}
+              style={{
+                top: coords.top,
+                left: coords.left,
+                width: coords.width,
+              }}
+            >
+              {searchable ? (
+                <div className="agency-select-search-wrap">
+                  <input
+                    ref={searchRef}
+                    type="search"
+                    className={cx("agency-select-search", classNames?.search)}
+                    value={query}
+                    placeholder={
+                      searchPlaceholder ?? intl.t("common.searchOptions")
+                    }
+                    aria-label={
+                      searchPlaceholder ?? intl.t("common.searchOptions")
+                    }
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setActiveIndex(0);
+                    }}
+                  />
+                </div>
+              ) : null}
+              <div
+                id={listboxId}
+                role="listbox"
+                aria-labelledby={label ? labelId : undefined}
+                className={cx("agency-select-listbox", classNames?.listbox)}
+              >
+                {filtered.length === 0 ? (
+                  <div className="agency-select-empty">
+                    {emptyText ?? intl.t("common.noOptions")}
+                  </div>
+                ) : (
+                  filtered.map((opt, index) => {
+                    const isSelected = opt.value === current;
+                    const isActive = index === activeIndex;
+                    return (
+                      <div
+                        key={opt.value}
+                        role="option"
+                        aria-selected={isSelected}
+                        aria-disabled={opt.disabled ? true : undefined}
+                        className={cx(
+                          "agency-select-option",
+                          isSelected && "agency-select-option--selected",
+                          isActive && "agency-select-option--active",
+                          opt.disabled && "agency-select-option--disabled",
+                          classNames?.option,
+                        )}
+                        onMouseEnter={() =>
+                          !opt.disabled && setActiveIndex(index)
+                        }
+                        onMouseDown={(event) => {
+                          event.preventDefault();
+                          if (!opt.disabled) selectValue(opt.value);
+                        }}
+                      >
+                        <span className="agency-select-option-copy">
+                          <span className="agency-select-option-label">
+                            {opt.label}
+                          </span>
+                          {opt.description ? (
+                            <span className="agency-select-option-description">
+                              {opt.description}
+                            </span>
+                          ) : null}
+                        </span>
+                        {isSelected ? (
+                          <svg
+                            className="agency-select-check"
+                            viewBox="0 0 16 16"
+                            width="14"
+                            height="14"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                          </svg>
+                        ) : null}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>,
+            portalHost,
+          )
+        : null;
 
     return (
       <div
@@ -310,97 +470,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
               </svg>
             </span>
           </button>
-
-          {open ? (
-            <div className={cx("agency-select-popover", classNames?.popover)}>
-              {searchable ? (
-                <div className="agency-select-search-wrap">
-                  <input
-                    ref={searchRef}
-                    type="search"
-                    className={cx("agency-select-search", classNames?.search)}
-                    value={query}
-                    placeholder={
-                      searchPlaceholder ?? intl.t("common.searchOptions")
-                    }
-                    aria-label={
-                      searchPlaceholder ?? intl.t("common.searchOptions")
-                    }
-                    onChange={(event) => {
-                      setQuery(event.target.value);
-                      setActiveIndex(0);
-                    }}
-                  />
-                </div>
-              ) : null}
-              <div
-                id={listboxId}
-                role="listbox"
-                aria-labelledby={label ? labelId : undefined}
-                className={cx("agency-select-listbox", classNames?.listbox)}
-              >
-                {filtered.length === 0 ? (
-                  <div className="agency-select-empty">
-                    {emptyText ?? intl.t("common.noOptions")}
-                  </div>
-                ) : (
-                  filtered.map((opt, index) => {
-                    const isSelected = opt.value === current;
-                    const isActive = index === activeIndex;
-                    return (
-                      <div
-                        key={opt.value}
-                        role="option"
-                        aria-selected={isSelected}
-                        aria-disabled={opt.disabled ? true : undefined}
-                        className={cx(
-                          "agency-select-option",
-                          isSelected && "agency-select-option--selected",
-                          isActive && "agency-select-option--active",
-                          opt.disabled && "agency-select-option--disabled",
-                          classNames?.option,
-                        )}
-                        onMouseEnter={() =>
-                          !opt.disabled && setActiveIndex(index)
-                        }
-                        onMouseDown={(event) => {
-                          event.preventDefault();
-                          if (!opt.disabled) selectValue(opt.value);
-                        }}
-                      >
-                        <span className="agency-select-option-copy">
-                          <span className="agency-select-option-label">
-                            {opt.label}
-                          </span>
-                          {opt.description ? (
-                            <span className="agency-select-option-description">
-                              {opt.description}
-                            </span>
-                          ) : null}
-                        </span>
-                        {isSelected ? (
-                          <svg
-                            className="agency-select-check"
-                            viewBox="0 0 16 16"
-                            width="14"
-                            height="14"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M3.5 8.5 6.5 11.5 12.5 5" />
-                          </svg>
-                        ) : null}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          ) : null}
+          {popover}
         </div>
         {error ? (
           <span

@@ -6208,12 +6208,18 @@
     right: 0;
     border: 1px solid var(--agency-color-border);
     border-radius: var(--agency-radius-md, 10px);
-    background: var(--agency-color-background);
+    background: var(--agency-color-surface, var(--agency-color-background));
     box-shadow: var(
       --agency-shadow-lg,
       0 12px 30px color-mix(in srgb, var(--text-primary) 14%, transparent)
     );
     overflow: hidden;
+  }
+  /* Portaled into dialog / agency-root so overflow parents cannot clip menus. */
+  .agency-select-popover--portal {
+    position: fixed;
+    right: auto;
+    z-index: 2147483646;
   }
   .agency-select-search-wrap {
     padding: 0.45rem;
