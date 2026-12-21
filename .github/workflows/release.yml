@@ -65,7 +65,7 @@ jobs:
         with:
           version: 9.15.4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         with:
           node-version: 22
