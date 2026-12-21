@@ -190,9 +190,7 @@ export function extendTheme(
  * Keeps the brand accent; derives surfaces/text so dark mode is never stuck on
  * Mehbub defaults when `theme.modes.dark` is missing or partial.
  */
-export function deriveDarkModeColors(
-  light: ColorTokens,
-): ColorTokens {
+export function deriveDarkModeColors(light: ColorTokens): ColorTokens {
   return {
     primary: light.primary,
     onPrimary: light.onPrimary,
@@ -277,18 +275,16 @@ export function themeToCssVariables(
   options: ThemeCssVariableOptions = {},
 ): Record<string, string> {
   const resolved = resolveTheme(theme, mode);
-  const modeSemantics = mode === "dark" ? semanticTokens.dark : semanticTokens.light;
+  const modeSemantics =
+    mode === "dark" ? semanticTokens.dark : semanticTokens.light;
   // Brand palette drives the full studio chrome. Sidebar/topbar stay cohesive
   // (same elevated surface) while canvas/accent/text follow the active brand.
   // `options.designStyle` is accepted for API stability; geometry stays preset-owned.
   const brandAccent = resolved.colors.accent ?? resolved.colors.primary;
   const brandOnAccent =
-    resolved.colors.onAccent ??
-    resolved.colors.onPrimary ??
-    "#ffffff";
+    resolved.colors.onAccent ?? resolved.colors.onPrimary ?? "#ffffff";
   const brandSecondary = resolved.colors.secondary ?? resolved.colors.muted;
-  const brandOnSecondary =
-    resolved.colors.onSecondary ?? resolved.colors.text;
+  const brandOnSecondary = resolved.colors.onSecondary ?? resolved.colors.text;
   const shellSurfaces = {
     canvas: resolved.colors.background,
     sidebar: resolved.colors.surface,
@@ -321,9 +317,12 @@ export function themeToCssVariables(
     "--shadow-topbar": modeSemantics.shadowTopbar,
     "--text-micro-label": semanticTokens.shared.textMicroLabel.shorthand,
     "--text-micro-label-size": semanticTokens.shared.textMicroLabel.fontSize,
-    "--text-micro-label-tracking": semanticTokens.shared.textMicroLabel.letterSpacing,
-    "--text-micro-label-weight": semanticTokens.shared.textMicroLabel.fontWeight,
-    "--text-micro-label-transform": semanticTokens.shared.textMicroLabel.textTransform,
+    "--text-micro-label-tracking":
+      semanticTokens.shared.textMicroLabel.letterSpacing,
+    "--text-micro-label-weight":
+      semanticTokens.shared.textMicroLabel.fontWeight,
+    "--text-micro-label-transform":
+      semanticTokens.shared.textMicroLabel.textTransform,
     // Semantic (preferred)
     "--agency-color-bg-background": shellSurfaces.canvas,
     "--agency-color-bg-surface": shellSurfaces.card,

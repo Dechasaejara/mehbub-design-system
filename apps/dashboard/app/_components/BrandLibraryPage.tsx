@@ -67,11 +67,11 @@ const FONT_OPTIONS = [
     label: "DM Sans",
   },
   {
-    value: 'Geist, Inter, -apple-system, sans-serif',
+    value: "Geist, Inter, -apple-system, sans-serif",
     label: "Geist",
   },
   {
-    value: 'Sora, Inter, -apple-system, sans-serif',
+    value: "Sora, Inter, -apple-system, sans-serif",
     label: "Sora",
   },
   {
@@ -79,11 +79,12 @@ const FONT_OPTIONS = [
     label: "IBM Plex Sans",
   },
   {
-    value: 'Manrope, Inter, -apple-system, sans-serif',
+    value: "Manrope, Inter, -apple-system, sans-serif",
     label: "Manrope",
   },
   {
-    value: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    value:
+      'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     label: "System UI",
   },
 ];
@@ -522,7 +523,10 @@ function shortFontName(stack: string): string {
   return stack.split(",")[0]?.replace(/["']/g, "").trim() || stack;
 }
 
-function brandToDraft(brand: WorkspaceBrand, mode: "light" | "dark"): BrandDraft {
+function brandToDraft(
+  brand: WorkspaceBrand,
+  mode: "light" | "dark",
+): BrandDraft {
   const resolved = resolveTheme(brand.theme, mode);
   const bodyFont =
     FONT_OPTIONS.find((f) => f.value === resolved.typography.fontFamily)
@@ -1096,7 +1100,12 @@ export default function BrandLibraryPage() {
         </BentoItem>
 
         <BentoItem colSpan={1}>
-          <Card variant="outlined" padding="md" id="tokens" className="detail-card">
+          <Card
+            variant="outlined"
+            padding="md"
+            id="tokens"
+            className="detail-card"
+          >
             <CardHeader>
               <CardTitle>Design tokens bundle</CardTitle>
               <CardDescription>
@@ -1364,7 +1373,10 @@ export default function BrandLibraryPage() {
                 ] as const
               ).map(({ key, label }) => (
                 <div key={key} className="color-picker-item">
-                  <label className="color-picker-label" htmlFor={`color-${key}`}>
+                  <label
+                    className="color-picker-label"
+                    htmlFor={`color-${key}`}
+                  >
                     {label}
                   </label>
                   <Inline gap="xs" align="center">

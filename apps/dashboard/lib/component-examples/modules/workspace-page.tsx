@@ -2,12 +2,7 @@
 
 import type { ComponentExampleSection } from "../types";
 import { importCode } from "../import-code";
-import {
-  Card,
-  GridCol,
-  LayoutGrid,
-  WorkspacePage,
-} from "@dechasaejara/react";
+import { Card, GridCol, LayoutGrid, WorkspacePage } from "@dechasaejara/react";
 
 export const workspacePageSections: ComponentExampleSection[] = [
   {
@@ -41,7 +36,12 @@ export const workspacePageSections: ComponentExampleSection[] = [
 }`,
         ),
         render: (
-          <div style={{ border: "1px solid var(--border-subtle)", borderRadius: 8 }}>
+          <div
+            style={{
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 8,
+            }}
+          >
             <WorkspacePage
               title="Brands"
               eyebrow="WORKSPACE"

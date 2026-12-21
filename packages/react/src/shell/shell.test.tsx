@@ -90,10 +90,14 @@ describe("Shell layout components (Sidebar, Topbar, AppShell)", () => {
     });
     expect(onStyleChange).toHaveBeenCalledWith("glassmorphism");
 
-    fireEvent.click(screen.getByRole("button", { name: "Switch to dark mode" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Switch to dark mode" }),
+    );
     expect(onThemeToggle).toHaveBeenCalledTimes(1);
 
-    expect(screen.getByRole("button", { name: "Enter fullscreen" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Enter fullscreen" }),
+    ).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Open settings" }));
     expect(onSettings).toHaveBeenCalledTimes(1);

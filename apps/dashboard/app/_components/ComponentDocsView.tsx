@@ -155,7 +155,9 @@ function MultiExampleRow({
       <div className="detail-card-head-row">
         <div>
           {title ? <strong className="detail-sub-title">{title}</strong> : null}
-          {description ? <p className="detail-sub-desc">{description}</p> : null}
+          {description ? (
+            <p className="detail-sub-desc">{description}</p>
+          ) : null}
         </div>
         <Inline gap="xs" align="center">
           <button

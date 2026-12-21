@@ -23,7 +23,11 @@
   .agency-root[data-design-style="neobrutalism"][data-color-mode="dark"],
   .agency-root[data-design-style="neobrutalism"][data-theme="dark"],
   .dark .agency-root[data-design-style="neobrutalism"] {
-    --agency-brutal-border: color-mix(in srgb, var(--text-primary) 55%, var(--accent-primary) 25%);
+    --agency-brutal-border: color-mix(
+      in srgb,
+      var(--text-primary) 55%,
+      var(--accent-primary) 25%
+    );
     --agency-brutal-shadow: var(--agency-scrim);
   }
 
@@ -32,7 +36,9 @@
     border: 2px solid var(--agency-brutal-border);
     box-shadow: 3px 3px 0 var(--agency-brutal-shadow);
     font-weight: 700;
-    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.08s ease;
   }
 
   .agency-root[data-design-style="neobrutalism"] .agency-button--secondary {
@@ -45,17 +51,20 @@
     box-shadow: none;
   }
 
-  .agency-root[data-design-style="neobrutalism"] .agency-button--ghost:not(:disabled):hover {
+  .agency-root[data-design-style="neobrutalism"]
+    .agency-button--ghost:not(:disabled):hover {
     border-color: var(--agency-brutal-border);
     box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
   }
 
-  .agency-root[data-design-style="neobrutalism"] .agency-button:not(:disabled):hover {
+  .agency-root[data-design-style="neobrutalism"]
+    .agency-button:not(:disabled):hover {
     transform: translate(-1px, -1px);
     box-shadow: 4px 4px 0 var(--agency-brutal-shadow);
   }
 
-  .agency-root[data-design-style="neobrutalism"] .agency-button:not(:disabled):active {
+  .agency-root[data-design-style="neobrutalism"]
+    .agency-button:not(:disabled):active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 var(--agency-brutal-shadow);
   }
@@ -78,13 +87,17 @@
     box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
   }
 
-  .agency-root[data-design-style="neobrutalism"] .agency-tabs--pills .agency-tabs-list {
+  .agency-root[data-design-style="neobrutalism"]
+    .agency-tabs--pills
+    .agency-tabs-list {
     border-radius: 2px;
     border: 2px solid var(--agency-brutal-border);
     box-shadow: 2px 2px 0 var(--agency-brutal-shadow);
   }
 
-  .agency-root[data-design-style="neobrutalism"] .agency-tabs--pills .agency-tabs-trigger--active {
+  .agency-root[data-design-style="neobrutalism"]
+    .agency-tabs--pills
+    .agency-tabs-trigger--active {
     border-radius: 0;
     background: var(--agency-color-primary);
     color: var(--agency-color-on-primary);

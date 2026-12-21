@@ -230,9 +230,13 @@ describe("DataGrid density + mobile cards", () => {
       document.querySelector(".agency-data-grid-card-field dt")?.textContent,
     ).toBe("Region");
     expect(screen.getByText("Addis Ababa")).toBeTruthy();
-    expect(document.querySelector(".agency-data-grid-card-status")).toBeTruthy();
     expect(
-      document.querySelector('.agency-data-grid-card-footer [data-action="view"]'),
+      document.querySelector(".agency-data-grid-card-status"),
+    ).toBeTruthy();
+    expect(
+      document.querySelector(
+        '.agency-data-grid-card-footer [data-action="view"]',
+      ),
     ).toBeTruthy();
     expect(document.querySelector(".agency-data-grid-table")).toBeNull();
   });

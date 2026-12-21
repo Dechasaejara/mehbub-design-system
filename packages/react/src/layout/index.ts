@@ -29,12 +29,5 @@ export {
   type AccordionClassNames,
 } from "./accordion.js";
 export { PrimaryActions } from "./primary-actions.js";
-export {
-  WorkspacePage,
-  type WorkspacePageProps,
-} from "./workspace-page.js";
-export {
-  BentoGrid,
-  BentoItem,
-  type BentoItemProps,
-} from "./bento-grid.js";
+export { WorkspacePage, type WorkspacePageProps } from "./workspace-page.js";
+export { BentoGrid, BentoItem, type BentoItemProps } from "./bento-grid.js";

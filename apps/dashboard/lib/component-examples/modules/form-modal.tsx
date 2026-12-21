@@ -72,7 +72,7 @@ export const formModalSections: ComponentExampleSection[] = [
         id: "formmodal-create",
         title: "Create",
         description:
-          "Use FormModal for create flows. Prefer size=\"wide\" (680px) when the form has more than a few fields.",
+          'Use FormModal for create flows. Prefer size="wide" (680px) when the form has more than a few fields.',
         code: importCode(
           "FormModal",
           `import { useState } from "react";\nimport { Button, FormModal, Input } from "@dechasaejara/react";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>New organization</Button>\n      <FormModal\n        open={open}\n        onOpenChange={setOpen}\n        title="New organization"\n        description="Create a registration record."\n        size="wide"\n        submitLabel="Create"\n        onSubmit={(event) => {\n          event.preventDefault();\n          setOpen(false);\n        }}\n      >\n        <Input label="Legal name" />\n      </FormModal>\n    </>\n  );\n}`,

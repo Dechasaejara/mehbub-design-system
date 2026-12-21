@@ -27,7 +27,8 @@
   }
 
   .agency-root[data-design-style="bento"] .agency-button--primary {
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+    box-shadow: 0 6px 18px
+      color-mix(in srgb, var(--accent-primary) 28%, transparent);
   }
 
   .agency-root[data-design-style="bento"] .agency-button--secondary {
@@ -56,12 +57,16 @@
     border-radius: 16px;
   }
 
-  .agency-root[data-design-style="bento"] .agency-tabs--pills .agency-tabs-list {
+  .agency-root[data-design-style="bento"]
+    .agency-tabs--pills
+    .agency-tabs-list {
     border-radius: 999px;
     padding: 0.3rem;
   }
 
-  .agency-root[data-design-style="bento"] .agency-tabs--pills .agency-tabs-trigger {
+  .agency-root[data-design-style="bento"]
+    .agency-tabs--pills
+    .agency-tabs-trigger {
     border-radius: 999px;
   }
 

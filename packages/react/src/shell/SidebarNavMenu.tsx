@@ -70,7 +70,10 @@ function NavLink({
           <NavIcon name={node.icon} />
         </span>
       ) : (
-        <span className="agency-nav-item-icon agency-nav-item-icon--spacer" aria-hidden />
+        <span
+          className="agency-nav-item-icon agency-nav-item-icon--spacer"
+          aria-hidden
+        />
       )}
       <span className="agency-nav-item-label">{node.label}</span>
       {node.badge && !collapsed ? (

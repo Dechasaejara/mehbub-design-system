@@ -106,24 +106,20 @@ export function Topbar({
 
   const handleSearchSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    const current =
-      searchConfig?.value ?? searchInputRef.current?.value ?? "";
+    const current = searchConfig?.value ?? searchInputRef.current?.value ?? "";
     searchConfig?.onSubmit?.(current);
   };
 
   const hasUtilities = Boolean(
     utilities &&
-      (utilities.styleSelect ||
-        utilities.themeToggle ||
-        utilities.fullscreen ||
-        utilities.settings),
+    (utilities.styleSelect ||
+      utilities.themeToggle ||
+      utilities.fullscreen ||
+      utilities.settings),
   );
 
   return (
-    <header
-      className={cx("agency-topbar", className)}
-      aria-label={ariaLabel}
-    >
+    <header className={cx("agency-topbar", className)} aria-label={ariaLabel}>
       <div className="agency-topbar-left">
         {onToggleSidebar ? (
           <button

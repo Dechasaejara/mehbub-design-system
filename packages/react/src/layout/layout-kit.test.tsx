@@ -1,7 +1,12 @@
 import React from "react";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { AgencyProvider, GridCol, LayoutGrid, WorkspacePage } from "../index.js";
+import {
+  AgencyProvider,
+  GridCol,
+  LayoutGrid,
+  WorkspacePage,
+} from "../index.js";
 
 function withProvider(ui: React.ReactElement) {
   return render(<AgencyProvider>{ui}</AgencyProvider>);

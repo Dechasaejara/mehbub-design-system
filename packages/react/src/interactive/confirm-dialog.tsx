@@ -2,11 +2,7 @@
 
 import React from "react";
 import { cx } from "@dechasaejara/utils";
-import {
-  Dialog,
-  DialogContent,
-  type DialogClassNames,
-} from "./dialog.js";
+import { Dialog, DialogContent, type DialogClassNames } from "./dialog.js";
 import { Button } from "../components/button.js";
 import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
 

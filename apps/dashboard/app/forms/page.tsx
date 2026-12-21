@@ -41,11 +41,7 @@ export default function FormsPage() {
               <Input label="Last name" placeholder="Saejara" />
             </Inline>
             <Input label="Email" type="email" placeholder="you@company.com" />
-            <TextArea
-              label="Bio"
-              placeholder="Short introduction"
-              rows={4}
-            />
+            <TextArea label="Bio" placeholder="Short introduction" rows={4} />
             <DateField label="Start date" />
             <Select
               label="Role"

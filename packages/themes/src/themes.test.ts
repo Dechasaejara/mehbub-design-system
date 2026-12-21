@@ -117,7 +117,12 @@ describe("theme isolation", () => {
         background: "#f0f7fc",
       },
     });
-    for (const designStyle of ["flat", "minimalist", "bento", "modern"] as const) {
+    for (const designStyle of [
+      "flat",
+      "minimalist",
+      "bento",
+      "modern",
+    ] as const) {
       const vars = themeToCssVariables(brand, "light", { designStyle });
       expect(vars["--accent-primary"]).toBe("#016BC4");
       expect(vars["--surface-sidebar"]).toBe(vars["--surface-topbar"]);

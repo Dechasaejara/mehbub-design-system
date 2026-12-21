@@ -12,8 +12,16 @@
     --agency-radius-md: 16px;
     --agency-radius-lg: 22px;
     --agency-radius-pill: 999px;
-    --agency-glass-card-bg: color-mix(in srgb, var(--surface-card) 82%, transparent);
-    --agency-glass-control-bg: color-mix(in srgb, var(--surface-card) 76%, transparent);
+    --agency-glass-card-bg: color-mix(
+      in srgb,
+      var(--surface-card) 82%,
+      transparent
+    );
+    --agency-glass-control-bg: color-mix(
+      in srgb,
+      var(--surface-card) 76%,
+      transparent
+    );
     --agency-glass-edge: var(--border-subtle);
     --agency-glass-highlight: var(--agency-highlight);
     --agency-shadow-sm: var(--shadow-card);
@@ -31,7 +39,11 @@
   .agency-root[data-design-style="glassmorphism"] .agency-button--primary {
     background: color-mix(in srgb, var(--accent-primary) 90%, transparent);
     color: var(--agency-color-on-primary);
-    border-color: color-mix(in srgb, var(--agency-highlight) 40%, var(--accent-primary));
+    border-color: color-mix(
+      in srgb,
+      var(--agency-highlight) 40%,
+      var(--accent-primary)
+    );
     box-shadow:
       inset 0 1px 0 var(--agency-glass-highlight),
       0 6px 18px color-mix(in srgb, var(--accent-primary) 28%, transparent);
@@ -49,7 +61,11 @@
   .agency-root[data-design-style="glassmorphism"] .agency-button--outline {
     background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
     color: var(--text-primary);
-    border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--agency-glass-edge));
+    border-color: color-mix(
+      in srgb,
+      var(--accent-primary) 42%,
+      var(--agency-glass-edge)
+    );
     box-shadow: inset 0 1px 0 var(--agency-glass-highlight);
   }
 
@@ -76,7 +92,9 @@
     -webkit-backdrop-filter: blur(var(--glass-blur));
   }
 
-  .agency-root[data-design-style="glassmorphism"] .agency-tabs--pills .agency-tabs-list {
+  .agency-root[data-design-style="glassmorphism"]
+    .agency-tabs--pills
+    .agency-tabs-list {
     border-radius: 999px;
     background: var(--agency-glass-control-bg);
     border-color: var(--agency-glass-edge);
@@ -84,7 +102,9 @@
     -webkit-backdrop-filter: blur(var(--glass-blur));
   }
 
-  .agency-root[data-design-style="glassmorphism"] .agency-tabs--pills .agency-tabs-trigger {
+  .agency-root[data-design-style="glassmorphism"]
+    .agency-tabs--pills
+    .agency-tabs-trigger {
     border-radius: 999px;
   }
 

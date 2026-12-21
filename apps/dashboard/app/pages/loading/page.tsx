@@ -74,10 +74,7 @@ export default function LoadingLayoutPage() {
                 </Button>
               </Inline>
             </Stack>
-            <RouteLoadingOverlay
-              active={demoPending}
-              label="Loading page…"
-            />
+            <RouteLoadingOverlay active={demoPending} label="Loading page…" />
           </div>
         </Card>
 
@@ -87,7 +84,9 @@ export default function LoadingLayoutPage() {
           className="detail-card mehbub-element-card"
         >
           <CardHeader>
-            <CardTitle className="mehbub-element-title">List skeleton</CardTitle>
+            <CardTitle className="mehbub-element-title">
+              List skeleton
+            </CardTitle>
             <CardDescription>
               Skeleton rows for tables and grids while data streams in.
             </CardDescription>

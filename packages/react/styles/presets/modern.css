@@ -65,7 +65,8 @@
   }
 
   .agency-root[data-design-style="modern"] .agency-nav-item-current::before,
-  .agency-root[data-design-style="modern"] .agency-nav-item-current-sub::before {
+  .agency-root[data-design-style="modern"]
+    .agency-nav-item-current-sub::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -75,7 +76,8 @@
     border-radius: 999px;
     background: var(--text-primary);
     transform: translateY(-50%);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--accent-primary) 35%, transparent);
   }
 
   .agency-root[data-design-style="modern"] .agency-nav-item-current:hover,
@@ -84,8 +86,10 @@
     color: var(--accent-primary);
   }
 
-  .agency-root[data-design-style="modern"] .agency-nav-item-child.agency-nav-item-current,
-  .agency-root[data-design-style="modern"] .agency-nav-item-child.agency-nav-item-current-sub {
+  .agency-root[data-design-style="modern"]
+    .agency-nav-item-child.agency-nav-item-current,
+  .agency-root[data-design-style="modern"]
+    .agency-nav-item-child.agency-nav-item-current-sub {
     padding-inline-start: 1.35rem;
   }
 
@@ -94,7 +98,12 @@
   }
 
   .agency-root[data-design-style="modern"]
-    :is(.agency-input, .agency-textarea, .agency-select-trigger, .agency-datefield-input) {
+    :is(
+      .agency-input,
+      .agency-textarea,
+      .agency-select-trigger,
+      .agency-datefield-input
+    ) {
     border-radius: var(--agency-radius-md);
     background: var(--surface-card);
     border-color: var(--border-subtle);

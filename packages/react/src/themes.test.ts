@@ -34,7 +34,9 @@ describe("theme resolution", () => {
     const light = themeToCssVariables(brand, "light", { designStyle: "flat" });
     // Shell surfaces follow the active brand palette (not Mehbub-only semantics).
     expect(dark["--agency-color-background"]).toBe("#101010");
-    expect(light["--agency-color-background"]).toBe(defaultTheme.colors.background);
+    expect(light["--agency-color-background"]).toBe(
+      defaultTheme.colors.background,
+    );
     expect(light["--agency-color-action-primary"]).toBe("#123456");
     expect(dark["--agency-space-2"]).toBe("9px");
     expect(dark["--agency-shadow-sm"]).toBeUndefined();

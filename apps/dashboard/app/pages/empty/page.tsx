@@ -19,11 +19,18 @@ export default function EmptyLayoutPage() {
       breadcrumb={[{ label: "Pages" }, { label: "Empty state" }]}
     >
       <Stack gap="lg" className="mehbub-elements mehbub-pages">
-        <Card variant="outlined" padding="md" className="detail-card mehbub-element-card">
+        <Card
+          variant="outlined"
+          padding="md"
+          className="detail-card mehbub-element-card"
+        >
           <CardHeader>
-            <CardTitle className="mehbub-element-title">Page empty state</CardTitle>
+            <CardTitle className="mehbub-element-title">
+              Page empty state
+            </CardTitle>
             <CardDescription>
-              Use when a view has no records yet — clear title, body, and a primary action.
+              Use when a view has no records yet — clear title, body, and a
+              primary action.
             </CardDescription>
           </CardHeader>
           <div className="mehbub-page-stage">
@@ -39,9 +46,15 @@ export default function EmptyLayoutPage() {
           </div>
         </Card>
 
-        <Card variant="outlined" padding="md" className="detail-card mehbub-element-card">
+        <Card
+          variant="outlined"
+          padding="md"
+          className="detail-card mehbub-element-card"
+        >
           <CardHeader>
-            <CardTitle className="mehbub-element-title">Inline empty state</CardTitle>
+            <CardTitle className="mehbub-element-title">
+              Inline empty state
+            </CardTitle>
             <CardDescription>
               Compact empty copy for panels, drawers, and filtered lists.
             </CardDescription>

@@ -159,11 +159,17 @@ export function Sidebar({
           ) : null}
         </div>
 
-        <div className="agency-sidebar-nav" role="navigation" aria-label={navAriaLabel}>
+        <div
+          className="agency-sidebar-nav"
+          role="navigation"
+          aria-label={navAriaLabel}
+        >
           {resolvedSections.map((section) => (
             <div key={section.id} className="agency-sidebar-section">
               {section.heading && !collapsed ? (
-                <p className="agency-sidebar-section-label">{section.heading}</p>
+                <p className="agency-sidebar-section-label">
+                  {section.heading}
+                </p>
               ) : null}
               <SidebarNavMenu
                 pathname={pathname}

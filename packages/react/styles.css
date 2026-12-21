@@ -3055,11 +3055,7 @@
   }
 
   .agency-kpi-widget-icon--danger {
-    background: color-mix(
-      in srgb,
-      var(--agency-color-danger) 14%,
-      transparent
-    );
+    background: color-mix(in srgb, var(--agency-color-danger) 14%, transparent);
     color: var(--agency-color-danger);
   }
 

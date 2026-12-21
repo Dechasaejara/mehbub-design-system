@@ -16,7 +16,8 @@ export type AppShellProps = {
         | "onMobileClose"
       >
     | React.ReactNode;
-  topbar?: Omit<TopbarProps, "onToggleSidebar" | "sidebarExpanded"> | React.ReactNode;
+  topbar?:
+    Omit<TopbarProps, "onToggleSidebar" | "sidebarExpanded"> | React.ReactNode;
   defaultCollapsed?: boolean;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
@@ -51,9 +52,7 @@ function isTopbarConfig(
   value: AppShellProps["topbar"],
 ): value is Omit<TopbarProps, "onToggleSidebar" | "sidebarExpanded"> {
   return (
-    Boolean(value) &&
-    typeof value === "object" &&
-    !React.isValidElement(value)
+    Boolean(value) && typeof value === "object" && !React.isValidElement(value)
   );
 }
 
