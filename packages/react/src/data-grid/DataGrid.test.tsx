@@ -144,3 +144,120 @@ describe("DataGrid server-first query", () => {
     });
   });
 });
+
+function mockMatchMedia(matches: boolean) {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    configurable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
+
+describe("DataGrid density + mobile cards", () => {
+  it("locks controlled density and reports changes from the toggle", () => {
+    const onDensityChange = vi.fn();
+    withProvider(
+      <DataGrid
+        columns={[{ id: "name", label: "Name" }]}
+        rows={[["Alpha"]]}
+        rowIds={["1"]}
+        empty="No rows"
+        density="comfortable"
+        showDensityToggle
+        onDensityChange={onDensityChange}
+        features={{
+          search: false,
+          pagination: false,
+          export: false,
+          view: false,
+          edit: false,
+          rowNumbers: false,
+        }}
+      />,
+    );
+
+    const root = document.querySelector(".agency-data-grid");
+    expect(root?.getAttribute("data-density")).toBe("comfortable");
+    fireEvent.click(screen.getByRole("button", { name: /Compact/i }));
+    expect(onDensityChange).toHaveBeenCalledWith("compact");
+    expect(root?.getAttribute("data-density")).toBe("comfortable");
+  });
+
+  it("renders mobile card list with label/value pairs when viewport is narrow", async () => {
+    mockMatchMedia(true);
+    withProvider(
+      <DataGrid
+        columns={[
+          { id: "name", label: "Organization" },
+          { id: "region", label: "Region" },
+          { id: "status", label: "Status" },
+        ]}
+        rows={[["Acme Trading", "Addis Ababa", "ACTIVE"]]}
+        rowIds={["org-1"]}
+        empty="No rows"
+        viewHref="/orgs/:id"
+        features={{
+          search: false,
+          pagination: false,
+          export: false,
+          view: true,
+          edit: false,
+          rowNumbers: false,
+        }}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(
+        document
+          .querySelector(".agency-data-grid")
+          ?.hasAttribute("data-mobile-active"),
+      ).toBe(true);
+    });
+
+    expect(document.querySelector(".agency-data-grid-cards")).toBeTruthy();
+    expect(screen.getByText("Acme Trading")).toBeTruthy();
+    expect(
+      document.querySelector(".agency-data-grid-card-field dt")?.textContent,
+    ).toBe("Region");
+    expect(screen.getByText("Addis Ababa")).toBeTruthy();
+    expect(document.querySelector(".agency-data-grid-card-status")).toBeTruthy();
+    expect(
+      document.querySelector('.agency-data-grid-card-footer [data-action="view"]'),
+    ).toBeTruthy();
+    expect(document.querySelector(".agency-data-grid-table")).toBeNull();
+  });
+
+  it("keeps table layout when mobileView is table", () => {
+    mockMatchMedia(true);
+    withProvider(
+      <DataGrid
+        columns={[{ id: "name", label: "Name" }]}
+        rows={[["Alpha"]]}
+        rowIds={["1"]}
+        empty="No rows"
+        mobileView="table"
+        features={{
+          search: false,
+          pagination: false,
+          export: false,
+          view: false,
+          edit: false,
+          rowNumbers: false,
+        }}
+      />,
+    );
+
+    expect(document.querySelector(".agency-data-grid-cards")).toBeNull();
+    expect(document.querySelector(".agency-data-grid-table")).toBeTruthy();
+  });
+});

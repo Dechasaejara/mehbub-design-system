@@ -47,7 +47,9 @@ import {
 
 export type {
   DataGridColumn,
+  DataGridDensity,
   DataGridFeatures,
+  DataGridMobileView,
   DataGridProps,
   DataGridQuery,
   DataGridSort,
@@ -74,6 +76,22 @@ function useClickOutside(
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [active, onClose, refs]);
+}
+
+function useMobileViewport(breakpoint: number, enabled: boolean) {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined" || !window.matchMedia) {
+      setIsMobile(false);
+      return;
+    }
+    const media = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const sync = () => setIsMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [breakpoint, enabled]);
+  return enabled && isMobile;
 }
 
 function GridToast({ message }: { message: string }) {
@@ -265,6 +283,10 @@ function nextSortState(
   return null;
 }
 
+function isStatusColumn(column: DataGridColumn) {
+  return /status|state|lifecycle/i.test(column.id) || /status/i.test(column.label);
+}
+
 export function DataGrid({
   columns,
   rows,
@@ -298,12 +320,25 @@ export function DataGrid({
   createAction,
   onServerPageChange,
   linkComponent: LinkComponent = "a",
+  density: densityProp,
+  defaultDensity = "comfortable",
+  onDensityChange,
+  showDensityToggle = false,
+  mobileView = "cards",
+  mobileBreakpoint = 767,
+  mobilePrimaryColumnId,
 }: DataGridProps) {
   const labels = useDataGridLabels(labelsProp);
   const serverMode = queryProp != null;
   const legacyServerPage = !serverMode && Boolean(serverPagination);
   const gridId = useId();
-  const enabled = { ...DEFAULT_FEATURES, ...features };
+  const cardsEnabled = mobileView === "cards";
+  const isMobileViewport = useMobileViewport(mobileBreakpoint, cardsEnabled);
+  const enabled = {
+    ...DEFAULT_FEATURES,
+    ...features,
+    density: Boolean(features?.density) || showDensityToggle,
+  };
   const resolvedViewHref = viewHref ?? rowHref;
   const showView = Boolean(resolvedViewHref) && enabled.view;
   const showEdit = (Boolean(editHref) || Boolean(onEditRow)) && enabled.edit;
@@ -340,7 +375,18 @@ export function DataGrid({
   const [internalSelected, setInternalSelected] = useState<Set<string>>(
     new Set(),
   );
-  const [density, setDensity] = useState<DataGridDensity>("comfortable");
+  const [uncontrolledDensity, setUncontrolledDensity] =
+    useState<DataGridDensity>(defaultDensity);
+  const density = densityProp ?? uncontrolledDensity;
+  const setDensity = useCallback(
+    (next: DataGridDensity | ((current: DataGridDensity) => DataGridDensity)) => {
+      const resolved =
+        typeof next === "function" ? next(densityProp ?? uncontrolledDensity) : next;
+      if (densityProp === undefined) setUncontrolledDensity(resolved);
+      onDensityChange?.(resolved);
+    },
+    [densityProp, onDensityChange, uncontrolledDensity],
+  );
   const [visible, setVisible] =
     useState<Record<string, boolean>>(defaultVisible);
   const [panel, setPanel] = useState<Panel>(null);
@@ -795,7 +841,7 @@ export function DataGrid({
       setPage(1);
       setPageSize(initialPageSize);
     }
-    setDensity("compact");
+    setDensity("comfortable");
     setVisible(defaultVisible);
     setPanel(null);
     clearSelection();
@@ -837,12 +883,65 @@ export function DataGrid({
     : undefined;
 
   const currentSort = activeQuery.sort;
+  const primaryColumn =
+    visibleColumns.find((column) => column.id === mobilePrimaryColumnId) ??
+    visibleColumns[0];
+  const statusColumn = visibleColumns.find(
+    (column) =>
+      column.id !== primaryColumn?.id && isStatusColumn(column),
+  );
+  const detailColumns = visibleColumns.filter(
+    (column) =>
+      column.id !== primaryColumn?.id && column.id !== statusColumn?.id,
+  );
+  function renderRowActions(recordId: string) {
+    if (!hasActions) return null;
+    return (
+      <div className="agency-data-grid-actions">
+        {showView && resolvedViewHref ? (
+          <LinkComponent
+            href={resolveRowHref(resolvedViewHref, recordId)}
+            className="agency-data-grid-action"
+            data-action="view"
+            aria-label={labels.view}
+            title={labels.view}
+          >
+            <GridIcon name="view" />
+          </LinkComponent>
+        ) : null}
+        {showEdit && onEditRow ? (
+          <button
+            type="button"
+            className="agency-data-grid-action"
+            data-action="edit"
+            aria-label={labels.edit}
+            title={labels.edit}
+            onClick={() => onEditRow(recordId)}
+          >
+            <GridIcon name="edit" />
+          </button>
+        ) : showEdit && editHref ? (
+          <LinkComponent
+            href={resolveRowHref(editHref, recordId)}
+            className="agency-data-grid-action"
+            data-action="edit"
+            aria-label={labels.edit}
+            title={labels.edit}
+          >
+            <GridIcon name="edit" />
+          </LinkComponent>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <>
       <div
         className="agency-data-grid"
         data-density={density}
+        data-mobile-view={mobileView}
+        data-mobile-active={isMobileViewport || undefined}
         data-paginated={enabled.pagination || undefined}
         data-loading={loading || undefined}
         data-server={serverMode || undefined}
@@ -1195,6 +1294,7 @@ export function DataGrid({
             </div>
           ) : null}
 
+          {!isMobileViewport ? (
           <div className="agency-data-grid-table-wrap table-scroll">
             <table
               className="agency-data-grid-table"
@@ -1383,44 +1483,7 @@ export function DataGrid({
                             className="agency-data-grid-cell agency-data-grid-cell-action"
                             onClick={(event) => event.stopPropagation()}
                           >
-                            <div className="agency-data-grid-actions">
-                              {showView && resolvedViewHref ? (
-                                <LinkComponent
-                                  href={resolveRowHref(
-                                    resolvedViewHref,
-                                    record.id,
-                                  )}
-                                  className="agency-data-grid-action"
-                                  data-action="view"
-                                  aria-label={labels.view}
-                                  title={labels.view}
-                                >
-                                  <GridIcon name="view" />
-                                </LinkComponent>
-                              ) : null}
-                              {showEdit && onEditRow ? (
-                                <button
-                                  type="button"
-                                  className="agency-data-grid-action"
-                                  data-action="edit"
-                                  aria-label={labels.edit}
-                                  title={labels.edit}
-                                  onClick={() => onEditRow(record.id)}
-                                >
-                                  <GridIcon name="edit" />
-                                </button>
-                              ) : showEdit && editHref ? (
-                                <LinkComponent
-                                  href={resolveRowHref(editHref, record.id)}
-                                  className="agency-data-grid-action"
-                                  data-action="edit"
-                                  aria-label={labels.edit}
-                                  title={labels.edit}
-                                >
-                                  <GridIcon name="edit" />
-                                </LinkComponent>
-                              ) : null}
-                            </div>
+                            {renderRowActions(record.id)}
                           </td>
                         ) : null}
                       </tr>
@@ -1470,6 +1533,147 @@ export function DataGrid({
               </tbody>
             </table>
           </div>
+          ) : null}
+
+          {isMobileViewport ? (
+            <div
+              className="agency-data-grid-cards"
+              aria-labelledby={caption ? `${gridId}-caption` : undefined}
+            >
+              {loading ? (
+                Array.from(
+                  {
+                    length: enabled.pagination
+                      ? viewportPageSize
+                      : Math.min(viewportPageSize || initialPageSize, 5),
+                  },
+                  (_, index) => (
+                    <div
+                      key={`card-skeleton-${index}`}
+                      className="agency-data-grid-card agency-data-grid-card--skeleton"
+                      aria-hidden
+                    >
+                      <div className="agency-data-grid-card-skeleton-line agency-data-grid-card-skeleton-line--title" />
+                      <div className="agency-data-grid-card-skeleton-line" />
+                      <div className="agency-data-grid-card-skeleton-line" />
+                    </div>
+                  ),
+                )
+              ) : displayed.length ? (
+                displayed.map((record, rowIndex) => {
+                  const isSelected = selected.has(record.id);
+                  const primaryIndex = primaryColumn
+                    ? normalizedColumns.findIndex(
+                        (candidate) => candidate.id === primaryColumn.id,
+                      )
+                    : -1;
+                  const statusIndex = statusColumn
+                    ? normalizedColumns.findIndex(
+                        (candidate) => candidate.id === statusColumn.id,
+                      )
+                    : -1;
+                  return (
+                    <article
+                      key={record.id}
+                      className={cx(
+                        "agency-data-grid-card",
+                        onRowClick && "is-clickable",
+                      )}
+                      data-selected={isSelected || undefined}
+                      onClick={
+                        onRowClick ? () => onRowClick(record.id) : undefined
+                      }
+                    >
+                      <header className="agency-data-grid-card-header">
+                        <div className="agency-data-grid-card-heading">
+                          {enabled.selection ? (
+                            <div
+                              className="agency-data-grid-card-check"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <Checkbox
+                                size="sm"
+                                checked={isSelected}
+                                aria-label={labels.selectRow}
+                                onChange={() => toggleSelection(record.id)}
+                              />
+                            </div>
+                          ) : null}
+                          <div className="agency-data-grid-card-title-block">
+                            {enabled.rowNumbers ? (
+                              <span className="agency-data-grid-card-num">
+                                {rowNumberAt(
+                                  rowIndex,
+                                  enabled.pagination,
+                                  safePage,
+                                  effectivePageSize,
+                                )}
+                              </span>
+                            ) : null}
+                            <div className="agency-data-grid-card-title">
+                              {primaryIndex >= 0
+                                ? record.cells[primaryIndex]
+                                : null}
+                            </div>
+                          </div>
+                        </div>
+                        {statusIndex >= 0 ? (
+                          <div className="agency-data-grid-card-status">
+                            {record.cells[statusIndex]}
+                          </div>
+                        ) : null}
+                      </header>
+                      {detailColumns.length ? (
+                        <dl className="agency-data-grid-card-fields">
+                          {detailColumns.map((column) => {
+                            const cellIndex = normalizedColumns.findIndex(
+                              (candidate) => candidate.id === column.id,
+                            );
+                            return (
+                              <div
+                                key={column.id}
+                                className="agency-data-grid-card-field"
+                              >
+                                <dt>{column.label}</dt>
+                                <dd>{record.cells[cellIndex]}</dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      ) : null}
+                      {hasActions ? (
+                        <footer
+                          className="agency-data-grid-card-footer"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {renderRowActions(record.id)}
+                        </footer>
+                      ) : null}
+                    </article>
+                  );
+                })
+              ) : (
+                <div className="agency-data-grid-card-empty">
+                  <div className="agency-data-grid-empty-state">
+                    <span className="agency-data-grid-empty-icon">
+                      <GridIcon name="empty" className="h-6 w-6" />
+                    </span>
+                    <p>{emptyMessage}</p>
+                    {hasFilters ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={clearAllFilters}
+                      >
+                        {labels.clearAllFilters}
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : null}
 
           {enabled.pagination ? (
             <div className="agency-data-grid-footer no-print">

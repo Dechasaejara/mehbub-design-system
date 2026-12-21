@@ -83,6 +83,10 @@ export const componentExampleRegistry: Record<
   PageListShell: adminPageHeaderSections,
   DetailLayout: adminPageHeaderSections,
   AdminStatusBadge: adminPageHeaderSections,
+  AdminEmptyState: adminPageHeaderSections,
   LoadingIndicator: adminPageHeaderSections,
   PageErrorState: adminPageHeaderSections,
+  KpiWidget: adminPageHeaderSections,
+  ThemeSwitcher: adminPageHeaderSections,
+  ConfirmDialog: adminPageHeaderSections,
 };

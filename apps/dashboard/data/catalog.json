@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-17T12:13:50.808Z",
+  "generatedAt": "2026-12-21T08:33:45.166Z",
   "reactVersion": "0.12.1",
-  "componentCount": 44,
+  "componentCount": 48,
   "packageCount": 10,
   "components": [
     {
@@ -385,12 +385,72 @@
         "react"
       ],
       "since": "0.4.0",
-      "description": "Admin data table with search, filters, sorting, pagination, and export",
+      "description": "Admin data table with search, filters, sorting, pagination, export, controlled density, and mobile card-list mode",
       "slug": "data-grid",
       "package": "@dechasaejara/react",
       "packageVersion": "0.12.1",
       "categoryLabel": "Data display",
       "categoryIcon": "record"
+    },
+    {
+      "name": "KpiWidget",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.13.0",
+      "description": "Responsive KPI metric card with value, trend pill, tinted icon tile, and optional sparkline",
+      "slug": "kpi-widget",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.12.1",
+      "categoryLabel": "Data display",
+      "categoryIcon": "record"
+    },
+    {
+      "name": "ThemeSwitcher",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.13.0",
+      "description": "Brand select and light/dark mode toggle for admin shells",
+      "slug": "theme-switcher",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.12.1",
+      "categoryLabel": "Actions",
+      "categoryIcon": "line"
+    },
+    {
+      "name": "ConfirmDialog",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.13.0",
+      "description": "Small confirmation dialog with cancel/confirm actions, destructive variant, and loading state",
+      "slug": "confirm-dialog",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.12.1",
+      "categoryLabel": "Overlays",
+      "categoryIcon": "shield"
+    },
+    {
+      "name": "AdminEmptyState",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.4.0",
+      "description": "Dashed empty panel with title, body, and optional action slot",
+      "slug": "admin-empty-state",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.12.1",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
     },
     {
       "name": "AdminPageHeader",
@@ -445,7 +505,7 @@
         "react"
       ],
       "since": "0.4.0",
-      "description": "Workflow status pill with tone mapping",
+      "description": "Workflow status pill with tone mapping, including EGMS organization/KYC lifecycle statuses",
       "slug": "admin-status-badge",
       "package": "@dechasaejara/react",
       "packageVersion": "0.12.1",
@@ -550,7 +610,7 @@
         "react"
       ],
       "since": "0.8.0",
-      "description": "Modal dialog wired for form submission, loading state, and error banners",
+      "description": "Modal dialog wired for create/edit forms with sm/md/wide sizes, loading state, and error banners",
       "slug": "form-modal",
       "package": "@dechasaejara/react",
       "packageVersion": "0.12.1",
@@ -697,6 +757,21 @@
           "since": "0.3.0",
           "description": "Choice or action list on click",
           "slug": "dropdown-menu",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.12.1",
+          "categoryLabel": "Actions",
+          "categoryIcon": "line"
+        },
+        {
+          "name": "ThemeSwitcher",
+          "category": "actions",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.13.0",
+          "description": "Brand select and light/dark mode toggle for admin shells",
+          "slug": "theme-switcher",
           "package": "@dechasaejara/react",
           "packageVersion": "0.12.1",
           "categoryLabel": "Actions",
@@ -917,6 +992,21 @@
           "categoryIcon": "shield"
         },
         {
+          "name": "ConfirmDialog",
+          "category": "overlays",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.13.0",
+          "description": "Small confirmation dialog with cancel/confirm actions, destructive variant, and loading state",
+          "slug": "confirm-dialog",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.12.1",
+          "categoryLabel": "Overlays",
+          "categoryIcon": "shield"
+        },
+        {
           "name": "FormModal",
           "category": "overlays",
           "maturity": "beta",
@@ -924,7 +1014,7 @@
             "react"
           ],
           "since": "0.8.0",
-          "description": "Modal dialog wired for form submission, loading state, and error banners",
+          "description": "Modal dialog wired for create/edit forms with sm/md/wide sizes, loading state, and error banners",
           "slug": "form-modal",
           "package": "@dechasaejara/react",
           "packageVersion": "0.12.1",
@@ -1019,6 +1109,21 @@
           "since": "0.4.0",
           "description": "Validation summary for forms",
           "slug": "form-errors",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.12.1",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "AdminEmptyState",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.4.0",
+          "description": "Dashed empty panel with title, body, and optional action slot",
+          "slug": "admin-empty-state",
           "package": "@dechasaejara/react",
           "packageVersion": "0.12.1",
           "categoryLabel": "Status & feedback",
@@ -1128,7 +1233,7 @@
             "react"
           ],
           "since": "0.4.0",
-          "description": "Workflow status pill with tone mapping",
+          "description": "Workflow status pill with tone mapping, including EGMS organization/KYC lifecycle statuses",
           "slug": "admin-status-badge",
           "package": "@dechasaejara/react",
           "packageVersion": "0.12.1",
@@ -1309,8 +1414,23 @@
             "react"
           ],
           "since": "0.4.0",
-          "description": "Admin data table with search, filters, sorting, pagination, and export",
+          "description": "Admin data table with search, filters, sorting, pagination, export, controlled density, and mobile card-list mode",
           "slug": "data-grid",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.12.1",
+          "categoryLabel": "Data display",
+          "categoryIcon": "record"
+        },
+        {
+          "name": "KpiWidget",
+          "category": "data-display",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.13.0",
+          "description": "Responsive KPI metric card with value, trend pill, tinted icon tile, and optional sparkline",
+          "slug": "kpi-widget",
           "package": "@dechasaejara/react",
           "packageVersion": "0.12.1",
           "categoryLabel": "Data display",

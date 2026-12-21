@@ -8,6 +8,7 @@ export type AgencyMessages = {
     dismiss: string;
     save: string;
     cancel: string;
+    confirm: string;
     clear: string;
     selectOption: string;
     searchOptions: string;

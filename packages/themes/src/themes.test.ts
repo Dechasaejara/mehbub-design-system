@@ -136,4 +136,11 @@ describe("theme isolation", () => {
       variables["--agency-color-text"],
     );
   });
+
+  it("emits warning semantic token for light and dark modes", () => {
+    const light = themeToCssVariables(defaultTheme, "light");
+    const dark = themeToCssVariables(defaultTheme, "dark");
+    expect(light["--agency-color-warning"]).toBe("#D97706");
+    expect(dark["--agency-color-warning"]).toBe("#FBBF24");
+  });
 });

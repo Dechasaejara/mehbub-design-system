@@ -3,7 +3,11 @@ export {
   NavigationLoadingBar,
   RouteLoadingOverlay,
 } from "./navigation-loading.js";
-export { AdminEmptyState, PageEmptyState } from "./empty-state.js";
+export {
+  AdminEmptyState,
+  PageEmptyState,
+  type AdminEmptyStateProps,
+} from "./empty-state.js";
 export {
   AdminStatusBadge,
   type AdminStatusBadgeProps,
@@ -36,3 +40,16 @@ export {
   PageLoadingState,
   type QueryErrorState,
 } from "./query-state.js";
+export {
+  KpiWidget,
+  KpiWidgetGrid,
+  type KpiWidgetProps,
+  type KpiWidgetGridProps,
+  type KpiWidgetTone,
+  type KpiWidgetTrend,
+} from "./kpi-widget.js";
+export {
+  ThemeSwitcher,
+  type ThemeSwitcherProps,
+  type ThemeSwitcherBrand,
+} from "./theme-switcher.js";

@@ -70,6 +70,24 @@ describe("Phase 3 components", () => {
     expect(screen.getByText("Billing panel")).toBeInTheDocument();
   });
 
+  it("FormModal supports wide size for create/edit forms", () => {
+    withProvider(
+      <FormModal
+        open
+        onOpenChange={() => {}}
+        title="New organization"
+        size="wide"
+        submitLabel="Create"
+        onSubmit={() => undefined}
+      >
+        <Input label="Legal name" />
+      </FormModal>,
+    );
+    const dialog = document.querySelector(".agency-dialog");
+    expect(dialog?.getAttribute("data-size")).toBe("wide");
+    expect(dialog?.className).toContain("agency-dialog--wide");
+  });
+
   it("FormModal submits form and shows error banner", () => {
     const onSubmit = vi.fn();
     withProvider(

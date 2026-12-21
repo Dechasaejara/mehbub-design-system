@@ -11,11 +11,15 @@ function FormModalDemo({
   title,
   submitLabel,
   error,
+  size,
+  description = "Changes apply to every member of this project.",
 }: {
   triggerLabel: string;
   title: string;
   submitLabel: string;
   error?: string;
+  size?: "sm" | "md" | "lg" | "wide" | "default";
+  description?: string;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -27,7 +31,8 @@ function FormModalDemo({
         open={open}
         onOpenChange={setOpen}
         title={title}
-        description="Changes apply to every member of this project."
+        description={description}
+        size={size}
         submitLabel={submitLabel}
         error={error}
         onSubmit={(event) => {
@@ -60,6 +65,25 @@ export const formModalSections: ComponentExampleSection[] = [
             triggerLabel="Edit project"
             title="Edit project"
             submitLabel="Save changes"
+          />
+        ),
+      },
+      {
+        id: "formmodal-create",
+        title: "Create",
+        description:
+          "Use FormModal for create flows. Prefer size=\"wide\" (680px) when the form has more than a few fields.",
+        code: importCode(
+          "FormModal",
+          `import { useState } from "react";\nimport { Button, FormModal, Input } from "@dechasaejara/react";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>New organization</Button>\n      <FormModal\n        open={open}\n        onOpenChange={setOpen}\n        title="New organization"\n        description="Create a registration record."\n        size="wide"\n        submitLabel="Create"\n        onSubmit={(event) => {\n          event.preventDefault();\n          setOpen(false);\n        }}\n      >\n        <Input label="Legal name" />\n      </FormModal>\n    </>\n  );\n}`,
+        ),
+        render: (
+          <FormModalDemo
+            triggerLabel="New organization"
+            title="New organization"
+            submitLabel="Create"
+            size="wide"
+            description="Create a registration record."
           />
         ),
       },

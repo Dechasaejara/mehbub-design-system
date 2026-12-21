@@ -201,7 +201,39 @@
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.4.0",
-      "description": "Admin data table with search, filters, sorting, pagination, and export"
+      "description": "Admin data table with search, filters, sorting, pagination, export, controlled density, and mobile card-list mode"
+    },
+    {
+      "name": "KpiWidget",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.13.0",
+      "description": "Responsive KPI metric card with value, trend pill, tinted icon tile, and optional sparkline"
+    },
+    {
+      "name": "ThemeSwitcher",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.13.0",
+      "description": "Brand select and light/dark mode toggle for admin shells"
+    },
+    {
+      "name": "ConfirmDialog",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.13.0",
+      "description": "Small confirmation dialog with cancel/confirm actions, destructive variant, and loading state"
+    },
+    {
+      "name": "AdminEmptyState",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.4.0",
+      "description": "Dashed empty panel with title, body, and optional action slot"
     },
     {
       "name": "AdminPageHeader",
@@ -233,7 +265,7 @@
       "maturity": "stable",
       "platforms": ["react"],
       "since": "0.4.0",
-      "description": "Workflow status pill with tone mapping"
+      "description": "Workflow status pill with tone mapping, including EGMS organization/KYC lifecycle statuses"
     },
     {
       "name": "LoadingIndicator",
@@ -297,7 +329,7 @@
       "maturity": "beta",
       "platforms": ["react"],
       "since": "0.8.0",
-      "description": "Modal dialog wired for form submission, loading state, and error banners"
+      "description": "Modal dialog wired for create/edit forms with sm/md/wide sizes, loading state, and error banners"
     },
     {
       "name": "Select",

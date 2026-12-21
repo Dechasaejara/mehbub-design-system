@@ -12,7 +12,14 @@ type DialogContextValue = {
 
 const DialogContext = React.createContext<DialogContextValue | null>(null);
 
-export type DialogSize = "sm" | "md" | "lg";
+export type DialogSize = "sm" | "md" | "lg" | "wide" | "default";
+
+/** Map public size aliases onto CSS modifiers. */
+export function resolveDialogSizeClass(size: DialogSize = "md"): string {
+  if (size === "default") return "md";
+  if (size === "wide") return "wide";
+  return size;
+}
 
 export type DialogProps = {
   open?: boolean;
@@ -119,6 +126,7 @@ export const DialogContent = React.forwardRef<
   const dialogRef = React.useRef<HTMLDialogElement | null>(null);
   const titleId = React.useId();
   const descId = React.useId();
+  const sizeClass = resolveDialogSizeClass(size);
   const resolvedCloseLabel = closeLabel ?? intl.t("common.closeDialog");
 
   React.useImperativeHandle(ref, () => dialogRef.current as HTMLDialogElement);
@@ -143,7 +151,7 @@ export const DialogContent = React.forwardRef<
       ref={dialogRef}
       className={cx(
         "agency-dialog",
-        `agency-dialog--${size}`,
+        `agency-dialog--${sizeClass}`,
         scrollable && "agency-dialog--scrollable",
         className,
         classNames?.dialog,

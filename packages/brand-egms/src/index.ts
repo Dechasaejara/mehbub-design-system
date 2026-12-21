@@ -20,6 +20,7 @@ export const EgmsTheme: AgencyTheme = {
     border: "#C9D7E4",
     danger: "#C62828",
     success: "#2E7D32",
+    warning: "#D97706",
   },
   typography: {
     fontFamily: "Inter, system-ui, sans-serif",
@@ -46,6 +47,7 @@ export const EgmsTheme: AgencyTheme = {
       border: "#243B52",
       danger: "#F87171",
       success: "#4ADE80",
+      warning: "#FBBF24",
     },
   },
   spacing: {

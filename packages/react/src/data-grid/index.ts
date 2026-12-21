@@ -1,7 +1,9 @@
 export { DataGrid, DEFAULT_LABELS } from "./DataGrid.js";
 export type {
   DataGridColumn,
+  DataGridDensity,
   DataGridFeatures,
+  DataGridMobileView,
   DataGridProps,
   DataGridQuery,
   DataGridSort,

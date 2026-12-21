@@ -16,6 +16,7 @@ export type ColorTokens = {
   border: string;
   danger?: string;
   success?: string;
+  warning?: string;
 };
 
 export type ThemeMode = "light" | "dark";
@@ -100,6 +101,7 @@ export const defaultTheme: AgencyTheme = {
     border: semanticTokens.light.borderSubtle,
     danger: primitiveTokens.color.red600,
     success: primitiveTokens.color.green600,
+    warning: "#D97706",
   },
   modes: {
     dark: {
@@ -112,6 +114,7 @@ export const defaultTheme: AgencyTheme = {
       border: semanticTokens.dark.borderSubtle,
       danger: "#F87171",
       success: "#4ADE80",
+      warning: "#FBBF24",
     },
   },
   typography: {
@@ -204,6 +207,7 @@ export function deriveDarkModeColors(
     border: "#334155",
     danger: light.danger ?? "#F87171",
     success: light.success ?? "#4ADE80",
+    warning: light.warning ?? "#FBBF24",
   };
 }
 
@@ -334,6 +338,7 @@ export function themeToCssVariables(
     "--agency-color-action-on-secondary": shellSurfaces.onSecondary,
     "--agency-color-danger": resolved.colors.danger ?? "#DC2626",
     "--agency-color-success": resolved.colors.success ?? "#16A34A",
+    "--agency-color-warning": resolved.colors.warning ?? "#D97706",
     // Deprecated aliases (0.x compatibility window)
     "--agency-color-primary": shellSurfaces.accent,
     "--agency-color-on-primary": shellSurfaces.onAccent,
