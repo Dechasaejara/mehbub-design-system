@@ -21,7 +21,11 @@ export default function ErrorLayoutPage() {
       breadcrumb={[{ label: "Pages" }, { label: "Error state" }]}
     >
       <Stack gap="lg" className="mehbub-elements mehbub-pages">
-        <Card variant="outlined" padding="md" className="detail-card mehbub-element-card">
+        <Card
+          variant="outlined"
+          padding="md"
+          className="detail-card mehbub-element-card"
+        >
           <CardHeader>
             <CardTitle className="mehbub-element-title">Page error</CardTitle>
             <CardDescription>
@@ -45,9 +49,15 @@ export default function ErrorLayoutPage() {
           </div>
         </Card>
 
-        <Card variant="outlined" padding="md" className="detail-card mehbub-element-card">
+        <Card
+          variant="outlined"
+          padding="md"
+          className="detail-card mehbub-element-card"
+        >
           <CardHeader>
-            <CardTitle className="mehbub-element-title">Permission denied</CardTitle>
+            <CardTitle className="mehbub-element-title">
+              Permission denied
+            </CardTitle>
             <CardDescription>
               Same layout pattern for auth / access failures.
             </CardDescription>

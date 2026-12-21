@@ -83,7 +83,10 @@ export function NavigationPendingProvider({
 
   useEffect(() => {
     if (!pending) return;
-    const timer = window.setTimeout(() => setPending(false), PENDING_TIMEOUT_MS);
+    const timer = window.setTimeout(
+      () => setPending(false),
+      PENDING_TIMEOUT_MS,
+    );
     return () => window.clearTimeout(timer);
   }, [pending]);
 

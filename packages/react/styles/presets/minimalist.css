@@ -32,8 +32,13 @@
     box-shadow: none;
   }
 
-  .agency-root[data-design-style="minimalist"] .agency-button--primary:not(:disabled):hover {
-    background: color-mix(in srgb, var(--agency-color-text) 84%, var(--agency-color-background));
+  .agency-root[data-design-style="minimalist"]
+    .agency-button--primary:not(:disabled):hover {
+    background: color-mix(
+      in srgb,
+      var(--agency-color-text) 84%,
+      var(--agency-color-background)
+    );
   }
 
   .agency-root[data-design-style="minimalist"] .agency-button--secondary {
@@ -43,8 +48,13 @@
     box-shadow: none;
   }
 
-  .agency-root[data-design-style="minimalist"] .agency-button--secondary:not(:disabled):hover {
-    background: color-mix(in srgb, var(--agency-color-text) 6%, var(--agency-color-surface));
+  .agency-root[data-design-style="minimalist"]
+    .agency-button--secondary:not(:disabled):hover {
+    background: color-mix(
+      in srgb,
+      var(--agency-color-text) 6%,
+      var(--agency-color-surface)
+    );
   }
 
   .agency-root[data-design-style="minimalist"] .agency-button--outline {
@@ -60,8 +70,17 @@
     box-shadow: none;
   }
 
-  :is(.agency-root[data-design-style="minimalist"][data-color-mode="dark"], .agency-root[data-design-style="minimalist"][data-theme="dark"], .dark .agency-root[data-design-style="minimalist"]) .agency-card {
-    border-color: color-mix(in srgb, var(--agency-color-text) 14%, var(--agency-color-surface));
+  :is(
+      .agency-root[data-design-style="minimalist"][data-color-mode="dark"],
+      .agency-root[data-design-style="minimalist"][data-theme="dark"],
+      .dark .agency-root[data-design-style="minimalist"]
+    )
+    .agency-card {
+    border-color: color-mix(
+      in srgb,
+      var(--agency-color-text) 14%,
+      var(--agency-color-surface)
+    );
   }
 
   .agency-root[data-design-style="minimalist"] .agency-input,
@@ -75,13 +94,17 @@
     box-shadow: none;
   }
 
-  .agency-root[data-design-style="minimalist"] .agency-tabs--pills .agency-tabs-list {
+  .agency-root[data-design-style="minimalist"]
+    .agency-tabs--pills
+    .agency-tabs-list {
     border-radius: 4px;
     background: var(--agency-color-background);
     border-color: var(--agency-color-border);
   }
 
-  .agency-root[data-design-style="minimalist"] .agency-tabs--pills .agency-tabs-trigger--active {
+  .agency-root[data-design-style="minimalist"]
+    .agency-tabs--pills
+    .agency-tabs-trigger--active {
     border-radius: 3px;
     background: var(--agency-color-text);
     color: var(--agency-color-background);

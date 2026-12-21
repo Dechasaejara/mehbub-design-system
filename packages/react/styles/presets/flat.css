@@ -16,11 +16,23 @@
     --agency-shadow-md: none;
     --agency-button-border-width: 2px;
     --agency-button-primary-shadow: none;
-    --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 72%, var(--agency-color-text) 28%);
+    --agency-flat-border: color-mix(
+      in srgb,
+      var(--agency-color-border) 72%,
+      var(--agency-color-text) 28%
+    );
   }
 
-  :is(.agency-root[data-design-style="flat"][data-color-mode="dark"], .agency-root[data-design-style="flat"][data-theme="dark"], .dark .agency-root[data-design-style="flat"]) {
-    --agency-flat-border: color-mix(in srgb, var(--agency-color-border) 55%, var(--agency-color-text) 30%);
+  :is(
+    .agency-root[data-design-style="flat"][data-color-mode="dark"],
+    .agency-root[data-design-style="flat"][data-theme="dark"],
+    .dark .agency-root[data-design-style="flat"]
+  ) {
+    --agency-flat-border: color-mix(
+      in srgb,
+      var(--agency-color-border) 55%,
+      var(--agency-color-text) 30%
+    );
   }
 
   .agency-root[data-design-style="flat"] .agency-button {
@@ -94,7 +106,9 @@
     border: 2px solid var(--agency-flat-border);
   }
 
-  .agency-root[data-design-style="flat"] .agency-tabs--pills .agency-tabs-trigger--active {
+  .agency-root[data-design-style="flat"]
+    .agency-tabs--pills
+    .agency-tabs-trigger--active {
     border-radius: 1px;
     background: var(--agency-color-primary);
     color: var(--agency-color-on-primary);

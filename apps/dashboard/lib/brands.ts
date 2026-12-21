@@ -36,6 +36,6 @@ export const workspaceBrands: WorkspaceBrand[] = [
     version: "0.2.0",
     theme: EgmsTheme,
     description:
-      "Ministry of Revenues seal — cerulean #1D83D4, gold accent #FFB800, silver #BAC2CC.",
+      "Ministry of Revenues seal — cerulean #1874BB, gold accent #FFB800, silver #BAC2CC.",
   },
 ];

@@ -117,7 +117,12 @@ describe("theme isolation", () => {
         background: "#f0f7fc",
       },
     });
-    for (const designStyle of ["flat", "minimalist", "bento", "modern"] as const) {
+    for (const designStyle of [
+      "flat",
+      "minimalist",
+      "bento",
+      "modern",
+    ] as const) {
       const vars = themeToCssVariables(brand, "light", { designStyle });
       expect(vars["--accent-primary"]).toBe("#016BC4");
       expect(vars["--surface-sidebar"]).toBe(vars["--surface-topbar"]);
@@ -135,5 +140,12 @@ describe("theme isolation", () => {
     expect(variables["--agency-color-text-primary"]).toBe(
       variables["--agency-color-text"],
     );
+  });
+
+  it("emits warning semantic token for light and dark modes", () => {
+    const light = themeToCssVariables(defaultTheme, "light");
+    const dark = themeToCssVariables(defaultTheme, "dark");
+    expect(light["--agency-color-warning"]).toBe("#D97706");
+    expect(dark["--agency-color-warning"]).toBe("#FBBF24");
   });
 });

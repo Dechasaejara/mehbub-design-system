@@ -55,7 +55,9 @@ export default function ModalsPage() {
             <DialogContent
               title="Modal title"
               description="Use Dialog for confirmations and focused tasks above the page."
-              footer={<ModalActions closeLabel="Close" confirmLabel="Save changes" />}
+              footer={
+                <ModalActions closeLabel="Close" confirmLabel="Save changes" />
+              }
             >
               <CaptionText>
                 Woohoo — you&apos;re reading this text in a Mehbub dialog.
@@ -78,7 +80,9 @@ export default function ModalsPage() {
               closeOnEscape={false}
               title="Static backdrop"
               description="I will not close if you press Escape."
-              footer={<ModalActions closeLabel="Close" confirmLabel="Understood" />}
+              footer={
+                <ModalActions closeLabel="Close" confirmLabel="Understood" />
+              }
             >
               <CaptionText>
                 Dismiss with the Close button or the header control only.
@@ -101,7 +105,12 @@ export default function ModalsPage() {
               <DialogContent
                 scrollable
                 title="Scrollable modal"
-                footer={<ModalActions closeLabel="Close" confirmLabel="Save changes" />}
+                footer={
+                  <ModalActions
+                    closeLabel="Close"
+                    confirmLabel="Save changes"
+                  />
+                }
               >
                 <Stack gap="sm">{LONG_COPY}</Stack>
               </DialogContent>
@@ -125,11 +134,13 @@ export default function ModalsPage() {
                   <DialogContent
                     size={size}
                     title={`${size.toUpperCase()} modal`}
-                    footer={<ModalActions closeLabel="Close" confirmLabel="OK" />}
+                    footer={
+                      <ModalActions closeLabel="Close" confirmLabel="OK" />
+                    }
                   >
                     <CaptionText>
-                      Dialog size=&quot;{size}&quot; — width scales with the size
-                      token.
+                      Dialog size=&quot;{size}&quot; — width scales with the
+                      size token.
                     </CaptionText>
                   </DialogContent>
                 </Dialog>
@@ -152,7 +163,9 @@ export default function ModalsPage() {
               hideCloseButton
               title="Confirm action"
               description="Use footer buttons to leave this dialog."
-              footer={<ModalActions closeLabel="Cancel" confirmLabel="Confirm" />}
+              footer={
+                <ModalActions closeLabel="Cancel" confirmLabel="Confirm" />
+              }
             >
               <CaptionText>
                 Header close control is hidden via hideCloseButton.

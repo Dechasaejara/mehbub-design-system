@@ -65,7 +65,8 @@ export const semanticTokens = {
     textMuted: "#61748f",
     borderSubtle: "#eff2ff",
     accentPrimary: "#5e2dd8",
-    shadowCard: "0 0.125rem 0.25rem rgba(26, 38, 56, 0.04), 0 0.5rem 1rem rgba(26, 38, 56, 0.05)",
+    shadowCard:
+      "0 0.125rem 0.25rem rgba(26, 38, 56, 0.04), 0 0.5rem 1rem rgba(26, 38, 56, 0.05)",
     shadowTopbar: "0 0.125rem 0.25rem rgba(26, 38, 56, 0.04)",
   },
   dark: {
@@ -77,7 +78,8 @@ export const semanticTokens = {
     textMuted: "#9aa0b8",
     borderSubtle: "#3f3f5a",
     accentPrimary: "#a78bfa",
-    shadowCard: "0 0.125rem 0.25rem rgba(0, 0, 0, 0.2), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28)",
+    shadowCard:
+      "0 0.125rem 0.25rem rgba(0, 0, 0, 0.2), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28)",
     shadowTopbar: "0 0.125rem 0.25rem rgba(0, 0, 0, 0.22)",
   },
   shared: {

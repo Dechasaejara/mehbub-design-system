@@ -2,12 +2,12 @@ import type { AgencyTheme } from "@dechasaejara/themes";
 
 /**
  * Ministry of Revenues / EGMS palette from the circular seal logo:
- * cerulean ring `#1D83D4`, gold emblem `#FFB800`, silver `#BAC2CC`.
+ * cerulean ring `#1874BB`, gold emblem `#FFB800`, silver `#BAC2CC`.
  */
 export const EgmsTheme: AgencyTheme = {
   name: "EGMS",
   colors: {
-    primary: "#1D83D4",
+    primary: "#1874BB",
     onPrimary: "#FFFFFF",
     accent: "#FFB800",
     onAccent: "#1A1400",
@@ -20,6 +20,7 @@ export const EgmsTheme: AgencyTheme = {
     border: "#C9D7E4",
     danger: "#C62828",
     success: "#2E7D32",
+    warning: "#D97706",
   },
   typography: {
     fontFamily: "Inter, system-ui, sans-serif",
@@ -46,6 +47,7 @@ export const EgmsTheme: AgencyTheme = {
       border: "#243B52",
       danger: "#F87171",
       success: "#4ADE80",
+      warning: "#FBBF24",
     },
   },
   spacing: {

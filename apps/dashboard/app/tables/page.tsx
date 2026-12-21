@@ -16,7 +16,13 @@ import {
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 
 const COLUMNS: DataGridColumn[] = [
-  { id: "name", label: "Name", sortable: true, filterable: true, minWidth: "180px" },
+  {
+    id: "name",
+    label: "Name",
+    sortable: true,
+    filterable: true,
+    minWidth: "180px",
+  },
   {
     id: "status",
     label: "Status",
@@ -26,7 +32,13 @@ const COLUMNS: DataGridColumn[] = [
     filterOptions: ["active", "paused", "draft"],
     minWidth: "110px",
   },
-  { id: "owners", label: "Owners", sortable: true, align: "right", minWidth: "90px" },
+  {
+    id: "owners",
+    label: "Owners",
+    sortable: true,
+    align: "right",
+    minWidth: "90px",
+  },
   { id: "updated", label: "Updated", sortable: true, minWidth: "120px" },
 ];
 
@@ -39,18 +51,90 @@ type ProjectRow = {
 };
 
 const ALL_ROWS: ProjectRow[] = [
-  { id: "1", name: "Brand library", status: "active", owners: 4, updated: "Today" },
-  { id: "2", name: "Component studio", status: "active", owners: 6, updated: "Yesterday" },
-  { id: "3", name: "Token export", status: "paused", owners: 2, updated: "2 days ago" },
-  { id: "4", name: "Charts kit", status: "draft", owners: 3, updated: "This week" },
-  { id: "5", name: "Shell chrome", status: "active", owners: 5, updated: "Today" },
-  { id: "6", name: "Form select studio", status: "draft", owners: 2, updated: "Last week" },
-  { id: "7", name: "Navs & Tabs", status: "active", owners: 3, updated: "Yesterday" },
-  { id: "8", name: "Modals studio", status: "paused", owners: 1, updated: "3 days ago" },
-  { id: "9", name: "Loading pages", status: "active", owners: 2, updated: "Today" },
-  { id: "10", name: "EGMS brand pack", status: "active", owners: 4, updated: "This week" },
-  { id: "11", name: "Data grid query", status: "draft", owners: 3, updated: "Today" },
-  { id: "12", name: "Theme accents", status: "paused", owners: 2, updated: "Yesterday" },
+  {
+    id: "1",
+    name: "Brand library",
+    status: "active",
+    owners: 4,
+    updated: "Today",
+  },
+  {
+    id: "2",
+    name: "Component studio",
+    status: "active",
+    owners: 6,
+    updated: "Yesterday",
+  },
+  {
+    id: "3",
+    name: "Token export",
+    status: "paused",
+    owners: 2,
+    updated: "2 days ago",
+  },
+  {
+    id: "4",
+    name: "Charts kit",
+    status: "draft",
+    owners: 3,
+    updated: "This week",
+  },
+  {
+    id: "5",
+    name: "Shell chrome",
+    status: "active",
+    owners: 5,
+    updated: "Today",
+  },
+  {
+    id: "6",
+    name: "Form select studio",
+    status: "draft",
+    owners: 2,
+    updated: "Last week",
+  },
+  {
+    id: "7",
+    name: "Navs & Tabs",
+    status: "active",
+    owners: 3,
+    updated: "Yesterday",
+  },
+  {
+    id: "8",
+    name: "Modals studio",
+    status: "paused",
+    owners: 1,
+    updated: "3 days ago",
+  },
+  {
+    id: "9",
+    name: "Loading pages",
+    status: "active",
+    owners: 2,
+    updated: "Today",
+  },
+  {
+    id: "10",
+    name: "EGMS brand pack",
+    status: "active",
+    owners: 4,
+    updated: "This week",
+  },
+  {
+    id: "11",
+    name: "Data grid query",
+    status: "draft",
+    owners: 3,
+    updated: "Today",
+  },
+  {
+    id: "12",
+    name: "Theme accents",
+    status: "paused",
+    owners: 2,
+    updated: "Yesterday",
+  },
 ];
 
 function statusTag(status: ProjectRow["status"]) {
@@ -67,14 +151,18 @@ function applyServerQuery(rows: ProjectRow[], query: DataGridQuery) {
   const search = query.search.trim().toLocaleLowerCase();
   let next = rows.filter((row) => {
     if (search) {
-      const haystack = `${row.name} ${row.status} ${row.updated}`.toLocaleLowerCase();
+      const haystack =
+        `${row.name} ${row.status} ${row.updated}`.toLocaleLowerCase();
       if (!haystack.includes(search)) return false;
     }
     for (const [columnId, value] of Object.entries(query.filters)) {
       const filter = value.trim().toLocaleLowerCase();
       if (!filter) continue;
       if (columnId === "status" && row.status !== filter) return false;
-      if (columnId === "name" && !row.name.toLocaleLowerCase().includes(filter)) {
+      if (
+        columnId === "name" &&
+        !row.name.toLocaleLowerCase().includes(filter)
+      ) {
         return false;
       }
     }
@@ -138,9 +226,8 @@ export default function TablesPage() {
         <CardHeader>
           <CardTitle>Workspace projects</CardTitle>
           <CardDescription>
-            Controlled <code>query</code> + <code>onQueryChange</code> with a mock
-            server delay{" "}
-            <Badge tone="success" value="Live" />
+            Controlled <code>query</code> + <code>onQueryChange</code> with a
+            mock server delay <Badge tone="success" value="Live" />
           </CardDescription>
         </CardHeader>
         <DataGrid

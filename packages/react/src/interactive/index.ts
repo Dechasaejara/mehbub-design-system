@@ -94,3 +94,8 @@ export {
   type FormModalProps,
   type FormModalClassNames,
 } from "./form-modal.js";
+export {
+  ConfirmDialog,
+  type ConfirmDialogProps,
+  type ConfirmDialogClassNames,
+} from "./confirm-dialog.js";

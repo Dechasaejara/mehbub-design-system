@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "@dechasaejara/react/styles.css";
 import "@dechasaejara/react/styles/presets/shell-chrome.css";
 import "@dechasaejara/react/styles/presets/modern.css";
@@ -13,9 +13,9 @@ import "./dashboard.css";
 import { NavigationPendingProvider } from "./_components/NavigationLoading";
 import { DashboardThemeProvider } from "../lib/dashboard-theme-context";
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const ibmPlexSans = localFont({
+  src: "./fonts/ibm-plex-sans-latin.woff2",
+  weight: "400 700",
   display: "swap",
 });
 

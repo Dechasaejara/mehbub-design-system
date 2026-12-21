@@ -6,6 +6,10 @@
   "components": [
     "AdminPageHeader",
     "AdminStatusBadge",
+    "AdminEmptyState",
+    "KpiWidget",
+    "ThemeSwitcher",
+    "ConfirmDialog",
     "LoadingIndicator",
     "PageErrorState",
     "PageListShell",

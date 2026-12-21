@@ -1,19 +1,26 @@
 import type { ReactNode } from "react";
 import { cx } from "@dechasaejara/utils";
 
+export type AdminEmptyStateProps = {
+  title: string;
+  body: string;
+  action?: ReactNode;
+  className?: string;
+};
+
 export function AdminEmptyState({
   title,
   body,
+  action,
   className,
-}: {
-  title: string;
-  body: string;
-  className?: string;
-}) {
+}: AdminEmptyStateProps) {
   return (
     <div className={cx("agency-admin-empty-state", className)} role="status">
       <p className="agency-admin-empty-state-title">{title}</p>
       <p className="agency-admin-empty-state-body">{body}</p>
+      {action ? (
+        <div className="agency-admin-empty-state-action">{action}</div>
+      ) : null}
     </div>
   );
 }

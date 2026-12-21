@@ -2,7 +2,8 @@ import type { ElementType, ReactNode } from "react";
 import { cx } from "@dechasaejara/utils";
 
 export type ColSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | "full";
-export type ColStart = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | "auto";
+export type ColStart =
+  1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | "auto";
 export type LayoutGridGap = "sm" | "md" | "lg";
 
 function spanClass(prefix: string, span: ColSpan | undefined) {

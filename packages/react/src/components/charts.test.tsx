@@ -12,7 +12,9 @@ describe("Charts", () => {
     const { rerender } = render(
       <BarChart data={data} ariaLabel="Category breakdown" />,
     );
-    expect(screen.getByRole("img", { name: "Category breakdown" })).toBeTruthy();
+    expect(
+      screen.getByRole("img", { name: "Category breakdown" }),
+    ).toBeTruthy();
     expect(screen.getByText("Forms")).toBeTruthy();
     expect(screen.getByText("12")).toBeTruthy();
 

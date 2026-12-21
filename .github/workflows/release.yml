@@ -1,52 +1,88 @@
 name: Release packages
-# Manual only — never auto-publish on push/merge to main.
+# Auto-publish on push/merge to main when Changesets are pending.
+# workflow_dispatch remains available as a manual trigger.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
-  contents: read
+  contents: write
+  packages: write
 
 concurrency:
-  group: release-main
+  group: release-packages
   cancel-in-progress: false
 
 jobs:
   release:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'push' &&
+        github.actor != 'github-actions[bot]' &&
+        !startsWith(github.event.head_commit.message, 'chore: release packages')
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: write
       packages: write
       id-token: write
     env:
-      # Available to setup-node registry auth and all later steps.
       NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # Needed so the release commit can push back to main.
           persist-credentials: true
           ref: main
 
+      - name: Detect pending Changesets
+        id: changesets
+        shell: bash
+        run: |
+          shopt -s nullglob
+          pending=false
+          for file in .changeset/*.md; do
+            name="$(basename "$file")"
+            if [ "$name" != "README.md" ]; then
+              pending=true
+              echo "Found pending changeset: $name"
+            fi
+          done
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+          if [ "$pending" = "false" ]; then
+            echo "No pending Changesets (excluding README.md)."
+          fi
+
+      - name: Skip automatic release when no Changesets
+        if: github.event_name == 'push' && steps.changesets.outputs.pending != 'true'
+        run: |
+          echo "No pending Changesets — automatic release is a no-op."
+
       - uses: pnpm/action-setup@v4
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         with:
           version: 9.15.4
 
       - uses: actions/setup-node@v4
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: "@dechasaejara"
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: Validate (build, test, typecheck, lint)
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         run: pnpm build && pnpm test && pnpm typecheck && pnpm lint
 
       - name: Verify GitHub Packages token
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         run: |
-          # Trim accidental whitespace/newlines from secret paste.
           NODE_AUTH_TOKEN="$(printf '%s' "$NODE_AUTH_TOKEN" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
           export NODE_AUTH_TOKEN
           if [ -z "$NODE_AUTH_TOKEN" ]; then
@@ -79,15 +115,21 @@ jobs:
             exit 1
           fi
           echo "GitHub Packages auth OK (saw @dechasaejara/utils@$npm_out)."
-          # Persist trimmed token for the publish step.
           echo "NODE_AUTH_TOKEN=$NODE_AUTH_TOKEN" >> "$GITHUB_ENV"
 
       - name: Apply Changesets (bump versions on main)
         id: version
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         shell: bash
         run: |
           shopt -s nullglob
-          changesets=(.changeset/*.md)
+          changesets=()
+          for file in .changeset/*.md; do
+            name="$(basename "$file")"
+            if [ "$name" != "README.md" ]; then
+              changesets+=("$file")
+            fi
+          done
           if [ ${#changesets[@]} -eq 0 ]; then
             echo "versioned=false" >> "$GITHUB_OUTPUT"
             echo "No pending Changesets."
@@ -102,6 +144,7 @@ jobs:
 
       - name: Publish to GitHub Packages
         id: publish
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         run: pnpm release
 
       - name: Commit version and changelog updates
@@ -115,17 +158,20 @@ jobs:
           git push origin HEAD:main
 
       - name: Push tags
+        if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         run: git push origin --tags || true
 
       - name: Summarize
         if: always()
         run: |
           {
-            echo "## Package release (manual)"
+            echo "## Package release"
             echo
-            echo "- Trigger: \`workflow_dispatch\` only (no publish on push to main)"
+            echo "- Trigger: push to \`main\` (when Changesets exist) or \`workflow_dispatch\`"
+            echo "- Loop protection: skip \`chore: release packages\` / \`github-actions[bot]\`"
             echo "- Registry: \`https://npm.pkg.github.com\`"
             echo "- Scope: \`@dechasaejara\`"
             echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Pending Changesets: \`${{ steps.changesets.outputs.pending }}\`"
             echo "- Version bump from Changesets: \`${{ steps.version.outputs.versioned }}\`"
           } >> "$GITHUB_STEP_SUMMARY"

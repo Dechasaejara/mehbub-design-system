@@ -3,7 +3,8 @@
 import React from "react";
 import { cx } from "@dechasaejara/utils";
 
-export type ChartTone = "primary" | "success" | "warning" | "danger" | "neutral";
+export type ChartTone =
+  "primary" | "success" | "warning" | "danger" | "neutral";
 
 export type ChartDatum = {
   label: string;
@@ -196,9 +197,7 @@ export function DonutChart({
           ))}
         </svg>
         <div className="agency-donut-center">
-          <strong className="agency-donut-total">
-            {centerValue ?? total}
-          </strong>
+          <strong className="agency-donut-total">{centerValue ?? total}</strong>
           {centerLabel ? (
             <span className="agency-donut-sub">{centerLabel}</span>
           ) : null}
@@ -252,8 +251,7 @@ export function Sparkline({
   const min = Math.min(...safeValues);
   const max = Math.max(...safeValues);
   const span = max - min || 1;
-  const stepX =
-    safeValues.length > 1 ? width / (safeValues.length - 1) : width;
+  const stepX = safeValues.length > 1 ? width / (safeValues.length - 1) : width;
 
   const points = safeValues.map((val, i) => {
     const x = i * stepX;

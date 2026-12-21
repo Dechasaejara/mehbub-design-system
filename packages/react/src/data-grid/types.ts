@@ -57,6 +57,8 @@ export type DataGridQuery = {
   pageSize: number;
 };
 
+export type DataGridMobileView = "cards" | "table";
+
 export type DataGridProps = {
   columns: Array<string | DataGridColumn>;
   rows: ReactNode[][];
@@ -105,6 +107,28 @@ export type DataGridProps = {
         "aria-label"?: string;
         title?: string;
       }>;
+  /**
+   * Controlled row density. Defaults to comfortable (48px rows).
+   * When omitted, density is internal state (still defaults to comfortable).
+   */
+  density?: DataGridDensity;
+  /** Uncontrolled initial density when `density` is omitted. */
+  defaultDensity?: DataGridDensity;
+  onDensityChange?: (density: DataGridDensity) => void;
+  /**
+   * Show the density toolbar toggle. Equivalent to `features.density`
+   * when that flag is not set; either enables the control.
+   */
+  showDensityToggle?: boolean;
+  /**
+   * Mobile presentation below `mobileBreakpoint`.
+   * `"cards"` (default) switches to a scannable card list; `"table"` keeps the table.
+   */
+  mobileView?: DataGridMobileView;
+  /** Viewport max-width in px for mobile cards. Default 767. */
+  mobileBreakpoint?: number;
+  /** Column id used as the mobile card title. Defaults to the first visible column. */
+  mobilePrimaryColumnId?: string;
 };
 
 export type SortState = DataGridSort;

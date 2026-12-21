@@ -41,7 +41,8 @@ export default function IconsPage() {
         <CardHeader>
           <CardTitle>Nav icon set</CardTitle>
           <CardDescription>
-            Stroke icons inherit `--text-primary` / `--text-muted` for mode parity.
+            Stroke icons inherit `--text-primary` / `--text-muted` for mode
+            parity.
           </CardDescription>
         </CardHeader>
         <div className="mehbub-icon-grid">

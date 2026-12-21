@@ -80,7 +80,9 @@ describe("design styles", () => {
       const variables = themeToCssVariables(defaultTheme, "dark", {
         designStyle,
       });
-      expect(variables["--surface-topbar"]).toBe(variables["--surface-sidebar"]);
+      expect(variables["--surface-topbar"]).toBe(
+        variables["--surface-sidebar"],
+      );
       expect(variables["--surface-canvas"]).toBe("#22223d");
     }
   });

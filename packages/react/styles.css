@@ -1676,6 +1676,140 @@
     );
   }
 
+  .agency-data-grid-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .agency-data-grid-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--agency-color-border);
+    border-radius: var(--agency-radius-md, 8px);
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+  }
+
+  .agency-data-grid-card[data-selected] {
+    background: color-mix(
+      in srgb,
+      var(--agency-color-action-primary) 10%,
+      var(--agency-color-surface)
+    );
+    border-color: color-mix(
+      in srgb,
+      var(--agency-color-action-primary) 40%,
+      var(--agency-color-border)
+    );
+  }
+
+  .agency-data-grid-card.is-clickable {
+    cursor: pointer;
+  }
+
+  .agency-data-grid-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .agency-data-grid-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .agency-data-grid-card-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .agency-data-grid-card-num {
+    font-size: 0.75rem;
+    color: var(--agency-color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .agency-data-grid-card-title {
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .agency-data-grid-card-status {
+    flex-shrink: 0;
+  }
+
+  .agency-data-grid-card-fields {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .agency-data-grid-card-field {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+    align-items: start;
+  }
+
+  .agency-data-grid-card-field dt {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--agency-color-muted);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .agency-data-grid-card-field dd {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .agency-data-grid-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--agency-color-border);
+  }
+
+  .agency-data-grid-card-empty {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .agency-data-grid-card--skeleton {
+    gap: 0.65rem;
+  }
+
+  .agency-data-grid-card-skeleton-line {
+    height: 0.75rem;
+    border-radius: var(--agency-radius-sm, 4px);
+    background: color-mix(
+      in srgb,
+      var(--agency-color-text) 8%,
+      var(--agency-color-surface)
+    );
+    animation: agency-admin-shimmer 1.2s ease-in-out infinite;
+  }
+
+  .agency-data-grid-card-skeleton-line--title {
+    width: 55%;
+    height: 1rem;
+  }
+
   .agency-data-grid-table {
     width: 100%;
     min-width: 40rem;
@@ -2827,6 +2961,129 @@
     margin: 0;
     color: var(--agency-color-muted);
     font-size: 0.9375rem;
+  }
+
+  .agency-admin-empty-state-action {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .agency-kpi-widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .agency-kpi-widget {
+    width: 100%;
+  }
+
+  .agency-kpi-widget--selected {
+    border-color: color-mix(
+      in srgb,
+      var(--agency-color-action-primary) 45%,
+      var(--agency-color-border)
+    );
+    box-shadow: 0 0 0 1px
+      color-mix(in srgb, var(--agency-color-action-primary) 25%, transparent);
+  }
+
+  .agency-kpi-widget-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .agency-kpi-widget-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .agency-kpi-widget-label {
+    margin: 0;
+  }
+
+  .agency-kpi-widget-value {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--agency-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .agency-kpi-widget-icon {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--agency-radius-md, 8px);
+    flex-shrink: 0;
+    background: color-mix(
+      in srgb,
+      var(--agency-color-action-primary) 14%,
+      transparent
+    );
+    color: var(--agency-color-action-primary);
+  }
+
+  .agency-kpi-widget-icon--success {
+    background: color-mix(
+      in srgb,
+      var(--agency-color-success) 14%,
+      transparent
+    );
+    color: var(--agency-color-success);
+  }
+
+  .agency-kpi-widget-icon--warning {
+    background: color-mix(
+      in srgb,
+      var(--agency-color-warning) 14%,
+      transparent
+    );
+    color: var(--agency-color-warning);
+  }
+
+  .agency-kpi-widget-icon--danger {
+    background: color-mix(in srgb, var(--agency-color-danger) 14%, transparent);
+    color: var(--agency-color-danger);
+  }
+
+  .agency-kpi-widget-spark {
+    margin-top: 0.75rem;
+  }
+
+  .agency-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .agency-theme-switcher-brand {
+    min-height: 2rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--agency-radius-md, 8px);
+    border: 1px solid var(--agency-color-border);
+    background: var(--agency-color-surface);
+    color: var(--agency-color-text);
+    font: inherit;
+    font-size: 0.875rem;
+  }
+
+  .agency-theme-switcher-brand:focus-visible {
+    outline: 3px solid
+      color-mix(in srgb, var(--agency-color-action-primary) 55%, transparent);
+    outline-offset: 2px;
   }
 
   .agency-admin-page-empty {
@@ -4735,7 +4992,8 @@
   .agency-dialog--sm {
     width: min(400px, calc(100vw - 2rem));
   }
-  .agency-dialog--lg {
+  .agency-dialog--lg,
+  .agency-dialog--wide {
     width: min(680px, calc(100vw - 2rem));
   }
   .agency-dialog--scrollable {

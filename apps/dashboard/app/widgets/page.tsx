@@ -9,12 +9,11 @@ import {
   CardHeader,
   CardTitle,
   Inline,
+  KpiWidget,
+  KpiWidgetGrid,
   NavIcon,
-  PageStat,
   ProgressIndicator,
-  Sparkline,
   Stack,
-  Tag,
 } from "@dechasaejara/react";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 
@@ -23,36 +22,36 @@ const widgets = [
     title: "Orders",
     value: "1,284",
     delta: "+4.2%",
-    tone: "green" as const,
+    trend: "up" as const,
     icon: "box",
-    iconTone: "success" as const,
+    tone: "success" as const,
     spark: [4, 6, 5, 8, 7, 9, 11, 10, 12, 14],
   },
   {
     title: "Refunds",
     value: "36",
     delta: "-1.1%",
-    tone: "amber" as const,
+    trend: "down" as const,
     icon: "alert",
-    iconTone: "warning" as const,
+    tone: "warning" as const,
     spark: [8, 7, 9, 6, 5, 7, 4, 5, 3, 4],
   },
   {
     title: "Conversion",
     value: "3.8%",
     delta: "+0.4%",
-    tone: "blue" as const,
+    trend: "up" as const,
     icon: "chart",
-    iconTone: undefined,
+    tone: "primary" as const,
     spark: [2, 3, 3, 4, 3, 5, 4, 6, 5, 7],
   },
   {
     title: "Support SLA",
     value: "92%",
     delta: "On track",
-    tone: "green" as const,
+    trend: "neutral" as const,
     icon: "shield",
-    iconTone: "success" as const,
+    tone: "success" as const,
     spark: [70, 74, 78, 80, 82, 85, 88, 90, 91, 92],
   },
 ];
@@ -65,34 +64,20 @@ export default function WidgetsPage() {
       description="Mehbub-style KPI widget row with tinted icons, deltas, and sparklines."
     >
       <Stack gap="lg">
-        <div className="mehbub-widget-grid">
+        <KpiWidgetGrid>
           {widgets.map((widget) => (
-            <Card key={widget.title} variant="outlined" padding="md">
-              <Inline gap="sm" align="start" justify="between">
-                <Stack gap="xs">
-                  <CaptionText>{widget.title}</CaptionText>
-                  <PageStat label={widget.title} value={widget.value} />
-                  <Tag size="sm" tone={widget.tone}>
-                    {widget.delta}
-                  </Tag>
-                </Stack>
-                <span
-                  className={
-                    widget.iconTone
-                      ? `mehbub-kpi-icon mehbub-kpi-icon--${widget.iconTone}`
-                      : "mehbub-kpi-icon"
-                  }
-                  aria-hidden
-                >
-                  <NavIcon name={widget.icon} />
-                </span>
-              </Inline>
-              <div style={{ marginTop: "0.75rem" }}>
-                <Sparkline values={widget.spark} />
-              </div>
-            </Card>
+            <KpiWidget
+              key={widget.title}
+              label={widget.title}
+              value={widget.value}
+              change={widget.delta}
+              trend={widget.trend}
+              tone={widget.tone}
+              icon={<NavIcon name={widget.icon} />}
+              sparkline={widget.spark}
+            />
           ))}
-        </div>
+        </KpiWidgetGrid>
 
         <Inline gap="md" align="start" wrap>
           <Card variant="outlined" padding="md" className="mehbub-panel-grow">

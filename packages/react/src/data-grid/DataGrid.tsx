@@ -47,7 +47,9 @@ import {
 
 export type {
   DataGridColumn,
+  DataGridDensity,
   DataGridFeatures,
+  DataGridMobileView,
   DataGridProps,
   DataGridQuery,
   DataGridSort,
@@ -74,6 +76,22 @@ function useClickOutside(
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [active, onClose, refs]);
+}
+
+function useMobileViewport(breakpoint: number, enabled: boolean) {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined" || !window.matchMedia) {
+      setIsMobile(false);
+      return;
+    }
+    const media = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const sync = () => setIsMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [breakpoint, enabled]);
+  return enabled && isMobile;
 }
 
 function GridToast({ message }: { message: string }) {
@@ -216,7 +234,11 @@ function SkeletonRows({
   return (
     <>
       {Array.from({ length: count }, (_, row) => (
-        <tr key={`skeleton-${row}`} className="agency-data-grid-row" aria-hidden>
+        <tr
+          key={`skeleton-${row}`}
+          className="agency-data-grid-row"
+          aria-hidden
+        >
           {selection ? (
             <td className="agency-data-grid-cell agency-data-grid-cell-check">
               <div className="skeleton mx-auto h-4 w-4 rounded" />
@@ -252,10 +274,7 @@ function SkeletonRows({
   );
 }
 
-function nextSortState(
-  current: DataGridSort,
-  columnId: string,
-): DataGridSort {
+function nextSortState(current: DataGridSort, columnId: string): DataGridSort {
   if (!current || current.columnId !== columnId) {
     return { columnId, direction: "asc" };
   }
@@ -263,6 +282,12 @@ function nextSortState(
     return { columnId, direction: "desc" };
   }
   return null;
+}
+
+function isStatusColumn(column: DataGridColumn) {
+  return (
+    /status|state|lifecycle/i.test(column.id) || /status/i.test(column.label)
+  );
 }
 
 export function DataGrid({
@@ -298,12 +323,25 @@ export function DataGrid({
   createAction,
   onServerPageChange,
   linkComponent: LinkComponent = "a",
+  density: densityProp,
+  defaultDensity = "comfortable",
+  onDensityChange,
+  showDensityToggle = false,
+  mobileView = "cards",
+  mobileBreakpoint = 767,
+  mobilePrimaryColumnId,
 }: DataGridProps) {
   const labels = useDataGridLabels(labelsProp);
   const serverMode = queryProp != null;
   const legacyServerPage = !serverMode && Boolean(serverPagination);
   const gridId = useId();
-  const enabled = { ...DEFAULT_FEATURES, ...features };
+  const cardsEnabled = mobileView === "cards";
+  const isMobileViewport = useMobileViewport(mobileBreakpoint, cardsEnabled);
+  const enabled = {
+    ...DEFAULT_FEATURES,
+    ...features,
+    density: Boolean(features?.density) || showDensityToggle,
+  };
   const resolvedViewHref = viewHref ?? rowHref;
   const showView = Boolean(resolvedViewHref) && enabled.view;
   const showEdit = (Boolean(editHref) || Boolean(onEditRow)) && enabled.edit;
@@ -333,14 +371,27 @@ export function DataGrid({
   const [page, setPage] = useState(1);
   const [pageJump, setPageJump] = useState("");
   const [pageSize, setPageSize] = useState(
-    queryProp?.pageSize ??
-      serverPagination?.pageSize ??
-      initialPageSize,
+    queryProp?.pageSize ?? serverPagination?.pageSize ?? initialPageSize,
   );
   const [internalSelected, setInternalSelected] = useState<Set<string>>(
     new Set(),
   );
-  const [density, setDensity] = useState<DataGridDensity>("comfortable");
+  const [uncontrolledDensity, setUncontrolledDensity] =
+    useState<DataGridDensity>(defaultDensity);
+  const density = densityProp ?? uncontrolledDensity;
+  const setDensity = useCallback(
+    (
+      next: DataGridDensity | ((current: DataGridDensity) => DataGridDensity),
+    ) => {
+      const resolved =
+        typeof next === "function"
+          ? next(densityProp ?? uncontrolledDensity)
+          : next;
+      if (densityProp === undefined) setUncontrolledDensity(resolved);
+      onDensityChange?.(resolved);
+    },
+    [densityProp, onDensityChange, uncontrolledDensity],
+  );
   const [visible, setVisible] =
     useState<Record<string, boolean>>(defaultVisible);
   const [panel, setPanel] = useState<Panel>(null);
@@ -494,7 +545,7 @@ export function DataGrid({
           const options =
             column.filterOptions ??
             (serverMode
-              ? column.filterOptions ?? []
+              ? (column.filterOptions ?? [])
               : uniqueCellValues(
                   records.map((record) => record.textCells[index]),
                 ));
@@ -518,7 +569,9 @@ export function DataGrid({
         return false;
       }
       return normalizedColumns.every((column, index) => {
-        const filter = activeQuery.filters[column.id]?.trim().toLocaleLowerCase();
+        const filter = activeQuery.filters[column.id]
+          ?.trim()
+          .toLocaleLowerCase();
         if (!filter) return true;
         const cell = record.textCells[index]?.toLocaleLowerCase() ?? "";
         return filterMeta[column.id]?.exact
@@ -557,7 +610,10 @@ export function DataGrid({
   const serverTotalItems =
     totalItemsProp ?? serverPagination?.totalItems ?? records.length;
   const totalPages = serverMode
-    ? Math.max(1, Math.ceil(serverTotalItems / Math.max(1, activeQuery.pageSize)))
+    ? Math.max(
+        1,
+        Math.ceil(serverTotalItems / Math.max(1, activeQuery.pageSize)),
+      )
     : legacyServerPage
       ? Math.max(1, serverPagination!.totalPages)
       : enabled.pagination
@@ -613,7 +669,9 @@ export function DataGrid({
     Boolean(toolbar) ||
     Boolean(createAction);
   const emptyMessage =
-    isFiltered && displayed.length === 0 ? (noResults ?? labels.noResults) : empty;
+    isFiltered && displayed.length === 0
+      ? (noResults ?? labels.noResults)
+      : empty;
   const allPageSelected =
     displayed.length > 0 &&
     displayed.every((record) => selected.has(record.id));
@@ -795,7 +853,7 @@ export function DataGrid({
       setPage(1);
       setPageSize(initialPageSize);
     }
-    setDensity("compact");
+    setDensity("comfortable");
     setVisible(defaultVisible);
     setPanel(null);
     clearSelection();
@@ -803,19 +861,20 @@ export function DataGrid({
   }
 
   const pages = pageNumbers(safePage, totalPages);
-  const rangeFrom = serverMode || legacyServerPage
-    ? serverTotalItems
-      ? (safePage - 1) * effectivePageSize + 1
-      : 0
-    : sorted.length
-      ? (safePage - 1) * effectivePageSize + 1
-      : 0;
-  const rangeTo = serverMode || legacyServerPage
-    ? Math.min(safePage * effectivePageSize, serverTotalItems)
-    : Math.min(safePage * effectivePageSize, sorted.length);
-  const rangeTotal = serverMode || legacyServerPage
-    ? serverTotalItems
-    : sorted.length;
+  const rangeFrom =
+    serverMode || legacyServerPage
+      ? serverTotalItems
+        ? (safePage - 1) * effectivePageSize + 1
+        : 0
+      : sorted.length
+        ? (safePage - 1) * effectivePageSize + 1
+        : 0;
+  const rangeTo =
+    serverMode || legacyServerPage
+      ? Math.min(safePage * effectivePageSize, serverTotalItems)
+      : Math.min(safePage * effectivePageSize, sorted.length);
+  const rangeTotal =
+    serverMode || legacyServerPage ? serverTotalItems : sorted.length;
   const canGoPrevious = serverMode
     ? safePage > 1
     : legacyServerPage
@@ -837,16 +896,70 @@ export function DataGrid({
     : undefined;
 
   const currentSort = activeQuery.sort;
+  const primaryColumn =
+    visibleColumns.find((column) => column.id === mobilePrimaryColumnId) ??
+    visibleColumns[0];
+  const statusColumn = visibleColumns.find(
+    (column) => column.id !== primaryColumn?.id && isStatusColumn(column),
+  );
+  const detailColumns = visibleColumns.filter(
+    (column) =>
+      column.id !== primaryColumn?.id && column.id !== statusColumn?.id,
+  );
+  function renderRowActions(recordId: string) {
+    if (!hasActions) return null;
+    return (
+      <div className="agency-data-grid-actions">
+        {showView && resolvedViewHref ? (
+          <LinkComponent
+            href={resolveRowHref(resolvedViewHref, recordId)}
+            className="agency-data-grid-action"
+            data-action="view"
+            aria-label={labels.view}
+            title={labels.view}
+          >
+            <GridIcon name="view" />
+          </LinkComponent>
+        ) : null}
+        {showEdit && onEditRow ? (
+          <button
+            type="button"
+            className="agency-data-grid-action"
+            data-action="edit"
+            aria-label={labels.edit}
+            title={labels.edit}
+            onClick={() => onEditRow(recordId)}
+          >
+            <GridIcon name="edit" />
+          </button>
+        ) : showEdit && editHref ? (
+          <LinkComponent
+            href={resolveRowHref(editHref, recordId)}
+            className="agency-data-grid-action"
+            data-action="edit"
+            aria-label={labels.edit}
+            title={labels.edit}
+          >
+            <GridIcon name="edit" />
+          </LinkComponent>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <>
       <div
         className="agency-data-grid"
         data-density={density}
+        data-mobile-view={mobileView}
+        data-mobile-active={isMobileViewport || undefined}
         data-paginated={enabled.pagination || undefined}
         data-loading={loading || undefined}
         data-server={serverMode || undefined}
-        data-total={serverMode || legacyServerPage ? serverTotalItems : rows.length}
+        data-total={
+          serverMode || legacyServerPage ? serverTotalItems : rows.length
+        }
         style={gridStyle}
       >
         {toast ? <GridToast message={toast} /> : null}
@@ -1195,281 +1308,386 @@ export function DataGrid({
             </div>
           ) : null}
 
-          <div className="agency-data-grid-table-wrap table-scroll">
-            <table
-              className="agency-data-grid-table"
-              aria-labelledby={caption ? `${gridId}-caption` : undefined}
-            >
-              {caption ? (
-                <caption id={`${gridId}-caption`} className="agency-sr-only">
-                  {caption}
-                </caption>
-              ) : null}
-              <thead>
-                <tr>
-                  {enabled.selection ? (
-                    <th
-                      scope="col"
-                      className="agency-data-grid-head agency-data-grid-head-check"
-                    >
-                      <Checkbox
-                        size="sm"
-                        checked={allPageSelected}
-                        indeterminate={somePageSelected}
-                        aria-label={labels.selectPage}
-                        onChange={(event) =>
-                          toggleDisplayed(event.target.checked)
-                        }
-                      />
-                    </th>
-                  ) : null}
-                  {enabled.rowNumbers ? (
-                    <th
-                      scope="col"
-                      className="agency-data-grid-head agency-data-grid-head-num"
-                    >
-                      <span className="agency-data-grid-head-label">
-                        {labels.rowNumber}
-                      </span>
-                    </th>
-                  ) : null}
-                  {visibleColumns.map((column) => {
-                    const sortedColumn = currentSort?.columnId === column.id;
-                    const sortable =
-                      enabled.sorting && column.sortable !== false;
-                    return (
+          {!isMobileViewport ? (
+            <div className="agency-data-grid-table-wrap table-scroll">
+              <table
+                className="agency-data-grid-table"
+                aria-labelledby={caption ? `${gridId}-caption` : undefined}
+              >
+                {caption ? (
+                  <caption id={`${gridId}-caption`} className="agency-sr-only">
+                    {caption}
+                  </caption>
+                ) : null}
+                <thead>
+                  <tr>
+                    {enabled.selection ? (
                       <th
-                        key={column.id}
                         scope="col"
-                        aria-sort={
-                          sortedColumn
-                            ? currentSort!.direction === "asc"
-                              ? "ascending"
-                              : "descending"
-                            : "none"
-                        }
-                        className={cx(
-                          "agency-data-grid-head",
-                          sortedColumn && "is-sorted",
-                          column.align === "right" && "text-right",
-                          column.align === "center" && "text-center",
-                          column.className,
-                        )}
-                        style={{
-                          width: column.width,
-                          minWidth: column.minWidth,
-                        }}
+                        className="agency-data-grid-head agency-data-grid-head-check"
                       >
-                        {sortable ? (
-                          <button
-                            type="button"
-                            className={cx(
-                              "agency-data-grid-sort-btn",
-                              sortedColumn && "is-sorted",
-                            )}
-                            onClick={() => toggleSort(column)}
-                          >
-                            <span>{column.label}</span>
-                            <GridIcon
-                              name={
-                                sortedColumn
-                                  ? currentSort!.direction === "asc"
-                                    ? "sortAsc"
-                                    : "sortDesc"
-                                  : "sort"
-                              }
-                              className={cx(
-                                "agency-data-grid-sort-icon",
-                                sortedColumn && "is-active",
-                              )}
-                            />
-                          </button>
-                        ) : (
-                          <span className="agency-data-grid-head-label">
-                            {column.label}
-                          </span>
-                        )}
+                        <Checkbox
+                          size="sm"
+                          checked={allPageSelected}
+                          indeterminate={somePageSelected}
+                          aria-label={labels.selectPage}
+                          onChange={(event) =>
+                            toggleDisplayed(event.target.checked)
+                          }
+                        />
                       </th>
-                    );
-                  })}
-                  {hasActions ? (
-                    <th
-                      scope="col"
-                      className="agency-data-grid-head agency-data-grid-head-action"
-                    >
-                      <span className="agency-sr-only">{labels.actions}</span>
-                    </th>
-                  ) : null}
-                </tr>
-              </thead>
-              <tbody>
-                {loading ? (
-                  <SkeletonRows
-                    columns={visibleColumns.length}
-                    selection={enabled.selection}
-                    rowNumbers={enabled.rowNumbers}
-                    actions={hasActions}
-                    density={density}
-                    count={
-                      enabled.pagination
-                        ? viewportPageSize
-                        : Math.min(viewportPageSize || initialPageSize, 5)
-                    }
-                  />
-                ) : displayed.length ? (
-                  displayed.map((record, rowIndex) => {
-                    const isSelected = selected.has(record.id);
-                    return (
-                      <tr
-                        key={record.id}
-                        data-selected={isSelected || undefined}
-                        className={cx(
-                          "agency-data-grid-row",
-                          onRowClick && "is-clickable",
-                        )}
-                        onClick={
-                          onRowClick ? () => onRowClick(record.id) : undefined
-                        }
+                    ) : null}
+                    {enabled.rowNumbers ? (
+                      <th
+                        scope="col"
+                        className="agency-data-grid-head agency-data-grid-head-num"
                       >
-                        {enabled.selection ? (
-                          <td
-                            className="agency-data-grid-cell agency-data-grid-cell-check"
-                            onClick={(event) => event.stopPropagation()}
-                          >
-                            <Checkbox
-                              size="sm"
-                              checked={isSelected}
-                              aria-label={labels.selectRow}
-                              onChange={() => toggleSelection(record.id)}
-                            />
-                          </td>
-                        ) : null}
-                        {enabled.rowNumbers ? (
-                          <td
-                            className={cx(
-                              "agency-data-grid-cell agency-data-grid-cell-num",
-                              density === "compact" && "is-compact",
-                            )}
-                          >
-                            {rowNumberAt(
-                              rowIndex,
-                              enabled.pagination,
-                              safePage,
-                              effectivePageSize,
-                            )}
-                          </td>
-                        ) : null}
-                        {visibleColumns.map((column) => {
-                          const cellIndex = normalizedColumns.findIndex(
-                            (candidate) => candidate.id === column.id,
-                          );
-                          return (
-                            <td
-                              key={column.id}
+                        <span className="agency-data-grid-head-label">
+                          {labels.rowNumber}
+                        </span>
+                      </th>
+                    ) : null}
+                    {visibleColumns.map((column) => {
+                      const sortedColumn = currentSort?.columnId === column.id;
+                      const sortable =
+                        enabled.sorting && column.sortable !== false;
+                      return (
+                        <th
+                          key={column.id}
+                          scope="col"
+                          aria-sort={
+                            sortedColumn
+                              ? currentSort!.direction === "asc"
+                                ? "ascending"
+                                : "descending"
+                              : "none"
+                          }
+                          className={cx(
+                            "agency-data-grid-head",
+                            sortedColumn && "is-sorted",
+                            column.align === "right" && "text-right",
+                            column.align === "center" && "text-center",
+                            column.className,
+                          )}
+                          style={{
+                            width: column.width,
+                            minWidth: column.minWidth,
+                          }}
+                        >
+                          {sortable ? (
+                            <button
+                              type="button"
                               className={cx(
-                                "agency-data-grid-cell",
+                                "agency-data-grid-sort-btn",
+                                sortedColumn && "is-sorted",
+                              )}
+                              onClick={() => toggleSort(column)}
+                            >
+                              <span>{column.label}</span>
+                              <GridIcon
+                                name={
+                                  sortedColumn
+                                    ? currentSort!.direction === "asc"
+                                      ? "sortAsc"
+                                      : "sortDesc"
+                                    : "sort"
+                                }
+                                className={cx(
+                                  "agency-data-grid-sort-icon",
+                                  sortedColumn && "is-active",
+                                )}
+                              />
+                            </button>
+                          ) : (
+                            <span className="agency-data-grid-head-label">
+                              {column.label}
+                            </span>
+                          )}
+                        </th>
+                      );
+                    })}
+                    {hasActions ? (
+                      <th
+                        scope="col"
+                        className="agency-data-grid-head agency-data-grid-head-action"
+                      >
+                        <span className="agency-sr-only">{labels.actions}</span>
+                      </th>
+                    ) : null}
+                  </tr>
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <SkeletonRows
+                      columns={visibleColumns.length}
+                      selection={enabled.selection}
+                      rowNumbers={enabled.rowNumbers}
+                      actions={hasActions}
+                      density={density}
+                      count={
+                        enabled.pagination
+                          ? viewportPageSize
+                          : Math.min(viewportPageSize || initialPageSize, 5)
+                      }
+                    />
+                  ) : displayed.length ? (
+                    displayed.map((record, rowIndex) => {
+                      const isSelected = selected.has(record.id);
+                      return (
+                        <tr
+                          key={record.id}
+                          data-selected={isSelected || undefined}
+                          className={cx(
+                            "agency-data-grid-row",
+                            onRowClick && "is-clickable",
+                          )}
+                          onClick={
+                            onRowClick ? () => onRowClick(record.id) : undefined
+                          }
+                        >
+                          {enabled.selection ? (
+                            <td
+                              className="agency-data-grid-cell agency-data-grid-cell-check"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <Checkbox
+                                size="sm"
+                                checked={isSelected}
+                                aria-label={labels.selectRow}
+                                onChange={() => toggleSelection(record.id)}
+                              />
+                            </td>
+                          ) : null}
+                          {enabled.rowNumbers ? (
+                            <td
+                              className={cx(
+                                "agency-data-grid-cell agency-data-grid-cell-num",
                                 density === "compact" && "is-compact",
-                                column.align === "right" && "text-right",
-                                column.align === "center" && "text-center",
-                                column.className,
                               )}
                             >
-                              {record.cells[cellIndex]}
+                              {rowNumberAt(
+                                rowIndex,
+                                enabled.pagination,
+                                safePage,
+                                effectivePageSize,
+                              )}
                             </td>
-                          );
-                        })}
-                        {hasActions ? (
-                          <td
-                            className="agency-data-grid-cell agency-data-grid-cell-action"
-                            onClick={(event) => event.stopPropagation()}
-                          >
-                            <div className="agency-data-grid-actions">
-                              {showView && resolvedViewHref ? (
-                                <LinkComponent
-                                  href={resolveRowHref(
-                                    resolvedViewHref,
-                                    record.id,
-                                  )}
-                                  className="agency-data-grid-action"
-                                  data-action="view"
-                                  aria-label={labels.view}
-                                  title={labels.view}
-                                >
-                                  <GridIcon name="view" />
-                                </LinkComponent>
-                              ) : null}
-                              {showEdit && onEditRow ? (
-                                <button
-                                  type="button"
-                                  className="agency-data-grid-action"
-                                  data-action="edit"
-                                  aria-label={labels.edit}
-                                  title={labels.edit}
-                                  onClick={() => onEditRow(record.id)}
-                                >
-                                  <GridIcon name="edit" />
-                                </button>
-                              ) : showEdit && editHref ? (
-                                <LinkComponent
-                                  href={resolveRowHref(editHref, record.id)}
-                                  className="agency-data-grid-action"
-                                  data-action="edit"
-                                  aria-label={labels.edit}
-                                  title={labels.edit}
-                                >
-                                  <GridIcon name="edit" />
-                                </LinkComponent>
-                              ) : null}
-                            </div>
-                          </td>
-                        ) : null}
-                      </tr>
-                    );
-                  })
-                ) : null}
-                {!loading && displayed.length ? (
-                  <FillerRows
-                    columns={visibleColumns.length}
-                    selection={enabled.selection}
-                    rowNumbers={enabled.rowNumbers}
-                    actions={hasActions}
-                    density={density}
-                    count={fillerCount}
-                  />
-                ) : null}
-                {!loading && !displayed.length ? (
-                  <tr>
-                    <td
-                      className="agency-data-grid-empty"
-                      colSpan={
-                        visibleColumns.length +
-                        (enabled.selection ? 1 : 0) +
-                        (enabled.rowNumbers ? 1 : 0) +
-                        (hasActions ? 1 : 0)
+                          ) : null}
+                          {visibleColumns.map((column) => {
+                            const cellIndex = normalizedColumns.findIndex(
+                              (candidate) => candidate.id === column.id,
+                            );
+                            return (
+                              <td
+                                key={column.id}
+                                className={cx(
+                                  "agency-data-grid-cell",
+                                  density === "compact" && "is-compact",
+                                  column.align === "right" && "text-right",
+                                  column.align === "center" && "text-center",
+                                  column.className,
+                                )}
+                              >
+                                {record.cells[cellIndex]}
+                              </td>
+                            );
+                          })}
+                          {hasActions ? (
+                            <td
+                              className="agency-data-grid-cell agency-data-grid-cell-action"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              {renderRowActions(record.id)}
+                            </td>
+                          ) : null}
+                        </tr>
+                      );
+                    })
+                  ) : null}
+                  {!loading && displayed.length ? (
+                    <FillerRows
+                      columns={visibleColumns.length}
+                      selection={enabled.selection}
+                      rowNumbers={enabled.rowNumbers}
+                      actions={hasActions}
+                      density={density}
+                      count={fillerCount}
+                    />
+                  ) : null}
+                  {!loading && !displayed.length ? (
+                    <tr>
+                      <td
+                        className="agency-data-grid-empty"
+                        colSpan={
+                          visibleColumns.length +
+                          (enabled.selection ? 1 : 0) +
+                          (enabled.rowNumbers ? 1 : 0) +
+                          (hasActions ? 1 : 0)
+                        }
+                      >
+                        <div className="agency-data-grid-empty-state">
+                          <span className="agency-data-grid-empty-icon">
+                            <GridIcon name="empty" className="h-6 w-6" />
+                          </span>
+                          <p>{emptyMessage}</p>
+                          {hasFilters ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={clearAllFilters}
+                            >
+                              {labels.clearAllFilters}
+                            </Button>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  ) : null}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+
+          {isMobileViewport ? (
+            <div
+              className="agency-data-grid-cards"
+              aria-labelledby={caption ? `${gridId}-caption` : undefined}
+            >
+              {loading ? (
+                Array.from(
+                  {
+                    length: enabled.pagination
+                      ? viewportPageSize
+                      : Math.min(viewportPageSize || initialPageSize, 5),
+                  },
+                  (_, index) => (
+                    <div
+                      key={`card-skeleton-${index}`}
+                      className="agency-data-grid-card agency-data-grid-card--skeleton"
+                      aria-hidden
+                    >
+                      <div className="agency-data-grid-card-skeleton-line agency-data-grid-card-skeleton-line--title" />
+                      <div className="agency-data-grid-card-skeleton-line" />
+                      <div className="agency-data-grid-card-skeleton-line" />
+                    </div>
+                  ),
+                )
+              ) : displayed.length ? (
+                displayed.map((record, rowIndex) => {
+                  const isSelected = selected.has(record.id);
+                  const primaryIndex = primaryColumn
+                    ? normalizedColumns.findIndex(
+                        (candidate) => candidate.id === primaryColumn.id,
+                      )
+                    : -1;
+                  const statusIndex = statusColumn
+                    ? normalizedColumns.findIndex(
+                        (candidate) => candidate.id === statusColumn.id,
+                      )
+                    : -1;
+                  return (
+                    <article
+                      key={record.id}
+                      className={cx(
+                        "agency-data-grid-card",
+                        onRowClick && "is-clickable",
+                      )}
+                      data-selected={isSelected || undefined}
+                      onClick={
+                        onRowClick ? () => onRowClick(record.id) : undefined
                       }
                     >
-                      <div className="agency-data-grid-empty-state">
-                        <span className="agency-data-grid-empty-icon">
-                          <GridIcon name="empty" className="h-6 w-6" />
-                        </span>
-                        <p>{emptyMessage}</p>
-                        {hasFilters ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={clearAllFilters}
-                          >
-                            {labels.clearAllFilters}
-                          </Button>
+                      <header className="agency-data-grid-card-header">
+                        <div className="agency-data-grid-card-heading">
+                          {enabled.selection ? (
+                            <div
+                              className="agency-data-grid-card-check"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <Checkbox
+                                size="sm"
+                                checked={isSelected}
+                                aria-label={labels.selectRow}
+                                onChange={() => toggleSelection(record.id)}
+                              />
+                            </div>
+                          ) : null}
+                          <div className="agency-data-grid-card-title-block">
+                            {enabled.rowNumbers ? (
+                              <span className="agency-data-grid-card-num">
+                                {rowNumberAt(
+                                  rowIndex,
+                                  enabled.pagination,
+                                  safePage,
+                                  effectivePageSize,
+                                )}
+                              </span>
+                            ) : null}
+                            <div className="agency-data-grid-card-title">
+                              {primaryIndex >= 0
+                                ? record.cells[primaryIndex]
+                                : null}
+                            </div>
+                          </div>
+                        </div>
+                        {statusIndex >= 0 ? (
+                          <div className="agency-data-grid-card-status">
+                            {record.cells[statusIndex]}
+                          </div>
                         ) : null}
-                      </div>
-                    </td>
-                  </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
+                      </header>
+                      {detailColumns.length ? (
+                        <dl className="agency-data-grid-card-fields">
+                          {detailColumns.map((column) => {
+                            const cellIndex = normalizedColumns.findIndex(
+                              (candidate) => candidate.id === column.id,
+                            );
+                            return (
+                              <div
+                                key={column.id}
+                                className="agency-data-grid-card-field"
+                              >
+                                <dt>{column.label}</dt>
+                                <dd>{record.cells[cellIndex]}</dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      ) : null}
+                      {hasActions ? (
+                        <footer
+                          className="agency-data-grid-card-footer"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {renderRowActions(record.id)}
+                        </footer>
+                      ) : null}
+                    </article>
+                  );
+                })
+              ) : (
+                <div className="agency-data-grid-card-empty">
+                  <div className="agency-data-grid-empty-state">
+                    <span className="agency-data-grid-empty-icon">
+                      <GridIcon name="empty" className="h-6 w-6" />
+                    </span>
+                    <p>{emptyMessage}</p>
+                    {hasFilters ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={clearAllFilters}
+                      >
+                        {labels.clearAllFilters}
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : null}
 
           {enabled.pagination ? (
             <div className="agency-data-grid-footer no-print">

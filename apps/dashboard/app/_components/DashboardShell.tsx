@@ -80,10 +80,7 @@ export function DashboardShell({
       frameExtra={<NavigationLoadingBar active={navigationPending} />}
     >
       {children}
-      <RouteLoadingOverlay
-        active={navigationPending}
-        label="Loading page…"
-      />
+      <RouteLoadingOverlay active={navigationPending} label="Loading page…" />
     </AppLayout>
   );
 }

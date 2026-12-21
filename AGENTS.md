@@ -2,7 +2,7 @@
 
 This repo is the source of truth for Mehbub Design System. Use **GitHub** (`origin`) for push, pull, and CI — not a second remote.
 
-**Primary flow is direct-to-`main`:** commit, validate (`pnpm ship` / test+build), push `origin/main` — no PR management. Package publish is **manual only** (`workflow_dispatch` or `pnpm release:publish`) — never automatic on push. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
+**Primary flow is direct-to-`main`:** commit, validate (`pnpm ship` / test+build), push `origin/main` — no PR management. Package publish runs automatically on push/merge to `main` when pending Changesets exist; `workflow_dispatch` and `pnpm release:publish` remain available. See [`docs/CLOUD-DEVELOPMENT.md`](docs/CLOUD-DEVELOPMENT.md).
 
 ## Environment
 
@@ -46,19 +46,18 @@ Mature components use **`/components/[slug]/`** as the studio (not a separate pl
 
 ## Publish paths
 
-| What                      | How                                                               |
-| ------------------------- | ----------------------------------------------------------------- |
-| **Studio (GitHub Pages)** | Push to `main` → `.github/workflows/docs.yml`                     |
-| **npm `@dechasaejara/*`** | Changeset → push `main` → **Actions → Release packages** (manual) |
-| **CI validation**         | `ci.yml` on `main` push (and any PRs if opened)                   |
+| What                      | How                                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| **Studio (GitHub Pages)** | Push to `main` → `.github/workflows/docs.yml`                                             |
+| **npm `@dechasaejara/*`** | Changeset → push/merge `main` → **Release packages** auto-runs (also `workflow_dispatch`) |
+| **CI validation**         | `ci.yml` on `main` push (and any PRs if opened)                                           |
 
 See `docs/CI-CD.md` and `docs/CLOUD-DEVELOPMENT.md`.
 
 ## Agent conventions
 
 - Commit on `main` (or a short-lived branch) and **push directly to `main`** after tests; do not open PRs for normal work
-- Include a Changeset whenever a publishable `@dechasaejara/*` package changes
-- Do not auto-publish; leave package release to `workflow_dispatch` / `pnpm release:publish`
+- Include a Changeset whenever a publishable `@dechasaejara/*` package changes so merge/push to `main` can auto-publish; `workflow_dispatch` / `pnpm release:publish` remain fallbacks
 - Minimal diffs; match existing patterns in adjacent files
 - Token-driven styles; no hardcoded client brands in shared packages
 - Do not amend published commits unless the user asks

@@ -1,13 +1,18 @@
 ﻿# Release process
 
-## Manual publish only
+## Auto-publish on `main`
 
-Packages are **never** auto-published on push to `main`. Code lands on `main` directly; you publish tested versions on demand:
+Packages publish automatically when a push or merge lands on `main` **and** pending Changesets exist:
 
-1. Commit + `pnpm ship` (or push) to `main` after local build/test/typecheck.
-2. When ready: **Actions → Release packages → Run workflow**, or `pnpm release:publish`.
+1. Commit + `pnpm ship` (or merge a PR) to `main` after local build/test/typecheck.
+2. `release.yml` runs on that `main` push (and still supports **Actions → Release packages → Run workflow**).
 
-`release.yml` (`workflow_dispatch` only) then:
+Loop protection:
+
+- Skip when the commit message starts with `chore: release packages` or the actor is `github-actions[bot]`.
+- If there are no pending `.changeset/*.md` files (excluding `README.md`), the automatic run exits as a no-op.
+
+`release.yml` then:
 
 1. Runs `build`, `test`, `typecheck`, and `lint`
 2. Validates `NODE_AUTH_TOKEN` is raw `ghp_…` or `github_pat_…`
@@ -15,19 +20,20 @@ Packages are **never** auto-published on push to `main`. Code lands on `main` di
 4. Re-runs build/test/typecheck after a version bump
 5. Publishes `@dechasaejara/*` and commits `chore: release packages` + tags
 
+Local fallback: `pnpm release:publish`.
+
 ## Author flow
 
 1. Work on `main` (or a short-lived branch that `pnpm ship` fast-forwards into `main`).
 2. Add a Changeset when publishable packages change (`pnpm changeset`).
-3. `pnpm ship` → validates and pushes `origin/main`.
-4. Publish when ready (Actions or `pnpm release:publish`).
+3. `pnpm ship` or merge to `main` → CI validates; Release packages publishes when Changesets are present.
 
 ## Commands
 
 | Goal                                 | Command                                   |
 | ------------------------------------ | ----------------------------------------- |
 | **Land on main** (validate + push)   | `pnpm ship`                               |
-| **Publish from Actions (preferred)** | Actions → Release packages → Run workflow |
+| **Publish from Actions (manual)**    | Actions → Release packages → Run workflow |
 | **Publish from machine (on `main`)** | `pnpm release:publish`                    |
 | **Check registry**                   | `pnpm packages:status`                    |
 
@@ -35,7 +41,8 @@ Packages are **never** auto-published on push to `main`. Code lands on `main` di
 pnpm changeset
 git add -A && git commit -m "feat: ..."
 pnpm ship
-# later, when ready to publish:
+# merge/push to main auto-publishes when Changesets exist
+# fallback:
 pnpm release:publish
 # or Actions → Release packages → Run workflow
 ```

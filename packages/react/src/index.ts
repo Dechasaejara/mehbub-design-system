@@ -148,6 +148,7 @@ export {
   TabsTrigger,
   TabsContent,
   FormModal,
+  ConfirmDialog,
 } from "./interactive/index.js";
 export type {
   CheckboxProps,
@@ -199,6 +200,8 @@ export type {
   TabsClassNames,
   FormModalProps,
   FormModalClassNames,
+  ConfirmDialogProps,
+  ConfirmDialogClassNames,
 } from "./interactive/index.js";
 
 /**
@@ -291,7 +294,9 @@ export type {
 export { DataGrid, DEFAULT_LABELS, DEFAULT_QUERY } from "./data-grid/index.js";
 export type {
   DataGridColumn,
+  DataGridDensity,
   DataGridFeatures,
+  DataGridMobileView,
   DataGridProps,
   DataGridQuery,
   DataGridSort,
@@ -325,10 +330,20 @@ export {
   SectionErrorState,
   ListGridSkeleton,
   PageLoadingState,
+  KpiWidget,
+  KpiWidgetGrid,
+  ThemeSwitcher,
 } from "./admin-ui/index.js";
 export type {
   AdminStatusBadgeProps,
+  AdminEmptyStateProps,
   AdminPageHeaderProps,
   QueryErrorState,
   StatusBadgeTone,
+  KpiWidgetProps,
+  KpiWidgetGridProps,
+  KpiWidgetTone,
+  KpiWidgetTrend,
+  ThemeSwitcherProps,
+  ThemeSwitcherBrand,
 } from "./admin-ui/index.js";

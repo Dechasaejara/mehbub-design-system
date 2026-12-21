@@ -39,7 +39,10 @@ export function DocsPage({
           <p className="agency-page-header-desc">{description}</p>
         </div>
         <div className="agency-page-header-meta">
-          <nav className="docs-breadcrumb route-breadcrumb" aria-label="Breadcrumb">
+          <nav
+            className="docs-breadcrumb route-breadcrumb"
+            aria-label="Breadcrumb"
+          >
             <Link href={breadcrumbParent.href}>{breadcrumbParent.label}</Link>
             <span aria-hidden="true"> / </span>
             <span>{title}</span>

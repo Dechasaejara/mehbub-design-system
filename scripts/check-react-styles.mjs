@@ -120,7 +120,12 @@ for (const preset of DESIGN_STYLE_PRESETS) {
   }
 }
 
-const shellChromePath = join(reactRoot, "styles", "presets", "shell-chrome.css");
+const shellChromePath = join(
+  reactRoot,
+  "styles",
+  "presets",
+  "shell-chrome.css",
+);
 if (!existsSync(shellChromePath)) {
   fail(`missing shared shell chrome ${shellChromePath}`);
 }

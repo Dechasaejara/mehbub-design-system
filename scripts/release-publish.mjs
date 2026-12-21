@@ -2,8 +2,8 @@
 /**
  * Manual package release (local or after CI is green on main).
  *
- * Preferred path after work is on main: Actions → Release packages → Run workflow
- * (workflow_dispatch only — never auto-publishes on push to main).
+ * Preferred path after work is on main: push/merge with pending Changesets
+ * (release.yml auto-runs). workflow_dispatch remains a manual trigger.
  *
  * Local mirror of that gate (run on main after pnpm ship):
  *   validate NODE_AUTH_TOKEN → build → test → typecheck → version → publish → push
@@ -125,7 +125,7 @@ try {
 
   console.log("\nDone. Run `pnpm packages:status` to confirm registry sync.");
   console.log(
-    "Tip: preferred path is Actions → Release packages → Run workflow (manual).",
+    "Tip: preferred path is push/merge to main with pending Changesets (auto Release packages).",
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

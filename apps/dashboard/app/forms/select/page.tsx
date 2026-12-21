@@ -123,11 +123,7 @@ export default function FormSelectPage() {
           code={`<Select label="Label Six" options={CHOICES} defaultValue="1" />\n<Combobox label="Searchable" options={CITIES} />`}
         >
           <div className="mehbub-select-grid">
-            <Select
-              label="Label Six"
-              options={CHOICES}
-              defaultValue="1"
-            />
+            <Select label="Label Six" options={CHOICES} defaultValue="1" />
             <Combobox
               label="Searchable"
               placeholder="Filter cities…"
@@ -144,9 +140,24 @@ export default function FormSelectPage() {
           code={`<Select size="sm" label="Small" options={CHOICES} />\n<Select size="md" label="Default" options={CHOICES} />\n<Select size="lg" label="Large" options={CHOICES} />`}
         >
           <Stack gap="md">
-            <Select size="sm" label="Small" options={CHOICES} defaultValue="1" />
-            <Select size="md" label="Default" options={CHOICES} defaultValue="2" />
-            <Select size="lg" label="Large" options={CHOICES} defaultValue="3" />
+            <Select
+              size="sm"
+              label="Small"
+              options={CHOICES}
+              defaultValue="1"
+            />
+            <Select
+              size="md"
+              label="Default"
+              options={CHOICES}
+              defaultValue="2"
+            />
+            <Select
+              size="lg"
+              label="Large"
+              options={CHOICES}
+              defaultValue="3"
+            />
           </Stack>
         </SelectDemoCard>
 
