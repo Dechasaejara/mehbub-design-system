@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.13.1
+
+### Patch Changes
+
+- c53c9cd: Select/Combobox: `searchText` on options is used for filtering only and is never rendered as a visible description line.
+
 ## 0.13.0
 
 ### Minor Changes
