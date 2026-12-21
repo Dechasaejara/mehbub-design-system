@@ -2,8 +2,8 @@
 
 ## Flow
 
-1. Push Changesets + code to `main` (`pnpm ship`). Push does **not** publish.
-2. When ready, run **Actions → Release packages → Run workflow** (`workflow_dispatch` only), or `pnpm release:publish`.
+1. Push Changesets + code to `main` (`pnpm ship` or merge).
+2. **Release packages** runs automatically on that `main` push when pending Changesets exist. Manual fallback: **Actions → Release packages → Run workflow**, or `pnpm release:publish`.
 3. That applies Changesets, publishes `@dechasaejara/*`, and commits version bumps when needed.
 4. `docs.yml` redeploys the dashboard studio as needed.
 

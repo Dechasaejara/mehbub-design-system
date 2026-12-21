@@ -11,7 +11,7 @@ pnpm ship              # build/test/typecheck + push origin/main
 pnpm release:publish   # optional local publish on main (or Actions → Release packages)
 ```
 
-`pnpm run deploy:design-system` is a legacy Windows helper; prefer `pnpm ship` + manual **Release packages**. Publishing is never automatic on push to `main`.
+`pnpm run deploy:design-system` is a legacy Windows helper; prefer `pnpm ship`. Publishing runs automatically on push to `main` when pending Changesets exist; **Release packages** can still be dispatched manually.
 
 ## Requirements
 

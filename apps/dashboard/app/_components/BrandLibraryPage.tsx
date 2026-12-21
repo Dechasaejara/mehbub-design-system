@@ -147,7 +147,7 @@ const SAMPLE_THEME_PRESETS: SampleThemePreset[] = [
     description:
       "Ministry of Revenues seal — cerulean, gold emblem, and silver.",
     light: {
-      primary: "#1D83D4",
+      primary: "#1874BB",
       accent: "#FFB800",
       secondary: "#BAC2CC",
       background: "#F3F8FC",
