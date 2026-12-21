@@ -60,7 +60,7 @@ jobs:
         run: |
           echo "No pending Changesets — automatic release is a no-op."
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: github.event_name == 'workflow_dispatch' || steps.changesets.outputs.pending == 'true'
         with:
           version: 9.15.4
