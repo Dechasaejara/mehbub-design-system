@@ -128,6 +128,30 @@ describe("Phase 3 components", () => {
     expect(onChange).toHaveBeenCalledWith("et");
   });
 
+  it("Select matches searchText without rendering it as a second line", () => {
+    withProvider(
+      <Combobox
+        label="Facility"
+        options={[
+          {
+            value: "f1",
+            label: "Addis Plant",
+            searchText: "አዲስ ፋብሪካ f1",
+          },
+          { value: "f2", label: "Bahir Dar Plant" },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox", { name: "Facility" }));
+    expect(screen.getByRole("option", { name: /Addis Plant/ })).toBeTruthy();
+    expect(screen.queryByText("አዲስ ፋብሪካ f1")).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "አዲስ" },
+    });
+    expect(screen.getByRole("option", { name: /Addis Plant/ })).toBeTruthy();
+    expect(screen.queryByText("Bahir Dar Plant")).toBeNull();
+  });
+
   it("DateField updates and clears date values", () => {
     const onChange = vi.fn();
     withProvider(

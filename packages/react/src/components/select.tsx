@@ -12,6 +12,8 @@ export type SelectOption = {
   value: string;
   label: string;
   description?: string;
+  /** Extra terms used only for searchable filtering — never rendered. */
+  searchText?: string;
   disabled?: boolean;
 };
 
@@ -126,7 +128,8 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       return options.filter(
         (opt) =>
           opt.label.toLowerCase().includes(q) ||
-          opt.description?.toLowerCase().includes(q),
+          opt.description?.toLowerCase().includes(q) ||
+          opt.searchText?.toLowerCase().includes(q),
       );
     }, [options, searchable, query]);
 
