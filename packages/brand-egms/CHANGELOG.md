@@ -1,5 +1,16 @@
 # @dechasaejara/brand-egms
 
+## 0.4.0
+
+### Minor Changes
+
+- 98a4b23: DataGrid mobile card-list mode and controlled density; ship KpiWidget, ThemeSwitcher, and ConfirmDialog; extend AdminEmptyState, AdminStatusBadge, and FormModal wide size; add EGMS warning semantic tokens through the themes pipeline. Darken EGMS light primary to `#1874BB` so white on-primary text meets WCAG AA. Auto-publish packages on merge to `main` when Changesets are pending.
+
+### Patch Changes
+
+- Updated dependencies [98a4b23]
+  - @dechasaejara/themes@0.6.0
+
 ## 0.3.0
 
 ### Minor Changes

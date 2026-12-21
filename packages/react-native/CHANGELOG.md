@@ -1,5 +1,12 @@
 # @dechasaejara/react-native
 
+## 0.2.5
+
+### Patch Changes
+
+- Updated dependencies [98a4b23]
+  - @dechasaejara/themes@0.6.0
+
 ## 0.2.4
 
 ### Patch Changes
