@@ -7,6 +7,53 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M6 10.5V20h4v-6h4v6h4v-9.5" />
     </>
   ),
+  org: (
+    <>
+      <path d="M4 21V7h10v14H4z" />
+      <path d="M14 11h6v10h-6" />
+      <path d="M7 11h2M7 15h2M7 19h2M11 11h2M11 15h2M11 19h2" />
+    </>
+  ),
+  facility: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M5 21V9l7-5 7 5v12" />
+      <path d="M10 21v-6h4v6" />
+      <path d="M9 12h.01M15 12h.01" />
+    </>
+  ),
+  stamp: (
+    <>
+      <path d="M12 3a5 5 0 0 1 3 9.1V14H9v-1.9A5 5 0 0 1 12 3z" />
+      <path d="M8 17h8v4H8z" />
+    </>
+  ),
+  license: (
+    <>
+      <path d="M7 3h8l4 4v14H7V3z" />
+      <path d="M15 3v4h4M9 13h6M9 17h4" />
+    </>
+  ),
+  uid: (
+    <>
+      <path d="M5 7V5h2M17 5h2v2M19 17v2h-2M7 19H5v-2" />
+      <path d="M8 12h8M12 8v8" />
+    </>
+  ),
+  audit: (
+    <>
+      <path d="M8 4h8v3H8z" />
+      <path d="M6 7h12v13H6z" />
+      <path d="M9 12h6M9 16h4" />
+    </>
+  ),
+  ref: <path d="M5 4h11a2 2 0 0 1 2 2v15l-7-3-7 3V6a2 2 0 0 1 2-2z" />,
+  report: (
+    <>
+      <path d="M5 19V10M10 19V5M15 19v-6" />
+      <path d="M4 19h16" />
+    </>
+  ),
   grid: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="1" />
