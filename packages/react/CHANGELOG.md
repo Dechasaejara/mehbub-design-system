@@ -1,5 +1,11 @@
 # @dechasaejara/react
 
+## 0.13.2
+
+### Patch Changes
+
+- ae5dd6b: Add EGMS domain icons (org, facility, stamp, license, uid, audit, ref, report) to shell NavIcon.
+
 ## 0.13.1
 
 ### Patch Changes
