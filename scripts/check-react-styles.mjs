@@ -104,7 +104,12 @@ const DESIGN_STYLE_PRESETS = [
   "glassmorphism",
   "neumorphism",
   "neobrutalism",
+  "clay",
   "bento",
+  "editorial",
+  "dense",
+  "y2k",
+  "aurora",
 ];
 for (const preset of DESIGN_STYLE_PRESETS) {
   const presetPath = join(reactRoot, "styles", "presets", `${preset}.css`);
@@ -118,6 +123,23 @@ for (const preset of DESIGN_STYLE_PRESETS) {
   if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(presetCss)) {
     fail(`${preset}.css must not set brand colors or fonts`);
   }
+}
+
+const coveragePath = join(
+  reactRoot,
+  "styles",
+  "presets",
+  "preset-coverage.css",
+);
+if (!existsSync(coveragePath)) {
+  fail(`missing shared preset coverage ${coveragePath}`);
+}
+const coverageCss = readFileSync(coveragePath, "utf8");
+if (!coverageCss.includes(".agency-root[data-design-style]")) {
+  fail("preset-coverage.css must target .agency-root[data-design-style]");
+}
+if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(coverageCss)) {
+  fail("preset-coverage.css must not set brand colors or fonts");
 }
 
 const shellChromePath = join(

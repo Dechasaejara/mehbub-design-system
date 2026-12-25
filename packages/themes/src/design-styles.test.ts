@@ -21,15 +21,19 @@ function contrast(a: string, b: string): number {
 }
 
 describe("design styles", () => {
-  it("exposes the seven production styles", () => {
+  it("exposes the eleven production styles", () => {
     expect([...DESIGN_STYLES]).toEqual([
       "modern",
       "minimalist",
-      "flat",
       "glassmorphism",
       "neumorphism",
       "neobrutalism",
+      "clay",
       "bento",
+      "editorial",
+      "dense",
+      "y2k",
+      "aurora",
     ]);
   });
 
@@ -45,7 +49,7 @@ describe("design styles", () => {
     for (const designStyle of [
       "modern",
       "minimalist",
-      "flat",
+      "clay",
       "glassmorphism",
     ] as const) {
       const variables = themeToCssVariables(defaultTheme, "light", {
@@ -59,7 +63,7 @@ describe("design styles", () => {
 
   it("never drops brand colors or fonts for non-modern styles", () => {
     const variables = themeToCssVariables(defaultTheme, "dark", {
-      designStyle: "flat",
+      designStyle: "editorial",
     });
     expect(variables["--agency-color-action-primary"]).toBeDefined();
     expect(variables["--agency-color-bg-background"]).toBeDefined();

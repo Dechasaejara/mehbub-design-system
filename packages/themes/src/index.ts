@@ -250,17 +250,35 @@ function shadowToCss(shadow: ThemeShadow): string {
  * Design styles control geometry and material (radius, shadow, glass).
  * Brand themes control palette and typography only.
  * `modern` is the Mehbub admin-shell preset (owned by `styles/presets/modern.css`).
+ * The 11 production styles follow the studio reference set. `flat` remains a
+ * legacy alias of `minimalist` so existing apps keep compiling.
  */
 export const DESIGN_STYLES = [
   "modern",
   "minimalist",
-  "flat",
   "glassmorphism",
   "neumorphism",
   "neobrutalism",
+  "clay",
   "bento",
+  "editorial",
+  "dense",
+  "y2k",
+  "aurora",
 ] as const;
-export type DesignStyle = (typeof DESIGN_STYLES)[number];
+export const LEGACY_DESIGN_STYLES = ["flat"] as const;
+export type DesignStyle =
+  (typeof DESIGN_STYLES)[number] | (typeof LEGACY_DESIGN_STYLES)[number];
+
+export function normalizeDesignStyle(
+  value: string | null | undefined,
+): DesignStyle {
+  if (value === "flat") return "minimalist";
+  if (DESIGN_STYLES.includes(value as (typeof DESIGN_STYLES)[number])) {
+    return value as DesignStyle;
+  }
+  return "modern";
+}
 
 export type ThemeCssVariableOptions = {
   designStyle?: DesignStyle;

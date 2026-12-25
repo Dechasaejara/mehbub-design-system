@@ -1,0 +1,71 @@
+/*
+ * Design style: dense (compact admin chrome, tight radii, accent top rules).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="dense"] {
+    --agency-radius-sm: 2px;
+    --agency-radius-md: 2px;
+    --agency-radius-lg: 2px;
+    --agency-radius-pill: 2px;
+    --agency-shadow-sm: none;
+    --agency-shadow-md: none;
+    --agency-button-border-width: 1px;
+    --agency-card-padding: 0.65rem;
+    --control-sm: 1.75rem;
+    --control-md: 2rem;
+    --control-lg: 2.25rem;
+    font-size: 0.875rem;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-button {
+    border-radius: 2px;
+    min-height: var(--control-md);
+    padding-block: 0.2rem;
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-card,
+  .agency-root[data-design-style="dense"] .agency-page-header {
+    border-radius: 2px;
+    border-top: 3px solid var(--accent-primary);
+    padding: 0.65rem;
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-input,
+  .agency-root[data-design-style="dense"] .agency-textarea,
+  .agency-root[data-design-style="dense"] .agency-select-trigger {
+    border-radius: 2px;
+    min-height: var(--control-md);
+    font-size: 1rem;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-sidebar-nav,
+  .agency-root[data-design-style="dense"] .agency-nav-item {
+    gap: 0.15rem;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-nav-item {
+    min-height: 1.85rem;
+    border-radius: 2px;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-page-header-title {
+    font-size: 1.05rem;
+    letter-spacing: 0;
+  }
+
+  .agency-root[data-design-style="dense"] .agency-sidebar,
+  .agency-root[data-design-style="dense"] .agency-topbar {
+    box-shadow: none;
+    border-color: var(--border-subtle);
+  }
+
+  .agency-root[data-design-style="dense"] .agency-topbar {
+    min-height: 2.75rem;
+    border-top: 3px solid var(--accent-primary);
+  }
+}

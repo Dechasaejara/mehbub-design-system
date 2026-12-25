@@ -25,11 +25,20 @@ describe("AgencyProvider designStyle", () => {
       </AgencyProvider>,
     );
     const root = rootOf(container);
-    expect(root.getAttribute("data-design-style")).toBe("flat");
+    expect(root.getAttribute("data-design-style")).toBe("minimalist");
     expect(root.getAttribute("data-color-mode")).toBe("dark");
     expect(
       root.style.getPropertyValue("--agency-color-action-primary"),
     ).not.toBe("");
+  });
+
+  it("applies a new production style such as clay", () => {
+    const { container } = render(
+      <AgencyProvider designStyle="clay">
+        <span />
+      </AgencyProvider>,
+    );
+    expect(rootOf(container).getAttribute("data-design-style")).toBe("clay");
   });
 
   it("does not set inline geometry for non-modern styles", () => {

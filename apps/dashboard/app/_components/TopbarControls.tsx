@@ -10,11 +10,16 @@ import { useDashboardTheme } from "../../lib/dashboard-theme-context";
 const STYLE_LABELS: Record<DesignStyle, string> = {
   modern: "Modern",
   minimalist: "Minimalist",
-  flat: "Flat",
+  flat: "Minimalist",
   glassmorphism: "Glassmorphism",
   neumorphism: "Neumorphism",
   neobrutalism: "Neobrutalism",
+  clay: "Clay",
   bento: "Bento",
+  editorial: "Editorial",
+  dense: "Dense",
+  y2k: "Y2K",
+  aurora: "Aurora",
 };
 
 const STYLE_OPTIONS = DESIGN_STYLES.map((style) => ({

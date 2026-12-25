@@ -11,6 +11,7 @@ import React, {
 import { AgencyProvider } from "@dechasaejara/react";
 import {
   DESIGN_STYLES,
+  normalizeDesignStyle,
   resolveTheme,
   themeToCssVariables,
   type DesignStyle,
@@ -70,8 +71,12 @@ function readStoredDesignStyle(): DesignStyle {
   // Modern (Mehbub) is the product default. Persist it when unset/invalid.
   if (typeof window === "undefined") return "modern";
   const stored = window.localStorage.getItem(DESIGN_STYLE_STORAGE_KEY);
-  if (DESIGN_STYLES.includes(stored as DesignStyle)) {
-    return stored as DesignStyle;
+  const normalized = normalizeDesignStyle(stored);
+  if (stored && stored !== normalized) {
+    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, normalized);
+  }
+  if (DESIGN_STYLES.includes(normalized as (typeof DESIGN_STYLES)[number])) {
+    return normalized;
   }
   window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, "modern");
   return "modern";
@@ -202,8 +207,9 @@ export function DashboardThemeProvider({
   }, []);
 
   const setDesignStyle = useCallback((next: DesignStyle) => {
-    setDesignStyleState(next);
-    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, next);
+    const normalized = normalizeDesignStyle(next);
+    setDesignStyleState(normalized);
+    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, normalized);
   }, []);
 
   const setDensity = useCallback((next: StudioDensity) => {

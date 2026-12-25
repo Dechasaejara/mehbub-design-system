@@ -1,0 +1,102 @@
+/*
+ * Shared component coverage for every design style.
+ * Uses geometry tokens from the active preset so new primitives stay styled.
+ * Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style]
+    :is(
+      .agency-button,
+      .agency-input,
+      .agency-textarea,
+      .agency-select-trigger,
+      .agency-date-input,
+      .agency-datepicker-input,
+      .agency-topbar-search-input,
+      .agency-topbar-select,
+      .agency-file-upload-dropzone,
+      .agency-slider
+    ) {
+    border-radius: var(--agency-radius-md, 8px);
+  }
+
+  .agency-root[data-design-style]
+    :is(
+      .agency-card,
+      .agency-page-header,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-empty-state,
+      .agency-kpi-widget,
+      .agency-admin-empty-state,
+      .agency-section-panel
+    ) {
+    border-radius: var(--agency-radius-lg, 12px);
+  }
+
+  .agency-root[data-design-style] .agency-message {
+    border-radius: var(--agency-radius-md, 8px);
+  }
+
+  .agency-root[data-design-style]
+    :is(
+      .agency-badge,
+      .agency-tag,
+      .agency-tabs-trigger,
+      .agency-pagination .agency-button
+    ) {
+    border-radius: var(--agency-radius-sm, 4px);
+  }
+
+  .agency-root[data-design-style]
+    :is(
+      .agency-dialog,
+      .agency-drawer-panel,
+      .agency-dropdown-content,
+      .agency-select-popover,
+      .agency-tooltip
+    ) {
+    box-shadow: var(--agency-shadow-md, var(--shadow-overlay));
+  }
+
+  .agency-root[data-design-style]
+    :is(.agency-data-grid, .agency-table, .studio-table) {
+    border-radius: var(--agency-radius-lg, 12px);
+    overflow: hidden;
+  }
+
+  .agency-root[data-design-style] .agency-skeleton {
+    border-radius: var(--agency-radius-sm, 4px);
+    background: var(--surface-sunken, var(--agency-color-surface));
+  }
+
+  .agency-root[data-design-style] .agency-file-upload-dropzone {
+    border-color: var(
+      --agency-color-border-control,
+      var(--color-border-control)
+    );
+    background: var(--surface-card, var(--agency-color-surface));
+    color: var(--text-primary, var(--agency-color-text));
+  }
+
+  .agency-root[data-design-style] .agency-empty-state {
+    background: var(--surface-card, var(--agency-color-surface));
+    color: var(--text-primary, var(--agency-color-text));
+    border: 1px solid var(--border-subtle, var(--agency-color-border));
+  }
+
+  .agency-root[data-design-style] .agency-drawer-panel,
+  .agency-root[data-design-style] .agency-dialog-panel {
+    background: var(--surface-card, var(--agency-color-surface));
+    color: var(--text-primary, var(--agency-color-text));
+  }
+
+  .agency-root[data-design-style] .agency-chart,
+  .agency-root[data-design-style] .agency-bar-chart,
+  .agency-root[data-design-style] .agency-donut-chart,
+  .agency-root[data-design-style] .agency-sparkline {
+    color: var(--text-primary, var(--agency-color-text));
+  }
+}
