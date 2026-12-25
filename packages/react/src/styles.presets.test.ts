@@ -35,9 +35,13 @@ describe("design style presets", () => {
     const path = join(presetsDir, "preset-coverage.css");
     expect(existsSync(path)).toBe(true);
     const css = readFileSync(path, "utf8");
-    expect(css).toContain(".agency-root[data-design-style]");
+    expect(css).toContain(":is(html, .agency-root)[data-design-style]");
     expect(css).toContain(".agency-drawer-panel");
     expect(css).toContain(".agency-file-upload-dropzone");
+    expect(css).toContain(".agency-switch");
+    expect(css).toContain(".agency-checkbox-indicator");
+    expect(css).toContain('data-design-style="neobrutalism"');
+    expect(css).toContain("html, .agency-root");
     expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
   });
 

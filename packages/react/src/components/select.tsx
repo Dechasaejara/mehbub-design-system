@@ -267,6 +267,13 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                 "agency-select-popover--portal",
                 classNames?.popover,
               )}
+              data-design-style={
+                triggerRef.current
+                  ?.closest(".agency-root")
+                  ?.getAttribute("data-design-style") ??
+                document.documentElement.dataset.designStyle ??
+                undefined
+              }
               style={{
                 top: coords.top,
                 left: coords.left,

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { createPortal } from "react-dom";
 import { cx } from "@dechasaejara/utils";
 
 export type DrawerProps = {
@@ -80,13 +81,20 @@ export function Drawer({
     };
   }, [isOpen, setOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  const host =
+    document.querySelector<HTMLElement>(".agency-root") ?? document.body;
+  const designStyle =
+    host.getAttribute("data-design-style") ??
+    document.documentElement.dataset.designStyle;
+
+  return createPortal(
     <div
       className={cx("agency-drawer", className)}
       data-side={side}
       data-state="open"
+      data-design-style={designStyle}
       onClick={() => setOpen(false)}
     >
       <div
@@ -101,6 +109,7 @@ export function Drawer({
         <h2 id={titleId}>{title}</h2>
         {children}
       </div>
-    </div>
+    </div>,
+    host,
   );
 }

@@ -35,6 +35,8 @@
     box-shadow: var(--agency-aurora-glow);
   }
 
+  .agency-root[data-design-style="aurora"] .agency-workspace-page,
+  .agency-root[data-design-style="aurora"] .dashboard-route-stage,
   .agency-root[data-design-style="aurora"] .dashboard-main,
   .agency-root[data-design-style="aurora"] .agency-app-shell-main {
     background: linear-gradient(

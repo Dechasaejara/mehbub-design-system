@@ -135,8 +135,8 @@ if (!existsSync(coveragePath)) {
   fail(`missing shared preset coverage ${coveragePath}`);
 }
 const coverageCss = readFileSync(coveragePath, "utf8");
-if (!coverageCss.includes(".agency-root[data-design-style]")) {
-  fail("preset-coverage.css must target .agency-root[data-design-style]");
+if (!coverageCss.includes("[data-design-style]")) {
+  fail("preset-coverage.css must target [data-design-style]");
 }
 if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(coverageCss)) {
   fail("preset-coverage.css must not set brand colors or fonts");

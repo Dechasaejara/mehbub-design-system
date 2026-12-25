@@ -1,102 +1,253 @@
 /*
  * Shared component coverage for every design style.
- * Uses geometry tokens from the active preset so new primitives stay styled.
- * Brand colors and fonts are never set here.
+ * Applies the active preset tokens and material to the full component set,
+ * including overlays. Brand colors and fonts are never set here.
  */
 @layer agency.tokens, agency.components, agency.presets;
 
 @layer agency.presets {
-  .agency-root[data-design-style]
+  :is(html, .agency-root)[data-design-style]
     :is(
-      .agency-button,
-      .agency-input,
-      .agency-textarea,
-      .agency-select-trigger,
-      .agency-date-input,
-      .agency-datepicker-input,
-      .agency-topbar-search-input,
-      .agency-topbar-select,
       .agency-file-upload-dropzone,
-      .agency-slider
+      .agency-checkbox-indicator,
+      .agency-radio-indicator,
+      .agency-tabs-list,
+      .agency-tabs-trigger,
+      .agency-pagination .agency-button,
+      .agency-dropdown-trigger,
+      .agency-toast
     ) {
     border-radius: var(--agency-radius-md, 8px);
   }
 
-  .agency-root[data-design-style]
+  :is(html, .agency-root)[data-design-style]
     :is(
       .agency-card,
       .agency-page-header,
+      .agency-dialog,
       .agency-dialog-panel,
       .agency-drawer-panel,
       .agency-empty-state,
       .agency-kpi-widget,
       .agency-admin-empty-state,
-      .agency-section-panel
+      .agency-section-panel,
+      .agency-data-grid,
+      .agency-data-grid-shell,
+      .agency-table,
+      .studio-table,
+      .agency-select-popover,
+      .agency-dropdown-content,
+      .agency-message
     ) {
     border-radius: var(--agency-radius-lg, 12px);
   }
 
-  .agency-root[data-design-style] .agency-message {
-    border-radius: var(--agency-radius-md, 8px);
+  :is(html, .agency-root)[data-design-style]
+    :is(.agency-badge, .agency-tag, .agency-skeleton) {
+    border-radius: var(--agency-radius-sm, 4px);
   }
 
-  .agency-root[data-design-style]
+  :is(html, .agency-root)[data-design-style]
     :is(
+      .agency-card,
+      .agency-page-header,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-toast,
+      .agency-select-popover,
+      .agency-dropdown-content,
+      .agency-data-grid-shell,
+      .agency-kpi-widget,
+      .agency-empty-state
+    ) {
+    box-shadow: var(--agency-shadow-md, var(--shadow-card));
+  }
+
+  :is(html, .agency-root)[data-design-style]
+    :is(
+      .agency-input,
+      .agency-textarea,
+      .agency-select-trigger,
+      .agency-checkbox-indicator,
+      .agency-radio-indicator,
+      .agency-file-upload-dropzone
+    ) {
+    border-width: var(--agency-button-border-width, 1px);
+    border-style: solid;
+  }
+
+  :is(html, .agency-root)[data-design-style] .agency-switch {
+    border-radius: var(--agency-radius-pill, 999px);
+  }
+
+  :is(html, .agency-root)[data-design-style="neobrutalism"]
+    :is(
+      .agency-checkbox-indicator,
+      .agency-radio-indicator,
+      .agency-switch,
+      .agency-tabs-list,
+      .agency-tabs-trigger,
       .agency-badge,
       .agency-tag,
-      .agency-tabs-trigger,
-      .agency-pagination .agency-button
-    ) {
-    border-radius: var(--agency-radius-sm, 4px);
-  }
-
-  .agency-root[data-design-style]
-    :is(
-      .agency-dialog,
+      .agency-toast,
+      .agency-dialog-panel,
       .agency-drawer-panel,
-      .agency-dropdown-content,
-      .agency-select-popover,
-      .agency-tooltip
+      .agency-data-grid-shell,
+      .agency-kpi-widget,
+      .agency-message,
+      .agency-empty-state,
+      .studio-table,
+      .agency-table
     ) {
-    box-shadow: var(--agency-shadow-md, var(--shadow-overlay));
+    border: 2px solid var(--agency-brutal-border, var(--text-primary));
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 var(--agency-brutal-shadow, var(--text-primary));
   }
 
-  .agency-root[data-design-style]
-    :is(.agency-data-grid, .agency-table, .studio-table) {
-    border-radius: var(--agency-radius-lg, 12px);
-    overflow: hidden;
+  :is(html, .agency-root)[data-design-style="neobrutalism"] .agency-switch {
+    border-radius: 2px;
   }
 
-  .agency-root[data-design-style] .agency-skeleton {
-    border-radius: var(--agency-radius-sm, 4px);
-    background: var(--surface-sunken, var(--agency-color-surface));
+  :is(html, .agency-root)[data-design-style="editorial"]
+    :is(
+      .agency-checkbox-indicator,
+      .agency-switch,
+      .agency-tabs-trigger,
+      .agency-badge,
+      .agency-tag,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-data-grid-shell,
+      .agency-kpi-widget,
+      .agency-message,
+      .studio-table
+    ) {
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .agency-root[data-design-style] .agency-file-upload-dropzone {
-    border-color: var(
-      --agency-color-border-control,
-      var(--color-border-control)
-    );
-    background: var(--surface-card, var(--agency-color-surface));
-    color: var(--text-primary, var(--agency-color-text));
+  :is(html, .agency-root)[data-design-style="editorial"]
+    :is(.agency-card, .agency-dialog-panel, .agency-kpi-widget, .agency-toast) {
+    border-top: 4px solid var(--text-primary);
   }
 
-  .agency-root[data-design-style] .agency-empty-state {
-    background: var(--surface-card, var(--agency-color-surface));
-    color: var(--text-primary, var(--agency-color-text));
-    border: 1px solid var(--border-subtle, var(--agency-color-border));
+  :is(html, .agency-root)[data-design-style="clay"]
+    :is(
+      .agency-checkbox-indicator,
+      .agency-tabs-list,
+      .agency-badge,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-kpi-widget,
+      .agency-message,
+      .agency-empty-state
+    ) {
+    border-radius: 22px;
+    border-color: transparent;
+    box-shadow: var(--agency-clay-shadow, var(--agency-shadow-md));
   }
 
-  .agency-root[data-design-style] .agency-drawer-panel,
-  .agency-root[data-design-style] .agency-dialog-panel {
-    background: var(--surface-card, var(--agency-color-surface));
-    color: var(--text-primary, var(--agency-color-text));
+  :is(html, .agency-root)[data-design-style="clay"] .agency-switch {
+    box-shadow: var(--agency-clay-shadow, var(--agency-shadow-sm));
   }
 
-  .agency-root[data-design-style] .agency-chart,
-  .agency-root[data-design-style] .agency-bar-chart,
-  .agency-root[data-design-style] .agency-donut-chart,
-  .agency-root[data-design-style] .agency-sparkline {
-    color: var(--text-primary, var(--agency-color-text));
+  :is(html, .agency-root)[data-design-style="neumorphism"]
+    :is(
+      .agency-checkbox-indicator,
+      .agency-tabs-list,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-kpi-widget,
+      .agency-data-grid-shell,
+      .agency-message
+    ) {
+    border-color: transparent;
+    box-shadow: var(--agency-shadow-md);
+  }
+
+  :is(html, .agency-root)[data-design-style="glassmorphism"]
+    :is(
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-select-popover,
+      .agency-kpi-widget,
+      .agency-data-grid-shell,
+      .agency-message
+    ) {
+    background: color-mix(in srgb, var(--surface-card) 82%, transparent);
+    backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%);
+    border-radius: 20px;
+  }
+
+  :is(html, .agency-root)[data-design-style="y2k"]
+    :is(
+      .agency-badge,
+      .agency-tabs-trigger,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-kpi-widget,
+      .agency-message
+    ) {
+    border: 2px solid
+      color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle));
+    box-shadow: var(--agency-y2k-glow, var(--agency-shadow-sm));
+  }
+
+  :is(html, .agency-root)[data-design-style="y2k"] .agency-dialog-panel,
+  :is(html, .agency-root)[data-design-style="y2k"] .agency-toast {
+    border-radius: 24px 4px;
+  }
+
+  :is(html, .agency-root)[data-design-style="aurora"]
+    :is(
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-drawer-panel,
+      .agency-kpi-widget,
+      .agency-message,
+      .agency-data-grid-shell
+    ) {
+    border-radius: 22px;
+    box-shadow: var(--agency-aurora-glow, var(--agency-shadow-md));
+  }
+
+  :is(html, .agency-root)[data-design-style="dense"]
+    :is(
+      .agency-card,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-kpi-widget,
+      .agency-data-grid-shell,
+      .agency-message,
+      .agency-tabs-trigger
+    ) {
+    border-radius: 2px;
+    box-shadow: none;
+  }
+
+  :is(html, .agency-root)[data-design-style="bento"]
+    :is(
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-kpi-widget,
+      .agency-message
+    ) {
+    border-radius: 24px;
+  }
+
+  :is(html, .agency-root)[data-design-style="minimalist"]
+    :is(
+      .agency-card,
+      .agency-toast,
+      .agency-dialog-panel,
+      .agency-kpi-widget,
+      .agency-message,
+      .agency-button
+    ) {
+    box-shadow: none;
   }
 }
