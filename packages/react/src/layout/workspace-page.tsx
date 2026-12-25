@@ -58,11 +58,7 @@ export function WorkspacePage({
               </div>
             ) : null}
             {actions && !isDocs ? (
-              <Inline
-                gap="sm"
-                wrap={false}
-                className="agency-workspace-page-actions"
-              >
+              <Inline gap="sm" wrap className="agency-workspace-page-actions">
                 {actions}
               </Inline>
             ) : null}

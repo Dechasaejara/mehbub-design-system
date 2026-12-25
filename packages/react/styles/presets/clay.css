@@ -1,0 +1,72 @@
+/*
+ * Design style: clay (soft inflated surfaces, large radii, inset highlights).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="clay"] {
+    --agency-radius-sm: 16px;
+    --agency-radius-md: 22px;
+    --agency-radius-lg: 32px;
+    --agency-radius-pill: 999px;
+    --agency-clay-shadow:
+      0 10px 20px color-mix(in srgb, var(--text-primary) 14%, transparent),
+      inset 0 -6px 9px color-mix(in srgb, var(--text-primary) 8%, transparent),
+      inset 0 6px 9px
+        color-mix(in srgb, var(--agency-highlight) 70%, transparent);
+    --agency-shadow-sm: var(--agency-clay-shadow);
+    --agency-shadow-md: var(--agency-clay-shadow);
+    --agency-button-border-width: 0px;
+    --agency-button-primary-shadow: var(--agency-clay-shadow);
+  }
+
+  .agency-root[data-design-style="clay"] .agency-button {
+    border-radius: 999px;
+    border-color: transparent;
+    box-shadow: var(--agency-clay-shadow);
+    font-weight: 600;
+  }
+
+  .agency-root[data-design-style="clay"] .agency-card,
+  .agency-root[data-design-style="clay"] .agency-page-header,
+  .agency-root[data-design-style="clay"] .agency-dialog-panel,
+  .agency-root[data-design-style="clay"] .agency-drawer-panel {
+    border: 0;
+    border-radius: 32px;
+    background: var(--surface-card);
+    box-shadow: var(--agency-clay-shadow);
+  }
+
+  .agency-root[data-design-style="clay"] .agency-input,
+  .agency-root[data-design-style="clay"] .agency-textarea,
+  .agency-root[data-design-style="clay"] .agency-select-trigger,
+  .agency-root[data-design-style="clay"] .agency-file-upload-dropzone {
+    border-radius: 22px;
+    border-color: transparent;
+    box-shadow: inset 3px 3px 8px
+      color-mix(in srgb, var(--text-primary) 10%, transparent);
+  }
+
+  .agency-root[data-design-style="clay"] .agency-sidebar,
+  .agency-root[data-design-style="clay"] .agency-topbar {
+    box-shadow: var(--agency-clay-shadow);
+  }
+
+  .agency-root[data-design-style="clay"] .agency-nav-item {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="clay"] .agency-nav-item-current,
+  .agency-root[data-design-style="clay"] .agency-nav-item-current-sub {
+    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    color: var(--accent-primary);
+    font-weight: 650;
+  }
+
+  .agency-root[data-design-style="clay"] .agency-table,
+  .agency-root[data-design-style="clay"] .studio-table {
+    border-radius: 22px;
+    overflow: hidden;
+  }
+}

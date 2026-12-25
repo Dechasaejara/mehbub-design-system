@@ -27,7 +27,7 @@ describe("styles.css bundle", () => {
 
   it("wraps base styles in @layer agency.components for Tailwind override compatibility", () => {
     expect(styles).toContain(
-      "@layer agency.tokens, agency.components, agency.presets;",
+      "@layer agency.tokens, agency.components, agency.dashboard, agency.presets;",
     );
     expect(styles).toContain("@layer agency.components {");
   });

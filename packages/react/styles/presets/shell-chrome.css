@@ -215,6 +215,13 @@
     box-sizing: border-box;
   }
 
+  @media (max-width: 639px) {
+    .agency-root[data-design-style] .agency-app-shell-main,
+    .agency-root[data-design-style] .content-wrap {
+      padding: 0.75rem 0.75rem 1.5rem;
+    }
+  }
+
   .agency-root[data-design-style] .route-content,
   .agency-root[data-design-style] .content-wrap-docs {
     padding-top: 0;

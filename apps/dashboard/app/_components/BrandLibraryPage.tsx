@@ -913,7 +913,7 @@ export default function BrandLibraryPage() {
     <WorkspaceRoute
       title="Brand library"
       eyebrow="DESIGN SYSTEM STUDIO"
-      description="Configure brand themes, inspect live design system infographics, and test components across all 7 design styles."
+      description="Configure brand themes, inspect live design system infographics, and test components across all 11 design styles."
       platformVersion={catalog.reactVersion}
       actions={
         <>
@@ -930,7 +930,7 @@ export default function BrandLibraryPage() {
           <CaptionText>Token-driven React primitives</CaptionText>
         </Card>
         <Card variant="outlined" padding="md">
-          <PageStat label="Design styles" value="07" />
+          <PageStat label="Design styles" value="11" />
           <CaptionText>Active: {designStyle}</CaptionText>
         </Card>
         <Card variant="outlined" padding="md">
@@ -1245,7 +1245,7 @@ export default function BrandLibraryPage() {
               <Inline gap="xs" align="center">
                 <Tag tone="green">Accessible</Tag>
                 <Tag tone="blue">Token-driven</Tag>
-                <Tag tone="amber">7 Styles</Tag>
+                <Tag tone="amber">11 Styles</Tag>
                 <Tag tone="neutral">Tree-shakable</Tag>
               </Inline>
               <RadioGroup

@@ -11,6 +11,7 @@ import React, {
 import { AgencyProvider } from "@dechasaejara/react";
 import {
   DESIGN_STYLES,
+  normalizeDesignStyle,
   resolveTheme,
   themeToCssVariables,
   type DesignStyle,
@@ -26,6 +27,12 @@ const BRAND_STORAGE_KEY = "agency_active_brand";
 const DESIGN_STYLE_STORAGE_KEY = "agency_design_style";
 const CUSTOM_BRANDS_STORAGE_KEY = "agency_custom_brands";
 const BRAND_OVERRIDES_STORAGE_KEY = "agency_brand_overrides";
+const DENSITY_STORAGE_KEY = "agency_density";
+const RADIUS_STORAGE_KEY = "agency_radius_scale";
+const TYPE_SIZE_STORAGE_KEY = "agency_type_size";
+
+export type StudioDensity = "comfortable" | "compact";
+export type StudioRadius = "sharp" | "default" | "round";
 
 type DashboardThemeContextValue = {
   mode: ThemeMode;
@@ -42,6 +49,12 @@ type DashboardThemeContextValue = {
   exportThemeJson: () => void;
   exportCssVariablesJson: () => void;
   exportDesignTokensJson: () => void;
+  density: StudioDensity;
+  setDensity: (density: StudioDensity) => void;
+  radiusScale: StudioRadius;
+  setRadiusScale: (radius: StudioRadius) => void;
+  typeSize: number;
+  setTypeSize: (size: number) => void;
 };
 
 const DashboardThemeContext = createContext<DashboardThemeContextValue | null>(
@@ -58,8 +71,12 @@ function readStoredDesignStyle(): DesignStyle {
   // Modern (Mehbub) is the product default. Persist it when unset/invalid.
   if (typeof window === "undefined") return "modern";
   const stored = window.localStorage.getItem(DESIGN_STYLE_STORAGE_KEY);
-  if (DESIGN_STYLES.includes(stored as DesignStyle)) {
-    return stored as DesignStyle;
+  const normalized = normalizeDesignStyle(stored);
+  if (stored && stored !== normalized) {
+    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, normalized);
+  }
+  if (DESIGN_STYLES.includes(normalized as (typeof DESIGN_STYLES)[number])) {
+    return normalized;
   }
   window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, "modern");
   return "modern";
@@ -114,6 +131,9 @@ export function DashboardThemeProvider({
   const [activeBrandId, setActiveBrandIdState] = useState(
     workspaceBrands[0]?.id ?? "mehbub",
   );
+  const [density, setDensityState] = useState<StudioDensity>("comfortable");
+  const [radiusScale, setRadiusScaleState] = useState<StudioRadius>("default");
+  const [typeSize, setTypeSizeState] = useState(16);
 
   useEffect(() => {
     const storedCustom = readStoredCustomBrands();
@@ -127,6 +147,22 @@ export function DashboardThemeProvider({
     setModeState(readStoredMode());
     setDesignStyleState(readStoredDesignStyle());
     setActiveBrandIdState(readStoredBrandId(combined));
+    const storedDensity = window.localStorage.getItem(DENSITY_STORAGE_KEY);
+    if (storedDensity === "compact" || storedDensity === "comfortable") {
+      setDensityState(storedDensity);
+    }
+    const storedRadius = window.localStorage.getItem(RADIUS_STORAGE_KEY);
+    if (
+      storedRadius === "sharp" ||
+      storedRadius === "default" ||
+      storedRadius === "round"
+    ) {
+      setRadiusScaleState(storedRadius);
+    }
+    const storedType = Number(
+      window.localStorage.getItem(TYPE_SIZE_STORAGE_KEY),
+    );
+    if (storedType >= 13 && storedType <= 20) setTypeSizeState(storedType);
   }, []);
 
   const brands = useMemo(() => {
@@ -148,8 +184,11 @@ export function DashboardThemeProvider({
     root.dataset.theme = mode;
     root.dataset.colorMode = mode;
     root.dataset.designStyle = designStyle;
+    root.dataset.density = density;
+    root.dataset.radius = radiusScale;
     root.classList.toggle("dark", mode === "dark");
     root.style.colorScheme = mode;
+    root.style.fontSize = `${typeSize}px`;
 
     const vars = themeToCssVariables(activeBrand.theme, mode, { designStyle });
     for (const [key, value] of Object.entries(vars)) {
@@ -160,7 +199,7 @@ export function DashboardThemeProvider({
         root.style.removeProperty(key);
       }
     };
-  }, [activeBrand.theme, mode, designStyle]);
+  }, [activeBrand.theme, mode, designStyle, density, radiusScale, typeSize]);
 
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
@@ -168,8 +207,25 @@ export function DashboardThemeProvider({
   }, []);
 
   const setDesignStyle = useCallback((next: DesignStyle) => {
-    setDesignStyleState(next);
-    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, next);
+    const normalized = normalizeDesignStyle(next);
+    setDesignStyleState(normalized);
+    window.localStorage.setItem(DESIGN_STYLE_STORAGE_KEY, normalized);
+  }, []);
+
+  const setDensity = useCallback((next: StudioDensity) => {
+    setDensityState(next);
+    window.localStorage.setItem(DENSITY_STORAGE_KEY, next);
+  }, []);
+
+  const setRadiusScale = useCallback((next: StudioRadius) => {
+    setRadiusScaleState(next);
+    window.localStorage.setItem(RADIUS_STORAGE_KEY, next);
+  }, []);
+
+  const setTypeSize = useCallback((next: number) => {
+    const clamped = Math.min(20, Math.max(13, next));
+    setTypeSizeState(clamped);
+    window.localStorage.setItem(TYPE_SIZE_STORAGE_KEY, String(clamped));
   }, []);
 
   const setActiveBrandId = useCallback((id: string) => {
@@ -288,6 +344,12 @@ export function DashboardThemeProvider({
       exportThemeJson,
       exportCssVariablesJson,
       exportDesignTokensJson,
+      density,
+      setDensity,
+      radiusScale,
+      setRadiusScale,
+      typeSize,
+      setTypeSize,
     }),
     [
       mode,
@@ -304,6 +366,12 @@ export function DashboardThemeProvider({
       exportThemeJson,
       exportCssVariablesJson,
       exportDesignTokensJson,
+      density,
+      setDensity,
+      radiusScale,
+      setRadiusScale,
+      typeSize,
+      setTypeSize,
     ],
   );
 

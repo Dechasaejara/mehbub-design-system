@@ -26,6 +26,7 @@ export type TextAreaProps = Omit<
   label?: string;
   hint?: string;
   error?: string;
+  optional?: boolean;
   classNames?: TextAreaClassNames;
   asChild?: boolean;
 };
@@ -40,6 +41,7 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
       label,
       hint,
       error,
+      optional = false,
       id,
       className,
       classNames,
@@ -103,6 +105,9 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
             htmlFor={textareaId}
           >
             {label}
+            {optional ? (
+              <span className="agency-label-optional">(optional)</span>
+            ) : null}
           </label>
         ) : null}
         {textareaElement}

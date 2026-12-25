@@ -15,7 +15,8 @@ export type ButtonVariant =
   | "glass"
   | "clear"
   | "tinted"
-  | "destructive";
+  | "destructive"
+  | "danger";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -89,11 +90,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const intl = useAgencyIntl();
     const resolvedLoadingText = loadingText ?? intl.t("common.loading");
     const Comp = asChild ? Slot : "button";
-    const isMaterial = MATERIAL_VARIANTS.has(variant);
+    const resolvedVariant = variant === "danger" ? "danger" : variant;
+    const isMaterial = MATERIAL_VARIANTS.has(variant) || variant === "danger";
 
     const classNames = cx(
       "agency-button",
-      `agency-button--${variant}`,
+      `agency-button--${resolvedVariant}`,
+      variant === "danger" ? "agency-button--destructive" : null,
       `agency-button--${size}`,
       isMaterial && "agency-button--material",
       loading && "agency-button--loading",
@@ -106,7 +109,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled: isDisabled,
       "data-variant": variant,
       "data-size": size,
-      "data-loading": loading ? "" : undefined,
+      "data-loading": loading ? "true" : undefined,
+      "data-disabled": isDisabled ? "true" : undefined,
       "data-icon-only": iconOnly ? "" : undefined,
       "aria-busy": loading || undefined,
       "aria-disabled": isDisabled || undefined,

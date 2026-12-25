@@ -1,0 +1,82 @@
+/*
+ * Design style: aurora (soft glow cards, animated canvas wash).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="aurora"] {
+    --agency-radius-sm: 14px;
+    --agency-radius-md: 18px;
+    --agency-radius-lg: 22px;
+    --agency-radius-pill: 999px;
+    --agency-aurora-glow: 0 0 30px
+      color-mix(in srgb, var(--accent-primary) 25%, transparent);
+    --agency-shadow-sm: var(--agency-aurora-glow);
+    --agency-shadow-md: var(--agency-aurora-glow);
+  }
+
+  .agency-root[data-design-style="aurora"] .agency-card,
+  .agency-root[data-design-style="aurora"] .agency-page-header,
+  .agency-root[data-design-style="aurora"] .agency-dialog-panel,
+  .agency-root[data-design-style="aurora"] .agency-drawer-panel {
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--surface-card) 88%, transparent);
+    box-shadow: var(--agency-aurora-glow);
+  }
+
+  .agency-root[data-design-style="aurora"] .agency-button {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="aurora"] .agency-sidebar,
+  .agency-root[data-design-style="aurora"] .agency-topbar {
+    background: var(--surface-card);
+    box-shadow: var(--agency-aurora-glow);
+  }
+
+  .agency-root[data-design-style="aurora"] .agency-workspace-page,
+  .agency-root[data-design-style="aurora"] .dashboard-route-stage,
+  .agency-root[data-design-style="aurora"] .dashboard-main,
+  .agency-root[data-design-style="aurora"] .agency-app-shell-main {
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--accent-primary) 34%, var(--surface-canvas)),
+      color-mix(
+        in srgb,
+        var(--agency-color-success) 22%,
+        var(--surface-canvas)
+      ),
+      color-mix(
+        in srgb,
+        var(--agency-color-warning) 18%,
+        var(--surface-canvas)
+      ),
+      color-mix(in srgb, var(--accent-primary) 34%, var(--surface-canvas))
+    );
+    background-size: 300% 300%;
+    animation: agency-aurora-flow 14s linear infinite alternate;
+  }
+
+  .agency-root[data-design-style="aurora"] .agency-nav-item-current,
+  .agency-root[data-design-style="aurora"] .agency-nav-item-current-sub {
+    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    color: var(--accent-primary);
+    box-shadow: var(--agency-aurora-glow);
+  }
+
+  @keyframes agency-aurora-flow {
+    to {
+      background-position:
+        100% 100%,
+        0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agency-root[data-design-style="aurora"] .dashboard-main,
+    .agency-root[data-design-style="aurora"] .agency-app-shell-main {
+      animation: none;
+    }
+  }
+}

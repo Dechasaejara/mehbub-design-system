@@ -39,6 +39,7 @@ const AGENCY_VARIANTS: ButtonVariant[] = [
   "secondary",
   "tertiary",
   "ghost",
+  "danger",
 ];
 
 const BACKDROPS: { id: BackdropPreset; label: string; hint: string }[] = [
@@ -58,6 +59,7 @@ const VARIANT_HINTS: Record<ButtonVariant, string> = {
   clear: "Near-transparent glass control",
   tinted: "Tinted glass with brand wash",
   destructive: "Irreversible or dangerous action",
+  danger: "Destructive action using the danger token",
 };
 
 export function ButtonStudio() {

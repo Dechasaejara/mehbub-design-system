@@ -11,6 +11,7 @@ export function FieldGroup({
   children,
   className,
   required,
+  optional,
 }: {
   label: ReactNode;
   htmlFor?: string;
@@ -19,12 +20,15 @@ export function FieldGroup({
   children: ReactNode;
   className?: string;
   required?: boolean;
+  optional?: boolean;
 }) {
   return (
     <Stack gap={1} className={cx("agency-field-group", className)}>
       <label htmlFor={htmlFor} className="agency-field-label">
         {label}
-        {required ? (
+        {optional ? (
+          <span className="agency-label-optional">(optional)</span>
+        ) : required ? (
           <span className="agency-field-required" aria-hidden>
             {" "}
             *

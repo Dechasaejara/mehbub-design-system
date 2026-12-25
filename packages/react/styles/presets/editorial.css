@@ -1,0 +1,76 @@
+/*
+ * Design style: editorial (square corners, strong rules, italic headings).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="editorial"] {
+    --agency-radius-sm: 0px;
+    --agency-radius-md: 0px;
+    --agency-radius-lg: 0px;
+    --agency-radius-pill: 0px;
+    --agency-shadow-sm: none;
+    --agency-shadow-md: none;
+    --agency-button-border-width: 1px;
+    --agency-button-primary-shadow: none;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-button {
+    border-radius: 0;
+    letter-spacing: 0.04em;
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-card,
+  .agency-root[data-design-style="editorial"] .agency-page-header,
+  .agency-root[data-design-style="editorial"] .agency-dialog-panel,
+  .agency-root[data-design-style="editorial"] .agency-drawer-panel {
+    border-radius: 0;
+    border-width: 4px 0 1px;
+    border-style: solid;
+    border-color: var(--text-primary);
+    background: var(--surface-card);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-page-header-title,
+  .agency-root[data-design-style="editorial"] .agency-card-title,
+  .agency-root[data-design-style="editorial"] h1,
+  .agency-root[data-design-style="editorial"] h2 {
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-input,
+  .agency-root[data-design-style="editorial"] .agency-textarea,
+  .agency-root[data-design-style="editorial"] .agency-select-trigger {
+    border-radius: 0;
+    border-color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-sidebar,
+  .agency-root[data-design-style="editorial"] .agency-topbar {
+    box-shadow: none;
+    border-color: var(--text-primary);
+    background: var(--surface-card);
+    border-radius: 0;
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-topbar {
+    border-bottom: 3px solid var(--text-primary);
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-sidebar {
+    border-inline-end: 3px solid var(--text-primary);
+  }
+
+  .agency-root[data-design-style="editorial"] .agency-nav-item-current,
+  .agency-root[data-design-style="editorial"] .agency-nav-item-current-sub {
+    background: transparent;
+    color: var(--text-primary);
+    box-shadow: inset 3px 0 0 var(--text-primary);
+    font-weight: 700;
+  }
+}

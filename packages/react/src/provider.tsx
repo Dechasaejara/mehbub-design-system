@@ -4,6 +4,7 @@ import React, { createContext, useContext, useMemo } from "react";
 import { cx } from "@dechasaejara/utils";
 import {
   defaultTheme,
+  normalizeDesignStyle,
   resolveTheme,
   themeToCssVariables,
   type AgencyTheme,
@@ -28,10 +29,11 @@ export function AgencyProvider({
   className?: string;
   children: React.ReactNode;
 }) {
+  const resolvedStyle = normalizeDesignStyle(designStyle);
   const resolvedTheme = useMemo(() => resolveTheme(theme, mode), [theme, mode]);
   const variables = useMemo(
-    () => themeToCssVariables(theme, mode, { designStyle }),
-    [theme, mode, designStyle],
+    () => themeToCssVariables(theme, mode, { designStyle: resolvedStyle }),
+    [theme, mode, resolvedStyle],
   );
   return (
     <ThemeContext.Provider value={resolvedTheme}>
@@ -39,7 +41,7 @@ export function AgencyProvider({
         className={cx("agency-root", className)}
         data-theme={mode}
         data-color-mode={mode}
-        data-design-style={designStyle}
+        data-design-style={resolvedStyle}
         style={{ ...variables, ...style } as React.CSSProperties}
       >
         {children}

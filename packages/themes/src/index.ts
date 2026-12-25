@@ -99,9 +99,9 @@ export const defaultTheme: AgencyTheme = {
     text: semanticTokens.light.textPrimary,
     muted: semanticTokens.light.textMuted,
     border: semanticTokens.light.borderSubtle,
-    danger: primitiveTokens.color.red600,
-    success: primitiveTokens.color.green600,
-    warning: "#D97706",
+    danger: semanticTokens.light.danger,
+    success: semanticTokens.light.success,
+    warning: semanticTokens.light.warning,
   },
   modes: {
     dark: {
@@ -112,9 +112,9 @@ export const defaultTheme: AgencyTheme = {
       text: semanticTokens.dark.textPrimary,
       muted: semanticTokens.dark.textMuted,
       border: semanticTokens.dark.borderSubtle,
-      danger: "#F87171",
-      success: "#4ADE80",
-      warning: "#FBBF24",
+      danger: semanticTokens.dark.danger,
+      success: semanticTokens.dark.success,
+      warning: semanticTokens.dark.warning,
     },
   },
   typography: {
@@ -203,9 +203,9 @@ export function deriveDarkModeColors(light: ColorTokens): ColorTokens {
     text: "#f1f5f9",
     muted: "#94a3b8",
     border: "#334155",
-    danger: light.danger ?? "#F87171",
-    success: light.success ?? "#4ADE80",
-    warning: light.warning ?? "#FBBF24",
+    danger: light.danger ?? semanticTokens.dark.danger,
+    success: light.success ?? semanticTokens.dark.success,
+    warning: light.warning ?? semanticTokens.dark.warning,
   };
 }
 
@@ -250,17 +250,35 @@ function shadowToCss(shadow: ThemeShadow): string {
  * Design styles control geometry and material (radius, shadow, glass).
  * Brand themes control palette and typography only.
  * `modern` is the Mehbub admin-shell preset (owned by `styles/presets/modern.css`).
+ * The 11 production styles follow the studio reference set. `flat` remains a
+ * legacy alias of `minimalist` so existing apps keep compiling.
  */
 export const DESIGN_STYLES = [
   "modern",
   "minimalist",
-  "flat",
   "glassmorphism",
   "neumorphism",
   "neobrutalism",
+  "clay",
   "bento",
+  "editorial",
+  "dense",
+  "y2k",
+  "aurora",
 ] as const;
-export type DesignStyle = (typeof DESIGN_STYLES)[number];
+export const LEGACY_DESIGN_STYLES = ["flat"] as const;
+export type DesignStyle =
+  (typeof DESIGN_STYLES)[number] | (typeof LEGACY_DESIGN_STYLES)[number];
+
+export function normalizeDesignStyle(
+  value: string | null | undefined,
+): DesignStyle {
+  if (value === "flat") return "minimalist";
+  if (DESIGN_STYLES.includes(value as (typeof DESIGN_STYLES)[number])) {
+    return value as DesignStyle;
+  }
+  return "modern";
+}
 
 export type ThemeCssVariableOptions = {
   designStyle?: DesignStyle;
@@ -335,9 +353,110 @@ export function themeToCssVariables(
     "--agency-color-action-on-accent": shellSurfaces.onHighlight,
     "--agency-color-action-secondary": shellSurfaces.secondary,
     "--agency-color-action-on-secondary": shellSurfaces.onSecondary,
-    "--agency-color-danger": resolved.colors.danger ?? "#DC2626",
-    "--agency-color-success": resolved.colors.success ?? "#16A34A",
-    "--agency-color-warning": resolved.colors.warning ?? "#D97706",
+    "--agency-color-danger":
+      resolved.colors.danger ??
+      (mode === "dark"
+        ? semanticTokens.dark.danger
+        : semanticTokens.light.danger),
+    "--agency-color-success":
+      resolved.colors.success ??
+      (mode === "dark"
+        ? semanticTokens.dark.success
+        : semanticTokens.light.success),
+    "--agency-color-warning":
+      resolved.colors.warning ??
+      (mode === "dark"
+        ? semanticTokens.dark.warning
+        : semanticTokens.light.warning),
+    "--agency-color-on-danger":
+      mode === "dark"
+        ? semanticTokens.dark.onDanger
+        : semanticTokens.light.onDanger,
+    "--agency-color-border-control":
+      mode === "dark"
+        ? semanticTokens.dark.borderControl
+        : semanticTokens.light.borderControl,
+    "--agency-color-focus":
+      mode === "dark" ? semanticTokens.dark.focus : semanticTokens.light.focus,
+    "--agency-color-highlight":
+      mode === "dark"
+        ? semanticTokens.dark.highlight
+        : semanticTokens.light.highlight,
+    "--agency-color-primary-hover":
+      mode === "dark"
+        ? semanticTokens.dark.accentPrimaryHover
+        : semanticTokens.light.accentPrimaryHover,
+    "--agency-color-primary-subtle":
+      mode === "dark"
+        ? semanticTokens.dark.accentPrimarySubtle
+        : semanticTokens.light.accentPrimarySubtle,
+    "--agency-color-bg-sunken":
+      mode === "dark"
+        ? semanticTokens.dark.surfaceSunken
+        : semanticTokens.light.surfaceSunken,
+    "--color-canvas": shellSurfaces.canvas,
+    "--color-surface": shellSurfaces.card,
+    "--color-surface-sunken":
+      mode === "dark"
+        ? semanticTokens.dark.surfaceSunken
+        : semanticTokens.light.surfaceSunken,
+    "--color-text": shellSurfaces.text,
+    "--color-text-muted": shellSurfaces.muted,
+    "--color-border": shellSurfaces.border,
+    "--color-border-control":
+      mode === "dark"
+        ? semanticTokens.dark.borderControl
+        : semanticTokens.light.borderControl,
+    "--color-primary": shellSurfaces.accent,
+    "--color-primary-hover":
+      mode === "dark"
+        ? semanticTokens.dark.accentPrimaryHover
+        : semanticTokens.light.accentPrimaryHover,
+    "--color-on-primary": shellSurfaces.onAccent,
+    "--color-primary-subtle":
+      mode === "dark"
+        ? semanticTokens.dark.accentPrimarySubtle
+        : semanticTokens.light.accentPrimarySubtle,
+    "--color-focus":
+      mode === "dark" ? semanticTokens.dark.focus : semanticTokens.light.focus,
+    "--color-highlight":
+      mode === "dark"
+        ? semanticTokens.dark.highlight
+        : semanticTokens.light.highlight,
+    "--color-success":
+      resolved.colors.success ??
+      (mode === "dark"
+        ? semanticTokens.dark.success
+        : semanticTokens.light.success),
+    "--color-warning":
+      resolved.colors.warning ??
+      (mode === "dark"
+        ? semanticTokens.dark.warning
+        : semanticTokens.light.warning),
+    "--color-danger":
+      resolved.colors.danger ??
+      (mode === "dark"
+        ? semanticTokens.dark.danger
+        : semanticTokens.light.danger),
+    "--color-on-danger":
+      mode === "dark"
+        ? semanticTokens.dark.onDanger
+        : semanticTokens.light.onDanger,
+    "--control-sm": semanticTokens.shared.controlSm,
+    "--control-md": semanticTokens.shared.controlMd,
+    "--control-lg": semanticTokens.shared.controlLg,
+    "--duration-fast": semanticTokens.shared.durationFast,
+    "--duration-base": semanticTokens.shared.durationBase,
+    "--ease-out": semanticTokens.shared.easeOut,
+    "--z-sticky": semanticTokens.shared.zSticky,
+    "--z-dropdown": semanticTokens.shared.zDropdown,
+    "--z-overlay": semanticTokens.shared.zOverlay,
+    "--z-modal": semanticTokens.shared.zModal,
+    "--z-toast": semanticTokens.shared.zToast,
+    "--agency-focus-ring-color":
+      mode === "dark" ? semanticTokens.dark.focus : semanticTokens.light.focus,
+    "--agency-focus-ring-width": "2px",
+    "--agency-focus-ring-offset": "2px",
     // Deprecated aliases (0.x compatibility window)
     "--agency-color-primary": shellSurfaces.accent,
     "--agency-color-on-primary": shellSurfaces.onAccent,

@@ -37,6 +37,7 @@ export type SelectProps = {
   variant?: SelectVariant;
   size?: SelectSize;
   label?: string;
+  optional?: boolean;
   placeholder?: string;
   searchPlaceholder?: string;
   emptyText?: string;
@@ -77,6 +78,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       variant = "default",
       size = "md",
       label,
+      optional = false,
       placeholder,
       searchPlaceholder,
       emptyText,
@@ -265,6 +267,13 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                 "agency-select-popover--portal",
                 classNames?.popover,
               )}
+              data-design-style={
+                triggerRef.current
+                  ?.closest(".agency-root")
+                  ?.getAttribute("data-design-style") ??
+                document.documentElement.dataset.designStyle ??
+                undefined
+              }
               style={{
                 top: coords.top,
                 left: coords.left,
@@ -385,6 +394,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             htmlFor={triggerId}
           >
             {label}
+            {optional ? (
+              <span className="agency-label-optional">(optional)</span>
+            ) : null}
           </label>
         ) : null}
         {name ? <input type="hidden" name={name} value={current} /> : null}

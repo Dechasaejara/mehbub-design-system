@@ -61,6 +61,10 @@ export {
   Badge,
   Tag,
   InlineMessage,
+  Alert,
+  EmptyState,
+  Skeleton,
+  Separator,
   Stack,
   Inline,
   BarChart,
@@ -113,6 +117,12 @@ export type {
   TagVariant,
   TagSize,
   InlineMessageProps,
+  AlertProps,
+  AlertTone,
+  EmptyStateProps,
+  SkeletonProps,
+  SkeletonVariant,
+  SeparatorProps,
   LayoutPrimitiveProps,
   InlineProps,
   ChartDatum,
@@ -149,6 +159,10 @@ export {
   TabsContent,
   FormModal,
   ConfirmDialog,
+  Pagination,
+  Slider,
+  FileUpload,
+  Drawer,
 } from "./interactive/index.js";
 export type {
   CheckboxProps,
@@ -202,6 +216,10 @@ export type {
   FormModalClassNames,
   ConfirmDialogProps,
   ConfirmDialogClassNames,
+  PaginationProps,
+  SliderProps,
+  FileUploadProps,
+  DrawerProps,
 } from "./interactive/index.js";
 
 /**

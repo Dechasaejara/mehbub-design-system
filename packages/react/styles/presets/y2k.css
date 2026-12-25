@@ -1,0 +1,73 @@
+/*
+ * Design style: y2k (asymmetric radii, glossy pills, soft glow).
+ * Geometry and material only. Brand colors and fonts are never set here.
+ */
+@layer agency.tokens, agency.components, agency.presets;
+
+@layer agency.presets {
+  .agency-root[data-design-style="y2k"] {
+    --agency-radius-sm: 12px;
+    --agency-radius-md: 18px;
+    --agency-radius-lg: 24px;
+    --agency-radius-pill: 999px;
+    --agency-y2k-glow: 0 0 18px
+      color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    --agency-shadow-sm: var(--agency-y2k-glow);
+    --agency-shadow-md: var(--agency-y2k-glow);
+    --agency-button-border-width: 2px;
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-button {
+    border-radius: 999px;
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--agency-highlight) 55%, transparent),
+      transparent 55%
+    );
+    box-shadow: var(--agency-y2k-glow);
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-card,
+  .agency-root[data-design-style="y2k"] .agency-page-header,
+  .agency-root[data-design-style="y2k"] .agency-dialog-panel,
+  .agency-root[data-design-style="y2k"] .agency-drawer-panel {
+    border: 2px solid
+      color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle));
+    border-radius: 24px 4px;
+    background: linear-gradient(
+      160deg,
+      var(--surface-card) 50%,
+      color-mix(in srgb, var(--accent-primary) 12%, var(--surface-card))
+    );
+    box-shadow:
+      inset 0 2px 0 var(--agency-highlight),
+      var(--agency-y2k-glow);
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-input,
+  .agency-root[data-design-style="y2k"] .agency-textarea,
+  .agency-root[data-design-style="y2k"] .agency-select-trigger {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-sidebar,
+  .agency-root[data-design-style="y2k"] .agency-topbar {
+    background: linear-gradient(
+      160deg,
+      var(--surface-card) 55%,
+      color-mix(in srgb, var(--accent-primary) 10%, var(--surface-card))
+    );
+    box-shadow: var(--agency-y2k-glow);
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-nav-item {
+    border-radius: 999px;
+  }
+
+  .agency-root[data-design-style="y2k"] .agency-nav-item-current,
+  .agency-root[data-design-style="y2k"] .agency-nav-item-current-sub {
+    background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+    color: var(--accent-primary);
+    box-shadow: var(--agency-y2k-glow);
+  }
+}

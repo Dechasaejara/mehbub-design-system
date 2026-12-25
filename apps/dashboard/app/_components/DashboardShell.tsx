@@ -16,6 +16,7 @@ import { useDashboardNavigationPending } from "./NavigationLoading";
 import {
   DesignStyleSelect,
   ModeToggle,
+  StudioAdjust,
   TopbarAvatar,
   TopbarSearch,
   TopbarTokensAction,
@@ -72,6 +73,7 @@ export function DashboardShell({
       topbarActions={
         <div className="topbar-actions">
           <DesignStyleSelect />
+          <StudioAdjust />
           <ModeToggle />
           <TopbarTokensAction />
           <TopbarAvatar />

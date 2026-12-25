@@ -12,7 +12,12 @@ const PRESETS = [
   "glassmorphism",
   "neumorphism",
   "neobrutalism",
+  "clay",
   "bento",
+  "editorial",
+  "dense",
+  "y2k",
+  "aurora",
 ] as const;
 
 describe("design style presets", () => {
@@ -25,6 +30,20 @@ describe("design style presets", () => {
       expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
     });
   }
+
+  it("preset-coverage.css styles shared primitives for every design style", () => {
+    const path = join(presetsDir, "preset-coverage.css");
+    expect(existsSync(path)).toBe(true);
+    const css = readFileSync(path, "utf8");
+    expect(css).toContain(":is(html, .agency-root)[data-design-style]");
+    expect(css).toContain(".agency-drawer-panel");
+    expect(css).toContain(".agency-file-upload-dropzone");
+    expect(css).toContain(".agency-switch");
+    expect(css).toContain(".agency-checkbox-indicator");
+    expect(css).toContain('data-design-style="neobrutalism"');
+    expect(css).toContain("html, .agency-root");
+    expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
+  });
 
   it("shell-chrome.css provides shared layout for every design style", () => {
     const path = join(presetsDir, "shell-chrome.css");
