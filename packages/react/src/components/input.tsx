@@ -24,6 +24,7 @@ export type InputProps = Omit<
   label?: string;
   hint?: string;
   error?: string;
+  optional?: boolean;
   classNames?: InputClassNames;
   asChild?: boolean;
 };
@@ -36,6 +37,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       label,
       hint,
       error,
+      optional = false,
       id,
       className,
       classNames,
@@ -97,6 +99,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
           >
             {label}
+            {optional ? (
+              <span className="agency-label-optional">(optional)</span>
+            ) : null}
           </label>
         ) : null}
         {inputElement}

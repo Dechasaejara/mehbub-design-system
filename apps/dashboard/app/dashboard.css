@@ -2242,6 +2242,57 @@ td {
 .topbar-style {
   width: 138px;
 }
+.topbar-adjust {
+  position: relative;
+}
+.topbar-adjust-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: var(--z-dropdown, 20);
+  display: grid;
+  gap: 0.65rem;
+  width: min(16rem, 80vw);
+  padding: 0.75rem;
+  border: 1px solid var(--color-border, var(--agency-color-border));
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface, var(--agency-color-surface));
+  box-shadow: var(--shadow-overlay);
+}
+.topbar-adjust-panel label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+}
+.topbar-adjust-panel select,
+.topbar-adjust-panel input[type="range"] {
+  width: 100%;
+}
+.studio-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.studio-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.studio-table th,
+.studio-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--color-border, var(--agency-color-border));
+}
+.studio-table td:last-child,
+.studio-table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .topbar-profile-btn {
   padding: 0;
   overflow: hidden;

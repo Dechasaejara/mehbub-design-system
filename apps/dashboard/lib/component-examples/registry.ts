@@ -37,6 +37,16 @@ import { bentoGridSections } from "./modules/bento-grid";
 import { barChartSections } from "./modules/bar-chart";
 import { donutChartSections } from "./modules/donut-chart";
 import { sparklineSections } from "./modules/sparkline";
+import {
+  alertSections,
+  drawerSections,
+  emptyStateSections,
+  fileUploadSections,
+  paginationSections,
+  separatorSections,
+  skeletonSections,
+  sliderSections,
+} from "./modules/quality-primitives";
 
 import type { ComponentExampleSection } from "./types";
 
@@ -89,4 +99,12 @@ export const componentExampleRegistry: Record<
   KpiWidget: adminPageHeaderSections,
   ThemeSwitcher: adminPageHeaderSections,
   ConfirmDialog: adminPageHeaderSections,
+  Alert: alertSections,
+  EmptyState: emptyStateSections,
+  Skeleton: skeletonSections,
+  Separator: separatorSections,
+  Pagination: paginationSections,
+  Slider: sliderSections,
+  FileUpload: fileUploadSections,
+  Drawer: drawerSections,
 };

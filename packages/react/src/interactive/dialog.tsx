@@ -124,6 +124,7 @@ export const DialogContent = React.forwardRef<
   const intl = useAgencyIntl();
   const ctx = React.useContext(DialogContext);
   const dialogRef = React.useRef<HTMLDialogElement | null>(null);
+  const previouslyFocused = React.useRef<HTMLElement | null>(null);
   const titleId = React.useId();
   const descId = React.useId();
   const sizeClass = resolveDialogSizeClass(size);
@@ -135,12 +136,14 @@ export const DialogContent = React.forwardRef<
     const node = dialogRef.current;
     if (!node || !ctx) return;
     if (ctx.open && !node.open) {
+      previouslyFocused.current = document.activeElement as HTMLElement | null;
       if (typeof node.showModal === "function") node.showModal();
       else node.setAttribute("open", "");
     }
     if (!ctx.open && node.open) {
       if (typeof node.close === "function") node.close();
       else node.removeAttribute("open");
+      previouslyFocused.current?.focus?.();
     }
   }, [ctx?.open]);
 

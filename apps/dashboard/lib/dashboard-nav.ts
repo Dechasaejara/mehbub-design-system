@@ -120,6 +120,12 @@ const PAGES_SECTION: SidebarSection = {
   heading: "PAGES",
   items: [
     {
+      id: "page-studio",
+      label: "Component studio",
+      icon: "sparkles",
+      href: "/studio",
+    },
+    {
       id: "page-layouts",
       label: "Layouts",
       icon: "layers",

@@ -145,7 +145,9 @@ describe("theme isolation", () => {
   it("emits warning semantic token for light and dark modes", () => {
     const light = themeToCssVariables(defaultTheme, "light");
     const dark = themeToCssVariables(defaultTheme, "dark");
-    expect(light["--agency-color-warning"]).toBe("#D97706");
-    expect(dark["--agency-color-warning"]).toBe("#FBBF24");
+    expect(light["--agency-color-warning"]).toBe("#8a5300");
+    expect(dark["--agency-color-warning"]).toBe("#f2b84b");
+    expect(light["--color-focus"]).toBe("#9a6400");
+    expect(dark["--color-border-control"]).toBe("#9aa3b8");
   });
 });

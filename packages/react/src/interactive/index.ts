@@ -99,3 +99,7 @@ export {
   type ConfirmDialogProps,
   type ConfirmDialogClassNames,
 } from "./confirm-dialog.js";
+export { Pagination, type PaginationProps } from "./pagination.js";
+export { Slider, type SliderProps } from "./slider.js";
+export { FileUpload, type FileUploadProps } from "./file-upload.js";
+export { Drawer, type DrawerProps } from "./drawer.js";

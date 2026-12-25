@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-23T07:30:35.492Z",
+  "generatedAt": "2026-12-25T07:45:19.291Z",
   "reactVersion": "0.13.2",
-  "componentCount": 48,
+  "componentCount": 56,
   "packageCount": 10,
   "components": [
     {
@@ -721,6 +721,126 @@
       "packageVersion": "0.13.2",
       "categoryLabel": "Data display",
       "categoryIcon": "record"
+    },
+    {
+      "name": "Alert",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Inline status message with info, success, warning, and danger tones",
+      "slug": "alert",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
+    },
+    {
+      "name": "EmptyState",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Centered empty view with title, description, and next action",
+      "slug": "empty-state",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
+    },
+    {
+      "name": "Skeleton",
+      "category": "feedback",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Placeholder shapes for known loading layouts",
+      "slug": "skeleton",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Status & feedback",
+      "categoryIcon": "alert"
+    },
+    {
+      "name": "Separator",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Horizontal or vertical divider using border tokens",
+      "slug": "separator",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
+    },
+    {
+      "name": "Pagination",
+      "category": "navigation",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Page navigation with previous, numbered pages, and next",
+      "slug": "pagination",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Navigation",
+      "categoryIcon": "line"
+    },
+    {
+      "name": "Slider",
+      "category": "form-controls",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Labeled range input for numeric values",
+      "slug": "slider",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "FileUpload",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Keyboard-accessible file dropzone with chosen file names",
+      "slug": "file-upload",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
+    },
+    {
+      "name": "Drawer",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.14.0",
+      "description": "Side panel overlay with Escape close, focus trap, and focus return",
+      "slug": "drawer",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.13.2",
+      "categoryLabel": "Overlays",
+      "categoryIcon": "shield"
     }
   ],
   "designElementCategories": [
@@ -951,6 +1071,36 @@
           "packageVersion": "0.13.2",
           "categoryLabel": "Form controls",
           "categoryIcon": "edit"
+        },
+        {
+          "name": "Slider",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Labeled range input for numeric values",
+          "slug": "slider",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
+          "name": "FileUpload",
+          "category": "form-controls",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Keyboard-accessible file dropzone with chosen file names",
+          "slug": "file-upload",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
         }
       ]
     },
@@ -1016,6 +1166,21 @@
           "since": "0.8.0",
           "description": "Modal dialog wired for create/edit forms with sm/md/wide sizes, loading state, and error banners",
           "slug": "form-modal",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Overlays",
+          "categoryIcon": "shield"
+        },
+        {
+          "name": "Drawer",
+          "category": "overlays",
+          "maturity": "beta",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Side panel overlay with Escape close, focus trap, and focus return",
+          "slug": "drawer",
           "package": "@dechasaejara/react",
           "packageVersion": "0.13.2",
           "categoryLabel": "Overlays",
@@ -1169,6 +1334,51 @@
           "since": "0.8.0",
           "description": "Transient status and alert notifications via ToastProvider and useToast",
           "slug": "toast",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "Alert",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Inline status message with info, success, warning, and danger tones",
+          "slug": "alert",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "EmptyState",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Centered empty view with title, description, and next action",
+          "slug": "empty-state",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Status & feedback",
+          "categoryIcon": "alert"
+        },
+        {
+          "name": "Skeleton",
+          "category": "feedback",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Placeholder shapes for known loading layouts",
+          "slug": "skeleton",
           "package": "@dechasaejara/react",
           "packageVersion": "0.13.2",
           "categoryLabel": "Status & feedback",
@@ -1396,6 +1606,21 @@
           "packageVersion": "0.13.2",
           "categoryLabel": "Layout",
           "categoryIcon": "inventory"
+        },
+        {
+          "name": "Separator",
+          "category": "layout",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Horizontal or vertical divider using border tokens",
+          "slug": "separator",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
         }
       ]
     },
@@ -1515,6 +1740,21 @@
           "since": "0.8.0",
           "description": "Accessible tabbed navigation with underline, pills, and enclosed variants",
           "slug": "tabs",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.13.2",
+          "categoryLabel": "Navigation",
+          "categoryIcon": "line"
+        },
+        {
+          "name": "Pagination",
+          "category": "navigation",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.14.0",
+          "description": "Page navigation with previous, numbered pages, and next",
+          "slug": "pagination",
           "package": "@dechasaejara/react",
           "packageVersion": "0.13.2",
           "categoryLabel": "Navigation",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Avatar, Combobox, Select } from "@dechasaejara/react";
 import { DESIGN_STYLES, type DesignStyle } from "@dechasaejara/themes";
 import { getDashboardCatalog } from "../../lib/catalog";
@@ -116,6 +116,79 @@ export function ModeToggle() {
         </svg>
       )}
     </button>
+  );
+}
+
+export function StudioAdjust() {
+  const {
+    density,
+    setDensity,
+    radiusScale,
+    setRadiusScale,
+    typeSize,
+    setTypeSize,
+  } = useDashboardTheme();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="topbar-adjust">
+      <button
+        type="button"
+        className="agency-topbar-icon-btn"
+        aria-expanded={open}
+        aria-controls="studio-adjust-panel"
+        aria-label="Adjust density, corners, and text size"
+        onClick={() => setOpen((value) => !value)}
+      >
+        Aa
+      </button>
+      {open ? (
+        <div
+          id="studio-adjust-panel"
+          className="topbar-adjust-panel"
+          role="dialog"
+          aria-label="Studio layout controls"
+        >
+          <label>
+            Density
+            <select
+              value={density}
+              onChange={(event) =>
+                setDensity(event.target.value as "comfortable" | "compact")
+              }
+            >
+              <option value="comfortable">Comfortable</option>
+              <option value="compact">Compact</option>
+            </select>
+          </label>
+          <label>
+            Corners
+            <select
+              value={radiusScale}
+              onChange={(event) =>
+                setRadiusScale(
+                  event.target.value as "sharp" | "default" | "round",
+                )
+              }
+            >
+              <option value="sharp">Sharp</option>
+              <option value="default">Default</option>
+              <option value="round">Round</option>
+            </select>
+          </label>
+          <label>
+            Text size: {typeSize}px
+            <input
+              type="range"
+              min={13}
+              max={20}
+              value={typeSize}
+              onChange={(event) => setTypeSize(Number(event.target.value))}
+            />
+          </label>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
