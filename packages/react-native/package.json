@@ -37,7 +37,7 @@
     "@dechasaejara/utils": "workspace:*"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "typescript": "^5.7.2"
   },
   "publishConfig": {
