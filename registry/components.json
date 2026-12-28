@@ -450,6 +450,206 @@
       "platforms": ["react"],
       "since": "0.14.0",
       "description": "Side panel overlay with Escape close, focus trap, and focus return"
+    },
+    {
+      "name": "ButtonGroup",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Groups related buttons into one labelled action cluster"
+    },
+    {
+      "name": "Toggle",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Pressed or unpressed action button"
+    },
+    {
+      "name": "ToggleGroup",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Exclusive toggle choices in a labelled group"
+    },
+    {
+      "name": "CopyButton",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Copies a value and confirms the result"
+    },
+    {
+      "name": "SegmentedControl",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Compact exclusive choice control"
+    },
+    {
+      "name": "Rating",
+      "category": "actions",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Star rating with keyboard-reachable choices"
+    },
+    {
+      "name": "OtpInput",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "One-time code field with paste support"
+    },
+    {
+      "name": "TagInput",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Adds and removes freeform tags"
+    },
+    {
+      "name": "ColorField",
+      "category": "form-controls",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Labelled color picker with hex value"
+    },
+    {
+      "name": "Stepper",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Shows progress through an ordered flow"
+    },
+    {
+      "name": "BackToTop",
+      "category": "navigation",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Returns the page to the top after scrolling"
+    },
+    {
+      "name": "Popover",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Anchored panel that closes on Escape or outside click"
+    },
+    {
+      "name": "HoverCard",
+      "category": "overlays",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Preview card shown on hover and focus"
+    },
+    {
+      "name": "Banner",
+      "category": "feedback",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Page-level status message with optional action"
+    },
+    {
+      "name": "Meter",
+      "category": "feedback",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Scalar measurement within a known range"
+    },
+    {
+      "name": "CircularProgress",
+      "category": "feedback",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Circular progress indicator with a numeric value"
+    },
+    {
+      "name": "Kbd",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Keyboard shortcut hint"
+    },
+    {
+      "name": "CodeBlock",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Copyable code sample"
+    },
+    {
+      "name": "DescriptionList",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Term and detail pairs"
+    },
+    {
+      "name": "Timeline",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Ordered activity history"
+    },
+    {
+      "name": "AvatarGroup",
+      "category": "identity",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Overlapping avatars with an overflow count"
+    },
+    {
+      "name": "Stat",
+      "category": "data-display",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Label, value, and change for a metric"
+    },
+    {
+      "name": "Collapsible",
+      "category": "layout",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Disclosure region with an expanded state"
+    },
+    {
+      "name": "AspectRatio",
+      "category": "layout",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Keeps media in a fixed width-to-height ratio"
+    },
+    {
+      "name": "ScrollArea",
+      "category": "layout",
+      "maturity": "beta",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Keyboard-focusable scrolling region"
     }
   ]
 }

@@ -3,8 +3,27 @@
 import { useMemo, useState } from "react";
 import {
   Alert,
+  AvatarGroup,
   Badge,
+  Banner,
   Button,
+  ButtonGroup,
+  CircularProgress,
+  Collapsible,
+  CopyButton,
+  DescriptionList,
+  HoverCard,
+  Kbd,
+  Meter,
+  OtpInput,
+  Popover,
+  Rating,
+  SegmentedControl,
+  Stat,
+  Stepper,
+  TagInput,
+  Timeline,
+  Toggle,
   Card,
   CardDescription,
   CardHeader,
@@ -107,6 +126,22 @@ function StudioPlayground() {
             <Button variant="ghost">Skip</Button>
             <Button variant="danger">Delete file</Button>
             <Button disabled>Disabled</Button>
+            <Toggle>Pin</Toggle>
+            <CopyButton value="studio-id" />
+            <ButtonGroup label="History">
+              <Button variant="secondary">Undo</Button>
+              <Button variant="secondary">Redo</Button>
+            </ButtonGroup>
+            <SegmentedControl
+              label="Preview range"
+              defaultValue="week"
+              options={[
+                { value: "day", label: "Day" },
+                { value: "week", label: "Week" },
+                { value: "month", label: "Month" },
+              ]}
+            />
+            <Rating label="Studio rating" defaultValue={4} />
             <Button
               loading={loading}
               onClick={() => {
@@ -161,6 +196,8 @@ function StudioPlayground() {
               label="Drop a file or browse"
               hint="PDF or image, one file."
             />
+            <OtpInput label="One-time code" />
+            <TagInput label="Labels" defaultValue={["Studio"]} />
           </Stack>
         </Card>
 
@@ -176,6 +213,20 @@ function StudioPlayground() {
               Focus rings use the dedicated focus token.
             </Alert>
             <ProgressIndicator value={64} label="Upload progress" />
+            <Banner title="Studio ready">
+              Style, mode, and brand color update every surface.
+            </Banner>
+            <Meter label="Storage" value={64} />
+            <CircularProgress label="Publish" value={72} />
+            <Popover
+              trigger={<Button variant="outline">Open popover</Button>}
+              title="Notifications"
+            >
+              <p>Three updates are waiting.</p>
+            </Popover>
+            <HoverCard trigger={<Button variant="ghost">Hover Ana</Button>}>
+              Designer on the website team.
+            </HoverCard>
             <Inline gap="sm">
               <Skeleton variant="circle" />
               <Stack gap="sm" style={{ flex: 1 }}>
@@ -313,6 +364,55 @@ function StudioPlayground() {
               />
             </Stack>
           ) : null}
+        </Card>
+      </div>
+
+      <div className="studio-grid">
+        <Card padding="lg">
+          <CardHeader>
+            <CardTitle>Data and layout</CardTitle>
+          </CardHeader>
+          <Stack gap="md">
+            <Stat label="Revenue" value="$48.2k" delta="+12%" tone="up" />
+            <AvatarGroup
+              label="Team"
+              people={[
+                { name: "Ana Bekele" },
+                { name: "Ben Cole" },
+                { name: "Cleo Diaz" },
+                { name: "Dev Shah" },
+              ]}
+            />
+            <DescriptionList
+              items={[
+                { term: "Owner", detail: "Ana" },
+                { term: "Status", detail: "Live" },
+              ]}
+            />
+            <Timeline
+              label="Activity"
+              items={[
+                { id: "1", title: "Order paid", meta: "2 min ago" },
+                { id: "2", title: "File edited", meta: "1 h ago" },
+              ]}
+            />
+            <p>
+              Search with <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+            </p>
+            <Stepper
+              label="Publish flow"
+              current={1}
+              steps={[
+                { id: "draft", label: "Draft" },
+                { id: "review", label: "Review" },
+                { id: "live", label: "Live" },
+              ]}
+            />
+            <Collapsible title="Layout notes">
+              Collapsible, aspect ratio, and scroll regions follow the active
+              style.
+            </Collapsible>
+          </Stack>
         </Card>
       </div>
 

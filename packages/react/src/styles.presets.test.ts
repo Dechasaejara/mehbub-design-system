@@ -55,6 +55,19 @@ describe("design style presets", () => {
     expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
   });
 
+  it("style-language.css covers canvas, type, and every design style", () => {
+    const path = join(presetsDir, "style-language.css");
+    expect(existsSync(path)).toBe(true);
+    const css = readFileSync(path, "utf8");
+    for (const preset of PRESETS) {
+      if (preset === "flat") continue;
+      expect(css).toContain(`[data-design-style="${preset}"]`);
+    }
+    expect(css).toContain("prefers-reduced-motion");
+    expect(css).toContain("Urbanist");
+    expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
+  });
+
   it("is excluded from the core styles.css bundle", () => {
     const core = readFileSync(join(reactRoot, "styles.css"), "utf8");
     expect(core).not.toContain('data-design-style="flat"');

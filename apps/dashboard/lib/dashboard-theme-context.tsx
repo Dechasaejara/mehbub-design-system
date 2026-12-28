@@ -30,6 +30,7 @@ const BRAND_OVERRIDES_STORAGE_KEY = "agency_brand_overrides";
 const DENSITY_STORAGE_KEY = "agency_density";
 const RADIUS_STORAGE_KEY = "agency_radius_scale";
 const TYPE_SIZE_STORAGE_KEY = "agency_type_size";
+const BRAND_COLOR_STORAGE_KEY = "agency_brand_color";
 
 export type StudioDensity = "comfortable" | "compact";
 export type StudioRadius = "sharp" | "default" | "round";
@@ -55,6 +56,8 @@ type DashboardThemeContextValue = {
   setRadiusScale: (radius: StudioRadius) => void;
   typeSize: number;
   setTypeSize: (size: number) => void;
+  brandColor: string;
+  setBrandColor: (color: string) => void;
 };
 
 const DashboardThemeContext = createContext<DashboardThemeContextValue | null>(
@@ -134,6 +137,7 @@ export function DashboardThemeProvider({
   const [density, setDensityState] = useState<StudioDensity>("comfortable");
   const [radiusScale, setRadiusScaleState] = useState<StudioRadius>("default");
   const [typeSize, setTypeSizeState] = useState(16);
+  const [brandColor, setBrandColorState] = useState("");
 
   useEffect(() => {
     const storedCustom = readStoredCustomBrands();
@@ -163,6 +167,10 @@ export function DashboardThemeProvider({
       window.localStorage.getItem(TYPE_SIZE_STORAGE_KEY),
     );
     if (storedType >= 13 && storedType <= 20) setTypeSizeState(storedType);
+    const storedColor = window.localStorage.getItem(BRAND_COLOR_STORAGE_KEY);
+    if (storedColor && /^#[0-9a-fA-F]{6}$/.test(storedColor)) {
+      setBrandColorState(storedColor);
+    }
   }, []);
 
   const brands = useMemo(() => {
@@ -194,12 +202,36 @@ export function DashboardThemeProvider({
     for (const [key, value] of Object.entries(vars)) {
       root.style.setProperty(key, value);
     }
+    const agencyRoot = document.querySelector<HTMLElement>(".agency-root");
+    if (brandColor) {
+      const onPrimary = readableOnColor(brandColor);
+      root.dataset.brandContrast = onPrimary === "#111111" ? "dark" : "light";
+      for (const target of [root, agencyRoot]) {
+        if (!target) continue;
+        target.style.setProperty("--accent-primary", brandColor);
+        target.style.setProperty("--agency-color-primary", brandColor);
+        target.style.setProperty("--agency-color-on-primary", onPrimary);
+        target.style.setProperty(
+          "--agency-color-primary-hover",
+          `color-mix(in srgb, ${brandColor} 86%, ${mode === "dark" ? "#fff" : "#000"})`,
+        );
+      }
+    }
     return () => {
       for (const key of Object.keys(vars)) {
         root.style.removeProperty(key);
       }
+      delete root.dataset.brandContrast;
     };
-  }, [activeBrand.theme, mode, designStyle, density, radiusScale, typeSize]);
+  }, [
+    activeBrand.theme,
+    mode,
+    designStyle,
+    density,
+    radiusScale,
+    typeSize,
+    brandColor,
+  ]);
 
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
@@ -226,6 +258,12 @@ export function DashboardThemeProvider({
     const clamped = Math.min(20, Math.max(13, next));
     setTypeSizeState(clamped);
     window.localStorage.setItem(TYPE_SIZE_STORAGE_KEY, String(clamped));
+  }, []);
+
+  const setBrandColor = useCallback((next: string) => {
+    setBrandColorState(next);
+    if (next) window.localStorage.setItem(BRAND_COLOR_STORAGE_KEY, next);
+    else window.localStorage.removeItem(BRAND_COLOR_STORAGE_KEY);
   }, []);
 
   const setActiveBrandId = useCallback((id: string) => {
@@ -350,6 +388,8 @@ export function DashboardThemeProvider({
       setRadiusScale,
       typeSize,
       setTypeSize,
+      brandColor,
+      setBrandColor,
     }),
     [
       mode,
@@ -372,6 +412,8 @@ export function DashboardThemeProvider({
       setRadiusScale,
       typeSize,
       setTypeSize,
+      brandColor,
+      setBrandColor,
     ],
   );
 
@@ -394,6 +436,18 @@ export function useDashboardTheme() {
     throw new Error("useDashboardTheme requires DashboardThemeProvider.");
   }
   return context;
+}
+
+function readableOnColor(hex: string) {
+  const value = hex.replace("#", "");
+  const r = Number.parseInt(value.slice(0, 2), 16) / 255;
+  const g = Number.parseInt(value.slice(2, 4), 16) / 255;
+  const b = Number.parseInt(value.slice(4, 6), 16) / 255;
+  const channel = (part: number) =>
+    part <= 0.03928 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+  const luminance =
+    0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  return luminance > 0.45 ? "#111111" : "#ffffff";
 }
 
 function slugify(value: string) {

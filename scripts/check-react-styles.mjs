@@ -142,6 +142,23 @@ if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(coverageCss)) {
   fail("preset-coverage.css must not set brand colors or fonts");
 }
 
+const styleLanguagePath = join(
+  reactRoot,
+  "styles",
+  "presets",
+  "style-language.css",
+);
+if (!existsSync(styleLanguagePath)) {
+  fail(`missing deep style language ${styleLanguagePath}`);
+}
+const styleLanguageCss = readFileSync(styleLanguagePath, "utf8");
+if (!styleLanguageCss.includes('[data-design-style="aurora"]')) {
+  fail("style-language.css must cover every design style");
+}
+if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(styleLanguageCss)) {
+  fail("style-language.css must not set brand colors or fonts");
+}
+
 const shellChromePath = join(
   reactRoot,
   "styles",

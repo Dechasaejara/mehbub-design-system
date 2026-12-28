@@ -15,6 +15,8 @@ import "@dechasaejara/react/styles/presets/editorial.css";
 import "@dechasaejara/react/styles/presets/dense.css";
 import "@dechasaejara/react/styles/presets/y2k.css";
 import "@dechasaejara/react/styles/presets/aurora.css";
+import "@dechasaejara/react/styles/presets/style-language.css";
+import "./style-fonts.css";
 import "./dashboard.css";
 import { NavigationPendingProvider } from "./_components/NavigationLoading";
 import { DashboardThemeProvider } from "../lib/dashboard-theme-context";

@@ -729,8 +729,12 @@
     }
   }
   @media (max-width: 700px) {
-    .agency-sidebar {
+    .agency-sidebar:not(.agency-sidebar-mobile-open) {
       display: none;
+    }
+    .agency-sidebar.agency-sidebar-mobile-open {
+      display: flex;
+      transform: none;
     }
     .topbar {
       height: 52px;
@@ -2259,6 +2263,7 @@
   }
   .topbar-style {
     width: 138px;
+    margin-inline-end: 0.35rem;
   }
   .topbar-adjust {
     position: relative;
@@ -2283,7 +2288,8 @@
     font-size: 0.8125rem;
   }
   .topbar-adjust-panel select,
-  .topbar-adjust-panel input[type="range"] {
+  .topbar-adjust-panel input[type="range"],
+  .topbar-adjust-panel input[type="color"] {
     width: 100%;
   }
   .studio-grid {
@@ -2791,7 +2797,7 @@
 
   @media (max-width: 900px) {
     .topbar-style {
-      display: none;
+      width: 7.5rem;
     }
   }
   @media (max-width: 700px) {

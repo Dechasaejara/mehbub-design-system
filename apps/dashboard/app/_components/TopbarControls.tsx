@@ -132,6 +132,8 @@ export function StudioAdjust() {
     setRadiusScale,
     typeSize,
     setTypeSize,
+    brandColor,
+    setBrandColor,
   } = useDashboardTheme();
   const [open, setOpen] = useState(false);
 
@@ -142,7 +144,7 @@ export function StudioAdjust() {
         className="agency-topbar-icon-btn"
         aria-expanded={open}
         aria-controls="studio-adjust-panel"
-        aria-label="Adjust density, corners, and text size"
+        aria-label="Adjust brand color, density, corners, and text size"
         onClick={() => setOpen((value) => !value)}
       >
         Aa
@@ -154,6 +156,14 @@ export function StudioAdjust() {
           role="dialog"
           aria-label="Studio layout controls"
         >
+          <label>
+            Brand color
+            <input
+              type="color"
+              value={brandColor || "#6d35e0"}
+              onChange={(event) => setBrandColor(event.target.value)}
+            />
+          </label>
           <label>
             Density
             <select
