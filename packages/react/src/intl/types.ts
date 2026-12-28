@@ -64,6 +64,9 @@ export type AgencyMessages = {
     errorTitle: string;
     errorRetry: string;
     sectionUnavailable: string;
+    noLifecycleActions: string;
+    noLinkedOptions: string;
+    temporarySecretExpires: string;
   };
 };
 

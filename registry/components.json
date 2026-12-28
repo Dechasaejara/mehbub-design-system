@@ -260,6 +260,46 @@
       "description": "Record detail main/aside layout with panels"
     },
     {
+      "name": "DetailHeroCard",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Record hero with icon panel, metadata, status, and actions"
+    },
+    {
+      "name": "DetailBreadcrumbBar",
+      "category": "navigation",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Detail-page back link, trail, and entity code"
+    },
+    {
+      "name": "DetailSummaryStrip",
+      "category": "data",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "KPI strip with optional click-to-tab metrics"
+    },
+    {
+      "name": "DetailLifecyclePanel",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Lifecycle timeline, status callout, and workflow actions"
+    },
+    {
+      "name": "FitSelect",
+      "category": "form-controls",
+      "maturity": "stable",
+      "platforms": ["react"],
+      "since": "0.15.0",
+      "description": "Select whose trigger width fits the longest option label"
+    },
+    {
       "name": "AdminStatusBadge",
       "category": "identity",
       "maturity": "stable",

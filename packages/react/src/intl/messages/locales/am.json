@@ -62,6 +62,9 @@
   "admin": {
     "errorTitle": "ችግር ተፈጥሯል",
     "errorRetry": "እንደገና ሞክር",
-    "sectionUnavailable": "ይህ ውሂብ ሊጫን አልቻለም።"
+    "sectionUnavailable": "ይህ ውሂብ ሊጫን አልቻለም።",
+    "noLifecycleActions": "ምንም የሕይወት ዑደት እርምጃ የለም።",
+    "noLinkedOptions": "ምንም የተያያዙ አማራጮች የሉም።",
+    "temporarySecretExpires": "ይህ እሴት {when} ያበቃል።"
   }
 }

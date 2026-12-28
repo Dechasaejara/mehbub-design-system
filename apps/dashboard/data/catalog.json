@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T08:07:03.818Z",
+  "generatedAt": "2026-12-28T08:38:30.802Z",
   "reactVersion": "0.14.0",
-  "componentCount": 81,
+  "componentCount": 86,
   "packageCount": 10,
   "components": [
     {
@@ -496,6 +496,81 @@
       "packageVersion": "0.14.0",
       "categoryLabel": "Layout",
       "categoryIcon": "inventory"
+    },
+    {
+      "name": "DetailHeroCard",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.15.0",
+      "description": "Record hero with icon panel, metadata, status, and actions",
+      "slug": "detail-hero-card",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.14.0",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
+    },
+    {
+      "name": "DetailBreadcrumbBar",
+      "category": "navigation",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.15.0",
+      "description": "Detail-page back link, trail, and entity code",
+      "slug": "detail-breadcrumb-bar",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.14.0",
+      "categoryLabel": "Navigation",
+      "categoryIcon": "line"
+    },
+    {
+      "name": "DetailSummaryStrip",
+      "category": "data",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.15.0",
+      "description": "KPI strip with optional click-to-tab metrics",
+      "slug": "detail-summary-strip",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.14.0",
+      "categoryLabel": "data",
+      "categoryIcon": "record"
+    },
+    {
+      "name": "DetailLifecyclePanel",
+      "category": "layout",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.15.0",
+      "description": "Lifecycle timeline, status callout, and workflow actions",
+      "slug": "detail-lifecycle-panel",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.14.0",
+      "categoryLabel": "Layout",
+      "categoryIcon": "inventory"
+    },
+    {
+      "name": "FitSelect",
+      "category": "form-controls",
+      "maturity": "stable",
+      "platforms": [
+        "react"
+      ],
+      "since": "0.15.0",
+      "description": "Select whose trigger width fits the longest option label",
+      "slug": "fit-select",
+      "package": "@dechasaejara/react",
+      "packageVersion": "0.14.0",
+      "categoryLabel": "Form controls",
+      "categoryIcon": "edit"
     },
     {
       "name": "AdminStatusBadge",
@@ -1478,6 +1553,21 @@
           "categoryIcon": "edit"
         },
         {
+          "name": "FitSelect",
+          "category": "form-controls",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.15.0",
+          "description": "Select whose trigger width fits the longest option label",
+          "slug": "fit-select",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.14.0",
+          "categoryLabel": "Form controls",
+          "categoryIcon": "edit"
+        },
+        {
           "name": "Select",
           "category": "form-controls",
           "maturity": "beta",
@@ -2193,6 +2283,36 @@
           "categoryIcon": "inventory"
         },
         {
+          "name": "DetailHeroCard",
+          "category": "layout",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.15.0",
+          "description": "Record hero with icon panel, metadata, status, and actions",
+          "slug": "detail-hero-card",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.14.0",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
+        },
+        {
+          "name": "DetailLifecyclePanel",
+          "category": "layout",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.15.0",
+          "description": "Lifecycle timeline, status callout, and workflow actions",
+          "slug": "detail-lifecycle-panel",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.14.0",
+          "categoryLabel": "Layout",
+          "categoryIcon": "inventory"
+        },
+        {
           "name": "BentoGrid",
           "category": "layout",
           "maturity": "beta",
@@ -2435,6 +2555,21 @@
       "order": 9,
       "description": "Wayfinding between pages and sections",
       "components": [
+        {
+          "name": "DetailBreadcrumbBar",
+          "category": "navigation",
+          "maturity": "stable",
+          "platforms": [
+            "react"
+          ],
+          "since": "0.15.0",
+          "description": "Detail-page back link, trail, and entity code",
+          "slug": "detail-breadcrumb-bar",
+          "package": "@dechasaejara/react",
+          "packageVersion": "0.14.0",
+          "categoryLabel": "Navigation",
+          "categoryIcon": "line"
+        },
         {
           "name": "Breadcrumb",
           "category": "navigation",

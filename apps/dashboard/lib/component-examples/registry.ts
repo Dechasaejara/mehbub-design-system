@@ -15,6 +15,10 @@ import {
 } from "./modules/workspace-page";
 import { dataGridSections } from "./modules/data-grid";
 import { adminPageHeaderSections } from "./modules/admin-page-header";
+import {
+  adminFormChromeSections,
+  detailPageSections,
+} from "./modules/detail-pages";
 import { avatarSections } from "./modules/avatar";
 import { badgeSections } from "./modules/badge";
 import { tagSections } from "./modules/tag";
@@ -125,6 +129,19 @@ export const componentExampleRegistry: Record<
   PageErrorState: adminPageHeaderSections,
   KpiWidget: adminPageHeaderSections,
   ThemeSwitcher: adminPageHeaderSections,
+  DetailBreadcrumbBar: detailPageSections,
+  DetailHeroCard: detailPageSections,
+  DetailSummaryStrip: detailPageSections,
+  DetailOverviewSplit: detailPageSections,
+  DetailOverviewCard: detailPageSections,
+  DetailLifecyclePanel: detailPageSections,
+  DetailTabTableCard: detailPageSections,
+  FitSelect: adminFormChromeSections,
+  EntityCheckboxList: adminFormChromeSections,
+  LifecycleAside: adminFormChromeSections,
+  MutationReveal: adminFormChromeSections,
+  GlobalCursor: adminFormChromeSections,
+  ActionFeedback: adminFormChromeSections,
   ConfirmDialog: adminPageHeaderSections,
   Alert: alertSections,
   EmptyState: emptyStateSections,

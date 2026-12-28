@@ -13,7 +13,16 @@
     "LoadingIndicator",
     "PageErrorState",
     "PageListShell",
-    "DetailLayout"
+    "DetailLayout",
+    "DetailBreadcrumbBar",
+    "DetailHeroCard",
+    "DetailSummaryStrip",
+    "DetailOverviewSplit",
+    "DetailLifecyclePanel",
+    "DetailTabTableCard",
+    "LifecycleAside",
+    "MutationReveal",
+    "EntityCheckboxList"
   ],
   "en": {
     "common": {
@@ -23,7 +32,10 @@
     "admin": {
       "errorTitle": "Something went wrong",
       "errorRetry": "Try again",
-      "sectionUnavailable": "This section is unavailable."
+      "sectionUnavailable": "This section is unavailable.",
+      "noLifecycleActions": "No lifecycle actions are available.",
+      "noLinkedOptions": "No linked options are available.",
+      "temporarySecretExpires": "This value expires {when}."
     }
   },
   "am": {
@@ -34,7 +46,10 @@
     "admin": {
       "errorTitle": "ችግር ተፈጥሯል",
       "errorRetry": "እንደገና ሞክር",
-      "sectionUnavailable": "ይህ ውሂብ ሊጫን አልቻለም።"
+      "sectionUnavailable": "ይህ ውሂብ ሊጫን አልቻለም።",
+      "noLifecycleActions": "ምንም የሕይወት ዑደት እርምጃ የለም።",
+      "noLinkedOptions": "ምንም የተያያዙ አማራጮች የሉም።",
+      "temporarySecretExpires": "ይህ እሴት {when} ያበቃል።"
     }
   }
 }

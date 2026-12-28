@@ -41,6 +41,7 @@ export {
   type DateFieldVariant,
   type DateFieldSize,
   type DateFieldClassNames,
+  type DateFieldMode,
 } from "./date-field.js";
 export {
   CalendarGrid,

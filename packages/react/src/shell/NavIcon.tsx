@@ -191,6 +191,19 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M18 6 6 18" />
     </>
   ),
+  arrowLeft: (
+    <>
+      <path d="M19 12H5" />
+      <path d="M11 6l-6 6 6 6" />
+    </>
+  ),
+  check: <path d="M5 12.5 10 17l9-10" />,
+  refresh: (
+    <>
+      <path d="M20 12a8 8 0 1 1-2.2-5.5" />
+      <path d="M20 5v5h-5" />
+    </>
+  ),
 };
 
 export function NavIcon({

@@ -3,9 +3,11 @@
 import React from "react";
 import { cx } from "@dechasaejara/utils";
 import { useAgencyIntl } from "../intl/AgencyIntlProvider.js";
+import { DatePicker } from "./date-picker/DatePicker.js";
 
 export type DateFieldVariant = "default" | "filled" | "subtle";
 export type DateFieldSize = "sm" | "md" | "lg";
+export type DateFieldMode = "date" | "datetime";
 
 export type DateFieldClassNames = {
   root?: string;
@@ -30,10 +32,53 @@ export type DateFieldProps = Omit<
   error?: string;
   clearable?: boolean;
   classNames?: DateFieldClassNames;
+  /** `datetime` uses DatePicker and emits `YYYY-MM-DDTHH:mm`. */
+  mode?: DateFieldMode;
+  locale?: string;
 };
 
-export const DateField = React.forwardRef<HTMLInputElement, DateFieldProps>(
-  function DateField(
+function pad(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+function parseFormValue(value: string | undefined): Date | null {
+  if (!value?.trim()) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(
+    value.trim(),
+  );
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4] ?? 0);
+  const minute = Number(match[5] ?? 0);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  if (hour > 23 || minute > 59) return null;
+  const date = new Date(year, month - 1, day, hour, minute, 0, 0);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+  return date;
+}
+
+function formatFormValue(date: Date | null): string {
+  if (!date || Number.isNaN(date.getTime())) return "";
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function localeTag(locale?: string) {
+  if (!locale) return undefined;
+  if (locale === "am") return "am-ET";
+  if (locale === "en") return "en-GB";
+  return locale;
+}
+
+const NativeDateField = React.forwardRef<HTMLInputElement, DateFieldProps>(
+  function NativeDateField(
     {
       value,
       defaultValue,
@@ -49,6 +94,8 @@ export const DateField = React.forwardRef<HTMLInputElement, DateFieldProps>(
       className,
       classNames,
       disabled,
+      mode: _mode,
+      locale: _locale,
       "aria-describedby": describedBy,
       "aria-invalid": ariaInvalid,
       ...props
@@ -172,5 +219,79 @@ export const DateField = React.forwardRef<HTMLInputElement, DateFieldProps>(
         ) : null}
       </div>
     );
+  },
+);
+
+const DateTimeField = React.forwardRef<HTMLInputElement, DateFieldProps>(
+  function DateTimeField(
+    {
+      locale,
+      name,
+      id,
+      value,
+      defaultValue = "",
+      onValueChange,
+      required = false,
+      disabled = false,
+      min,
+      max,
+      placeholder,
+      clearable,
+      label,
+      hint,
+      error,
+    },
+    ref,
+  ) {
+    const isControlled = value !== undefined;
+    const selected = React.useMemo(
+      () => parseFormValue(isControlled ? value : defaultValue),
+      [isControlled, value, defaultValue],
+    );
+    const minDate = React.useMemo(
+      () => parseFormValue(typeof min === "string" ? min : undefined),
+      [min],
+    );
+    const maxDate = React.useMemo(
+      () => parseFormValue(typeof max === "string" ? max : undefined),
+      [max],
+    );
+
+    return (
+      <DatePicker
+        ref={ref}
+        id={id}
+        name={name}
+        locale={localeTag(locale)}
+        label={label}
+        hint={hint}
+        error={error}
+        value={isControlled ? selected : undefined}
+        defaultValue={isControlled ? undefined : selected}
+        onValueChange={
+          onValueChange || isControlled
+            ? (next) => onValueChange?.(formatFormValue(next))
+            : undefined
+        }
+        showTimeSelect
+        timeStep={1}
+        minDate={minDate ?? undefined}
+        maxDate={maxDate ?? undefined}
+        required={required}
+        disabled={disabled}
+        placeholder={placeholder}
+        clearable={clearable ?? !required}
+        weekStartsOn={0}
+      />
+    );
+  },
+);
+
+export const DateField = React.forwardRef<HTMLInputElement, DateFieldProps>(
+  function DateField(props, ref) {
+    if (props.mode === "datetime") {
+      return <DateTimeField {...props} ref={ref} />;
+    }
+    return <NativeDateField {...props} ref={ref} />;
   },
 );
