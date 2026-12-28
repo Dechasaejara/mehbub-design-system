@@ -478,14 +478,14 @@
   :is(html, .agency-root)[data-design-style="neobrutalism"]
     .agency-kpi-widget:nth-child(even),
   :is(html, .agency-root)[data-design-style="neobrutalism"]
-    .studio-grid
-    > .agency-card:nth-child(even) {
+    .route-content
+    .agency-card:nth-child(even) {
     background: #ffb3d9;
     color: #000000;
   }
 
   :is(html, .agency-root)[data-design-style="neobrutalism"]
-    :is(.agency-table th, .studio-table th, .agency-data-grid th) {
+    :is(.agency-table th, .agency-data-grid th) {
     background: #000000;
     color: #ffffff;
     text-transform: uppercase;
@@ -587,8 +587,8 @@
   :is(html, .agency-root)[data-design-style="clay"]
     .agency-kpi-widget:nth-child(1),
   :is(html, .agency-root)[data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1) {
+    .route-content
+    .agency-card:nth-child(1) {
     background: #ffd9c9;
     color: #4a2b3f;
   }
@@ -646,12 +646,43 @@
   }
 
   :is(html, .agency-root)[data-design-style="bento"]
-    .agency-kpi-widget:first-child,
-  :is(html, .agency-root)[data-design-style="bento"]
-    .studio-grid
-    > .agency-card:first-child {
+    .agency-kpi-widget:first-child {
     background: #0066cc;
     color: #ffffff;
+  }
+
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    :is(p, small, .agency-kpi-widget-label) {
+    color: #ffffff;
+  }
+
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    .agency-badge,
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    .agency-tag {
+    background: #ffffff;
+    color: #0b3d73;
+  }
+
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    .agency-kpi-widget-icon {
+    background: #ffffff33;
+    color: #ffffff;
+  }
+
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    .agency-sparkline
+    path,
+  :is(html, .agency-root)[data-design-style="bento"]
+    .agency-kpi-widget:first-child
+    svg {
+    color: #ffffff;
+    stroke: #ffffff;
   }
 
   :is(html, .agency-root)[data-design-style="bento"] .agency-button--primary {
@@ -717,7 +748,7 @@
   }
 
   :is(html, .agency-root)[data-design-style="editorial"]
-    :is(.agency-table th, .studio-table th) {
+    :is(.agency-table th, .agency-table th) {
     border-bottom: 2px solid light-dark(#1a1612, #f3ecdf);
     font-style: italic;
   }
@@ -769,7 +800,7 @@
   :is(html, .agency-root)[data-design-style="dense"]
     :is(
       .agency-table tbody tr:nth-child(even),
-      .studio-table tbody tr:nth-child(even)
+      .agency-table tbody tr:nth-child(even)
     ) {
     background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   }
@@ -778,8 +809,8 @@
     :is(
       .agency-table th,
       .agency-table td,
-      .studio-table th,
-      .studio-table td
+      .agency-table th,
+      .agency-table td
     ) {
     padding: 0.2rem 0.4rem;
   }
@@ -911,7 +942,17 @@
 
   /* Tables, badges, overlays inherit style geometry */
   :is(html, .agency-root)[data-design-style]
-    :is(.agency-table, .studio-table, .agency-data-grid) {
+    :is(.agency-card, .agency-kpi-widget, .agency-stat, .agency-banner) {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  :is(html, .agency-root)[data-design-style] .agency-kpi-widget-grid {
+    gap: 1rem;
+  }
+
+  :is(html, .agency-root)[data-design-style]
+    :is(.agency-table, .agency-data-grid) {
     color: inherit;
   }
 
@@ -1010,44 +1051,30 @@
 
   html.dark
     :is(html, .agency-root)[data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1),
+    .route-content
+    .agency-card:nth-child(1),
   html[data-theme="dark"]
     :is(html, .agency-root)[data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1),
+    .route-content
+    .agency-card:nth-child(1),
   .agency-root[data-theme="dark"][data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1) {
+    .route-content
+    .agency-card:nth-child(1) {
     background: #4a3458;
     color: #ffeaf4;
   }
 
   html.dark
     :is(html, .agency-root)[data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1)
+    .route-content
+    .agency-card:nth-child(1)
     :is(.agency-button, .agency-card-title, p, label),
   html[data-theme="dark"]
     :is(html, .agency-root)[data-design-style="clay"]
-    .studio-grid
-    > .agency-card:nth-child(1)
+    .route-content
+    .agency-card:nth-child(1)
     :is(.agency-button--outline, .agency-button--ghost, .agency-card-title) {
     color: #ffeaf4;
-  }
-
-  :is(html, .agency-root)[data-design-style="bento"]
-    .studio-grid
-    > .agency-card:first-child
-    :is(
-      .agency-card-title,
-      .agency-button--outline,
-      .agency-button--ghost,
-      .agency-button--secondary,
-      .agency-copy-button
-    ) {
-    color: #ffffff;
-    border-color: #ffffff;
   }
 
   :is(html, .agency-root)[data-design-style="dense"] .agency-sidebar,
@@ -1060,11 +1087,11 @@
   }
 
   :is(html, .agency-root)[data-design-style="neobrutalism"]
-    .studio-grid
-    > .agency-card:nth-child(even),
+    .route-content
+    .agency-card:nth-child(even),
   :is(html, .agency-root)[data-design-style="neobrutalism"]
-    .studio-grid
-    > .agency-card:nth-child(even)
+    .route-content
+    .agency-card:nth-child(even)
     :is(p, label, .agency-field-hint, .agency-input-hint) {
     color: #111111;
   }
@@ -1093,15 +1120,6 @@
   html[data-brand-contrast="dark"] .agency-nav-item[aria-current="page"] {
     box-shadow: inset 3px 0 var(--text-primary);
     background: color-mix(in srgb, var(--text-primary) 8%, transparent);
-  }
-
-  :is(html, .agency-root)[data-design-style="bento"]
-    .studio-grid
-    > .agency-card:first-child
-    .agency-button--secondary {
-    background: #ffffff;
-    color: #111111;
-    border-color: #ffffff;
   }
 
   html[data-design-style="glassmorphism"]
@@ -1138,8 +1156,8 @@
   }
 
   :is(html, .agency-root)[data-design-style="neobrutalism"]
-    .studio-grid
-    > .agency-card:nth-child(even)
+    .route-content
+    .agency-card:nth-child(even)
     :is(
       p,
       label,
@@ -1149,6 +1167,14 @@
       .agency-input-hint,
       .agency-card-description
     ) {
+    color: #111111;
+  }
+
+  :is(html, .agency-root)[data-design-style="neobrutalism"]
+    .route-content
+    .agency-card:nth-child(even)
+    .agency-button {
+    background: #ffffff;
     color: #111111;
   }
 

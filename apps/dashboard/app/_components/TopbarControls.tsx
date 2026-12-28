@@ -143,7 +143,7 @@ export function StudioAdjust() {
         type="button"
         className="agency-topbar-icon-btn"
         aria-expanded={open}
-        aria-controls="studio-adjust-panel"
+        aria-controls="theme-adjust-panel"
         aria-label="Adjust brand color, density, corners, and text size"
         onClick={() => setOpen((value) => !value)}
       >
@@ -151,10 +151,10 @@ export function StudioAdjust() {
       </button>
       {open ? (
         <div
-          id="studio-adjust-panel"
+          id="theme-adjust-panel"
           className="topbar-adjust-panel"
           role="dialog"
-          aria-label="Studio layout controls"
+          aria-label="Theme and layout controls"
         >
           <label>
             Brand color

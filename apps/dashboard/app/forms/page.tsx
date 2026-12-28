@@ -8,14 +8,17 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ColorField,
   DateField,
   Inline,
   Input,
+  OtpInput,
   Radio,
   RadioGroup,
   Select,
   Stack,
   Switch,
+  TagInput,
   TextArea,
 } from "@dechasaejara/react";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
@@ -43,6 +46,9 @@ export default function FormsPage() {
             <Input label="Email" type="email" placeholder="you@company.com" />
             <TextArea label="Bio" placeholder="Short introduction" rows={4} />
             <DateField label="Start date" />
+            <OtpInput label="Verification code" />
+            <TagInput label="Labels" defaultValue={["Design", "Docs"]} />
+            <ColorField label="Brand color" defaultValue="#6d35e0" />
             <Select
               label="Role"
               options={[

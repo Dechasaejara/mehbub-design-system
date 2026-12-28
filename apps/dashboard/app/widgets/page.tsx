@@ -2,6 +2,7 @@
 
 import {
   Badge,
+  Banner,
   Button,
   CaptionText,
   Card,
@@ -11,9 +12,11 @@ import {
   Inline,
   KpiWidget,
   KpiWidgetGrid,
+  Meter,
   NavIcon,
   ProgressIndicator,
   Stack,
+  Stat,
 } from "@dechasaejara/react";
 import { WorkspaceRoute } from "../_components/WorkspaceRoute";
 
@@ -78,6 +81,15 @@ export default function WidgetsPage() {
             />
           ))}
         </KpiWidgetGrid>
+
+        <Banner title="Library preview">
+          Style, mode, and brand color update these widgets from the top bar.
+        </Banner>
+        <Inline gap="md" wrap>
+          <Stat label="Revenue" value="$48.2k" delta="+12%" tone="up" />
+          <Stat label="Refunds" value="32" delta="-3%" tone="down" />
+          <Meter label="Storage" value={64} />
+        </Inline>
 
         <Inline gap="md" align="start" wrap>
           <Card variant="outlined" padding="md" className="mehbub-panel-grow">

@@ -7685,7 +7685,7 @@
   }
 
   .agency-workspace-page-stack > *,
-  .studio-grid > * {
+  .route-content .agency-card {
     animation: agency-rise 0.4s var(--ease-out, ease) backwards;
   }
 
@@ -7910,9 +7910,14 @@
     color: var(--text-muted);
   }
 
+  .agency-meter {
+    min-width: 10rem;
+  }
+
   .agency-meter-label {
     display: flex;
     justify-content: space-between;
+    gap: 0.75rem;
     margin-bottom: 0.3rem;
   }
 

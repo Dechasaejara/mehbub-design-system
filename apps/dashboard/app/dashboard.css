@@ -2292,16 +2292,6 @@
   .topbar-adjust-panel input[type="color"] {
     width: 100%;
   }
-  .studio-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  @media (min-width: 768px) {
-    .studio-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
   .studio-table {
     width: 100%;
     border-collapse: collapse;
