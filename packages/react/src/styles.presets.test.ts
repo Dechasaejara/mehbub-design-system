@@ -64,8 +64,25 @@ describe("design style presets", () => {
       expect(css).toContain(`[data-design-style="${preset}"]`);
     }
     expect(css).toContain("prefers-reduced-motion");
-    expect(css).toContain("Urbanist");
+    expect(css).toContain("var(--mds-font-style)");
     expect(css).not.toMatch(/--agency-(color|font)-[a-z0-9-]+\s*:/);
+  });
+
+  it("design style CSS uses theme tokens instead of hardcoded colors or fonts", () => {
+    const files = [
+      ...PRESETS.map((preset) => join(presetsDir, `${preset}.css`)),
+      join(presetsDir, "preset-coverage.css"),
+      join(presetsDir, "shell-chrome.css"),
+      join(presetsDir, "style-language.css"),
+    ];
+    for (const path of files) {
+      const css = readFileSync(path, "utf8");
+      expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(/);
+      const fontDeclarations = css.match(/font-family\s*:[^;]+/g) ?? [];
+      expect(
+        fontDeclarations.every((decl) => /font-family\s*:\s*var\(/.test(decl)),
+      ).toBe(true);
+    }
   });
 
   it("is excluded from the core styles.css bundle", () => {

@@ -472,6 +472,9 @@ export function themeToCssVariables(
     "--agency-font-family": resolved.typography.fontFamily,
     "--agency-font-heading-family":
       resolved.typography.headingFamily ?? resolved.typography.fontFamily,
+    "--mds-font-sans": resolved.typography.fontFamily,
+    "--mds-font-display":
+      resolved.typography.headingFamily ?? resolved.typography.fontFamily,
     "--agency-radius-sm": resolved.radius.sm,
     "--agency-radius-md": resolved.radius.md,
     "--agency-radius-lg": resolved.radius.lg,

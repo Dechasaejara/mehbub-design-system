@@ -159,6 +159,26 @@ if (/--agency-(color|font)-[a-z0-9-]+\s*:/.test(styleLanguageCss)) {
   fail("style-language.css must not set brand colors or fonts");
 }
 
+const STYLE_CSS_FILES = [
+  ...DESIGN_STYLE_PRESETS.map((preset) =>
+    join(reactRoot, "styles", "presets", `${preset}.css`),
+  ),
+  coveragePath,
+  styleLanguagePath,
+  join(reactRoot, "styles", "presets", "shell-chrome.css"),
+];
+const HARDCODED_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(/;
+for (const file of STYLE_CSS_FILES) {
+  const css = readFileSync(file, "utf8");
+  if (HARDCODED_COLOR.test(css)) {
+    fail(`${file} must not contain hardcoded color literals`);
+  }
+  const fontDeclarations = css.match(/font-family\s*:[^;]+/g) ?? [];
+  if (fontDeclarations.some((decl) => !/font-family\s*:\s*var\(/.test(decl))) {
+    fail(`${file} must not contain hardcoded font-family strings`);
+  }
+}
+
 const shellChromePath = join(
   reactRoot,
   "styles",
