@@ -1,5 +1,14 @@
 # @dechasaejara/brand-client-alpha
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [047c931]
+- Updated dependencies [46af1a9]
+- Updated dependencies [21f41ea]
+  - @dechasaejara/themes@0.7.0
+
 ## 0.2.5
 
 ### Patch Changes

@@ -1,5 +1,18 @@
 # @dechasaejara/themes
 
+## 0.7.0
+
+### Minor Changes
+
+- 047c931: Expose eleven production design styles, keep `flat` as a legacy alias of `minimalist`, and add clay, editorial, dense, y2k, and aurora presets with shared component coverage.
+- 46af1a9: Expand the semantic token layer with WCAG-safe muted text, control borders, focus, status, spacing, motion, and control-size tokens for light and dark themes.
+- 21f41ea: Drive every design style from configurable brand color and typography tokens, and reject hardcoded style colors or font-family strings.
+
+### Patch Changes
+
+- Updated dependencies [46af1a9]
+  - @dechasaejara/tokens@0.4.0
+
 ## 0.6.0
 
 ### Minor Changes

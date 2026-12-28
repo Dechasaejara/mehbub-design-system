@@ -1,5 +1,11 @@
 # @dechasaejara/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- 46af1a9: Expand the semantic token layer with WCAG-safe muted text, control borders, focus, status, spacing, motion, and control-size tokens for light and dark themes.
+
 ## 0.3.1
 
 ### Patch Changes

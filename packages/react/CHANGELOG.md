@@ -1,5 +1,22 @@
 # @dechasaejara/react
 
+## 0.14.0
+
+### Minor Changes
+
+- cc13da0: Add catalog primitives across actions, forms, navigation, overlays, feedback, data, and layout, and deepen the eleven design styles with per-style type, canvas, and surface treatments.
+- 047c931: Expose eleven production design styles, keep `flat` as a legacy alias of `minimalist`, and add clay, editorial, dense, y2k, and aurora presets with shared component coverage.
+- 46af1a9: Upgrade component quality with stronger focus, control contrast, optional field labels, danger buttons, and new Alert, EmptyState, Skeleton, Separator, Pagination, Slider, FileUpload, and Drawer primitives.
+- 712dc97: Apply each design style across the full component set and add token-based hover, press, entrance, and overlay motion that respects reduced motion.
+- 21f41ea: Drive every design style from configurable brand color and typography tokens, and reject hardcoded style colors or font-family strings.
+
+### Patch Changes
+
+- Updated dependencies [047c931]
+- Updated dependencies [46af1a9]
+- Updated dependencies [21f41ea]
+  - @dechasaejara/themes@0.7.0
+
 ## 0.13.2
 
 ### Patch Changes
